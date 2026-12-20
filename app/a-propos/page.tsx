@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ProjectPhoto } from "@/components/site/project-photo";
 import { QuoteLink } from "@/components/site/quote-link";
 import { ScrollReveal } from "@/components/site/scroll-reveal";
+import { serviceGroups } from "@/lib/services";
 import { contact, routes, siteName } from "@/lib/site";
 import { photos } from "@/lib/work";
 import "./about.css";
@@ -82,6 +83,27 @@ export default function AboutPage() {
             src="/medias/equipe.mp4"
             aria-label="L’équipe prépare des murs et intervient sur une armoire électrique. Vues d’une façade, d’un plafond et d’une terrasse. Film sans son de 12 secondes."
           />
+        </section>
+
+        <section className="about-section about-trades" aria-labelledby="trades-title">
+          <div className="shell">
+            <div className="about-copy" data-reveal>
+              <h2 id="trades-title">Cinq métiers du bâtiment</h2>
+              <p>Vous pouvez nous confier une seule intervention ou réunir plusieurs travaux dans la même demande.</p>
+              <p>Pour transformer un local en bureau, par exemple, le plan des cloisons aide à prévoir les prises et les pièces à climatiser.</p>
+            </div>
+            <ul>
+              {serviceGroups.map(({ href, services }) =>
+                services.map(({ id, name }) => (
+                  <li key={id}>
+                    <Link href={href + "#" + id}>
+                      {name} <ArrowUpRightIcon size={24} aria-hidden />
+                    </Link>
+                  </li>
+                )),
+              )}
+            </ul>
+          </div>
         </section>
       </article>
     </ScrollReveal>
