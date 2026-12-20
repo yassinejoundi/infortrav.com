@@ -125,3 +125,4 @@
   .contact-guide .shell { grid-template-columns: 5fr 4.5fr 3fr; }
   .contact-guide .shell > div { grid-column: auto; padding-right: 1.5rem; }
 }
+.contact-questions { padding-block: var(--section-space); }

@@ -1,4 +1,4 @@
-import { ArrowUpRightIcon, EnvelopeSimpleIcon, MapPinIcon, PhoneIcon } from "@phosphor-icons/react/ssr";
+import { ArrowUpRightIcon, EnvelopeSimpleIcon, MapPinIcon, PhoneIcon, PlusIcon } from "@phosphor-icons/react/ssr";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { buildingServices, technicalServices } from "@/lib/services";
@@ -88,6 +88,23 @@ export default function ContactPage({ searchParams }: PageProps<"/contact">) {
             <ProjectPhoto photo={photos.corner} sizes="(min-width: 60rem) 23vw, (min-width: 34rem) 40vw, 100vw" />
             <figcaption><strong>Vue de détail</strong>Cadrez la zone à reprendre.</figcaption>
           </figure>
+        </div>
+      </section>
+      <section className="shell quote-faq contact-questions">
+        <h2>Avant l’envoi</h2>
+        <div>
+          <details>
+            <summary>Comment regrouper plusieurs travaux ? <PlusIcon size={22} aria-hidden /></summary>
+            <p>Choisissez le type de travaux principal, puis listez les autres interventions dans « Votre projet ». Par exemple, pour rénover une cuisine, précisez si vous souhaitez aussi déplacer des prises.</p>
+          </details>
+          <details>
+            <summary>Faut-il connaître les dimensions exactes ? <PlusIcon size={22} aria-hidden /></summary>
+            <p>Une estimation suffit pour décrire votre projet. Si vous ne connaissez pas la surface, indiquez les pièces concernées et ce que vous voulez y changer.</p>
+          </details>
+          <details>
+            <summary>Quand ma demande est-elle envoyée ? <PlusIcon size={22} aria-hidden /></summary>
+            <p>Le formulaire prépare un message. Après vérification, ouvrez WhatsApp ou votre messagerie, puis appuyez sur « Envoyer ». Le site ne conserve pas votre demande.</p>
+          </details>
         </div>
       </section>
     </article>
