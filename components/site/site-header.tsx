@@ -3,16 +3,23 @@
 import { ListIcon, XIcon } from "@phosphor-icons/react/ssr";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { navigation, routes } from "@/lib/site";
 import { BrandLink } from "./brand-link";
 import { QuoteLink } from "./quote-link";
 
 export function SiteHeader() {
   const pathname = usePathname();
+  const previousPathname = useRef(pathname);
   const [openedOn, setOpenedOn] = useState<string | null>(null);
   const toggle = useRef<HTMLButtonElement>(null);
   const open = openedOn === pathname;
+
+  useEffect(() => {
+    if (previousPathname.current === pathname) return;
+    previousPathname.current = pathname;
+    document.getElementById("contenu")?.focus({ preventScroll: true });
+  }, [pathname]);
 
   return (
     <header
@@ -25,7 +32,7 @@ export function SiteHeader() {
       }}
     >
       <div className="shell header-row">
-        <div onClickCapture={() => setOpenedOn(null)}><BrandLink /></div>
+        <div onClickCapture={() => setOpenedOn(null)}><BrandLink current={pathname === routes.home} /></div>
         <button
           type="button"
           className="menu-toggle"
