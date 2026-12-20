@@ -36,7 +36,7 @@ export default function TechnicalPage() {
         <ServiceHero
           title={title}
           label="Installations techniques"
-          summary="INFOR TRAV réalise vos installations électriques et de climatisation, en construction neuve comme en rénovation."
+          summary="INFOR TRAV équipe votre maison ou votre local professionnel, en neuf comme en rénovation."
           photo={photos.rooftop}
           film="installations"
         />
@@ -89,7 +89,7 @@ export default function TechnicalPage() {
 
         <section className="shell tech-section workshop-views" aria-labelledby="workshop-title">
           <div className="tech-copy" data-reveal>
-            <h2 id="workshop-title">Les gaines dans un local professionnel</h2>
+            <h2 id="workshop-title">Les gaines en atelier et en façade</h2>
             <p>À l’intérieur, la gaine descend de la charpente jusqu’à la grille. En façade, le conduit métallique suit le mur et passe au-dessus de l’entrée.</p>
             <Link className="text-action" href={routes.work}>
               Voir les réalisations <ArrowUpRightIcon size={18} aria-hidden />
@@ -125,8 +125,8 @@ export default function TechnicalPage() {
 
         <section className="shell tech-section tech-split tech-renovation" aria-labelledby="renovation-plan-title">
           <div className="tech-copy" data-reveal>
-            <h2 id="renovation-plan-title">Vous réaménagez une pièce ?</h2>
-            <p>Si une chambre devient un bureau, la position du bureau et des rangements change aussi l’emplacement des prises. Signalez les cloisons à déplacer et les murs à repeindre dans la même demande.</p>
+            <h2 id="renovation-plan-title">Vous rénovez votre maison ?</h2>
+            <p>Si vos travaux s’étendent du séjour à la terrasse, précisez où vous voulez des prises et des éclairages. Indiquez aussi les murs et les plafonds à reprendre.</p>
             <Link className="text-action" href={routes.building + "#renovation"}>
               Voir les travaux de rénovation <ArrowUpRightIcon size={18} aria-hidden />
             </Link>

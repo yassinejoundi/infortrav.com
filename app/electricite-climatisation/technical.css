@@ -3,6 +3,12 @@
   font-size: clamp(2.375rem, 10.8vw, 5rem);
 }
 .technical .service-image img { object-position: 90% center; }
+@media (max-height: 40rem) and (max-width: 30rem) {
+  .technical .service-intro { padding-block: 1.25rem; }
+  .technical .service-intro h1 { margin-block: 1rem; }
+  .technical .service-intro .service-actions { margin-block-start: 1rem; }
+  .technical .service-image { aspect-ratio: 2.4; }
+}
 @media (min-width: 50rem) {
   .technical .service-intro h1 { font-size: min(5.9vw, 5rem); }
 }
@@ -64,8 +70,7 @@
   grid-template-columns: 1fr 1fr;
 }
 .workshop-views .tech-copy { grid-column: 1 / -1; }
-.tech-copy .text-action { margin-block-start: 1rem; }
-.tech-copy .service-actions .text-action { margin: 0; }
+.tech-copy > .text-action { margin-block-start: 1rem; }
 .workshop-views .project-photo { aspect-ratio: 3 / 4; }
 @media (min-width: 52rem) {
   .workshop-views { grid-template-columns: 5fr 3fr 3fr; }
