@@ -74,7 +74,7 @@
   line-height: 1.08;
   text-wrap: balance;
 }
-.work-copy > p {
+.work-notes p {
   color: var(--muted);
   font-size: 1.0625rem;
   max-width: 54ch;
@@ -86,4 +86,10 @@
 }
 @media (min-width: 48rem) {
   .work-copy { grid-template-columns: 7fr 5fr; gap: 1.5rem; }
+}
+.work-notes .film-trigger { margin-top: 1.5rem; --focus: var(--orange-ink); }
+.work-entry#fondations { background: var(--surface); }
+@media (min-width: 40rem) {
+  #fondations .work-pair { grid-template-columns: 1fr 2fr; }
+  #fondations .project-photo + .project-photo { grid-area: 1 / 1; }
 }
