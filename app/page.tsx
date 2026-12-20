@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     locale: "fr_MA",
     type: "website",
     url: "/",
-    images: [{ url: photos.hero.src, alt: photos.hero.alt }],
+    images: [{ url: photos.illustration.src, alt: photos.illustration.alt }],
   },
 };
 
@@ -39,3 +39,4 @@ export default function Home() {
     </ScrollReveal>
   );
 }
+

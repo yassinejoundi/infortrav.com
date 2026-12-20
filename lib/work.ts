@@ -1,6 +1,10 @@
 const media = "/medias/";
 
 export const photos = {
+  illustration: {
+    src: media + "illustration-construction.webp",
+    alt: "Illustration montrant un immeuble en brique et béton sous une grue",
+  },
   hero: {
     src: media + "facade-en-chantier.webp",
     alt: "Échafaudage devant une façade de plusieurs étages en brique et béton",
@@ -54,3 +58,4 @@ export const selectedWork = [
   facadeWork,
   { id: "climatisation-toiture", photo: photos.outdoor, trade: "Climatisation" },
 ] as const;
+
