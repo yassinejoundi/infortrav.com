@@ -4,6 +4,7 @@ import {
   BuildingsIcon,
   HammerIcon,
   PaintRollerIcon,
+  PlusIcon,
 } from "@phosphor-icons/react/ssr";
 import Link from "next/link";
 import { ProjectPhoto } from "@/components/site/project-photo";
@@ -156,6 +157,26 @@ export function BuildingPageContent({ title }: { title: string }) {
               {name} <ArrowUpRightIcon size={22} aria-hidden />
             </Link>
           ))}
+        </div>
+      </section>
+
+      <section className="building-service building-faq" aria-labelledby="faq-title">
+        <div className="shell">
+          <h2 id="faq-title">Avant de demander un devis</h2>
+          <div>
+            <details>
+              <summary>Je n’ai pas encore de plan. Que préciser ? <PlusIcon size={22} aria-hidden /></summary>
+              <p>Décrivez les pièces souhaitées et leur usage. Une surface approximative suffit pour présenter votre idée. Signalez les dimensions qui restent à vérifier.</p>
+            </details>
+            <details>
+              <summary>Le local restera occupé. Faut-il le signaler ? <PlusIcon size={22} aria-hidden /></summary>
+              <p>Oui. Indiquez les espaces qui doivent rester accessibles, vos horaires et les contraintes d’accès au bâtiment.</p>
+            </details>
+            <details>
+              <summary>Quelles photos préparer pour une rénovation ? <PlusIcon size={22} aria-hidden /></summary>
+              <p>Prévoyez une vue d’ensemble de chaque pièce et une photo de près des surfaces à reprendre. Évitez les visages et les documents personnels.</p>
+            </details>
+          </div>
         </div>
       </section>
 
