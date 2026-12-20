@@ -162,7 +162,7 @@ export function BuildingPageContent({ title }: { title: string }) {
       </section>
 
       <section className="building-service building-faq" aria-labelledby="faq-title">
-        <div className="shell">
+        <div className="shell quote-faq">
           <h2 id="faq-title">Avant de demander un devis</h2>
           <div>
             <details>

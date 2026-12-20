@@ -317,3 +317,26 @@ body:has(.site-film[open]) { overflow: hidden; }
 @media (hover: hover) {
   .film-trigger:hover, .site-film button:hover { color: var(--accent); }
 }
+
+.quote-faq { display: grid; gap: 2rem; }
+.quote-faq details { border-block-end: 1px solid var(--divider); }
+.quote-faq summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding-block: 1.25rem;
+}
+.quote-faq summary::-webkit-details-marker { display: none; }
+.quote-faq svg { flex: none; color: var(--orange-ink); }
+.quote-faq details[open] svg { rotate: 45deg; }
+.quote-faq details p { max-width: 60ch; color: var(--muted); margin-block: 0 1.5rem; }
+@media (min-width: 48rem) {
+  .quote-faq { grid-template-columns: 5fr 7fr; }
+}
+@media (hover: hover) {
+  .quote-faq summary:hover { color: var(--orange-ink); }
+}

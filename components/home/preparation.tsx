@@ -17,7 +17,7 @@ const questions = [
 
 export function Preparation() {
   return (
-    <section className="shell preparation section-intro" aria-labelledby="prep-title">
+    <section className="shell preparation section-intro quote-faq" aria-labelledby="prep-title">
       <h2 id="prep-title">Préparer votre demande de devis</h2>
       <div>
         {questions.map(({ question, answer }) => (

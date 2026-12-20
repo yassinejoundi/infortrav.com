@@ -226,26 +226,4 @@
   .room-plan { grid-template-columns: 6fr 5fr; }
 }
 
-.building-faq .shell { display: grid; gap: 2rem; }
 .building-faq h2 { text-wrap: balance; }
-.building-faq details { border-block-end: 1px solid var(--divider); }
-.building-faq summary {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  padding-block: 1.25rem;
-  font-size: 1.125rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-.building-faq summary::-webkit-details-marker { display: none; }
-.building-faq svg { color: var(--orange-ink); flex: none; }
-.building-faq [open] svg { rotate: 45deg; }
-.building-faq p { max-width: 60ch; color: var(--muted); margin-block-end: 1.5rem; }
-@media (hover: hover) {
-  .building-faq summary:hover { color: var(--orange-ink); }
-}
-@media (min-width: 48rem) {
-  .building-faq .shell { grid-template-columns: 5fr 7fr; }
-}
