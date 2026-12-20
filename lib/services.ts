@@ -4,7 +4,7 @@ export const buildingServices = [
   {
     id: "construction",
     name: "Construction",
-    description: "Vous avez un projet de bâtiment neuf ? Présentez-nous l’usage prévu, l’emplacement du chantier et les travaux que vous souhaitez nous confier.",
+    description: "Vous préparez une construction neuve ou le chantier a déjà commencé ? Indiquez la surface prévue, le nombre de niveaux et les travaux qu’il reste à réaliser.",
   },
   {
     id: "renovation",

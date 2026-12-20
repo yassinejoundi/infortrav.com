@@ -14,6 +14,11 @@ export const photos = {
     alt: "Échafaudage devant une façade de plusieurs étages en brique et béton",
     caption: "Façade en cours de construction",
   },
+  building: {
+    src: media + "immeuble.webp",
+    alt: "Vue d’angle sur les murs de brique et les balcons d’un immeuble en chantier",
+    caption: "Murs et balcons en cours de construction",
+  },
   foundations: {
     src: media + "fondations.webp",
     alt: "Armatures métalliques alignées dans une tranchée de fondation",

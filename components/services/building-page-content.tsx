@@ -26,6 +26,29 @@ const examples = {
   finitions: facadeWork,
 } as const;
 
+const [construction, renovation, finish] = buildingServices;
+
+function ServiceCopy({ service }: { service: (typeof buildingServices)[number] }) {
+  const { id, name, description } = service;
+  const example = examples[id];
+
+  return (
+    <div className="building-service-copy" data-reveal>
+      <h2 id={id + "-titre"}>{name}</h2>
+      <p>{description}</p>
+      <div className="building-actions">
+        <QuoteLink service={id} />
+        {example && (
+          <Link className="text-action" href={routes.work + "#" + example.id}>
+            {id === "construction" ? "Voir les fondations" : "Voir la façade"}
+            <ArrowUpRightIcon size={18} aria-hidden />
+          </Link>
+        )}
+      </div>
+    </div>
+  );
+}
+
 export function BuildingPageContent({ title }: { title: string }) {
   return (
     <ScrollReveal>
@@ -63,35 +86,25 @@ export function BuildingPageContent({ title }: { title: string }) {
       </nav>
 
       <div className="building-services">
-        {buildingServices.map(({ id, name, description }) => {
+        <section className="shell building-service new-build" id={construction.id} tabIndex={-1} aria-labelledby="construction-titre">
+          <ServiceCopy service={construction} />
+          <div className="new-build-photos">
+            {[photos.foundations, photos.building].map((photo) => (
+              <figure key={photo.src} data-reveal data-reveal-image>
+                <ProjectPhoto photo={photo} sizes="(min-width: 85rem) 640px, (min-width: 48rem) 45vw, 100vw" />
+                <figcaption>{photo.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+
+        {[renovation, finish].map((service) => {
+          const { id } = service;
           const example = examples[id];
-
           return (
-            <section
-              className="building-service"
-              key={id}
-              id={id}
-              tabIndex={-1}
-              aria-labelledby={id + "-titre"}
-            >
+            <section className="building-service" key={id} id={id} tabIndex={-1} aria-labelledby={id + "-titre"}>
               <div className="shell building-service-inner">
-                <div className="building-service-copy" data-reveal>
-                  <h2 id={id + "-titre"}>{name}</h2>
-                  <p>{description}</p>
-                  <div className="building-service-actions">
-                    <QuoteLink service={id} />
-                    {example && (
-                      <Link
-                        className="text-action"
-                        href={routes.work + "#" + example.id}
-                        aria-label={"Voir la réalisation – " + example.photo.caption}
-                      >
-                        Voir la réalisation <ArrowUpRightIcon size={17} aria-hidden="true" />
-                      </Link>
-                    )}
-                  </div>
-                </div>
-
+                <ServiceCopy service={service} />
                 {example ? (
                   <figure data-reveal data-reveal-image>
                     <ProjectPhoto
