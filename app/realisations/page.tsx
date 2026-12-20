@@ -59,7 +59,7 @@ export default function WorkPage() {
           <h1>{title}</h1>
         </div>
         <div>
-          <p>Suivez nos équipes sur le chantier, des premières armatures aux derniers panneaux de façade.</p>
+          <p>Découvrez nos travaux en images, des fondations aux équipements de toiture.</p>
           <QuoteLink />
         </div>
       </header>
@@ -86,7 +86,7 @@ export default function WorkPage() {
                 </div>
                 <div className="work-notes">
                   <p>{entry.text}</p>
-                  {entry.film && <SiteFilm name={entry.film} />}
+                  {"film" in entry && <SiteFilm name={entry.film} />}
                 </div>
               </div>
             </div>
