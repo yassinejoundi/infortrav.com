@@ -86,6 +86,22 @@ export default function TechnicalPage() {
             </div>
           </div>
         </section>
+
+        <section className="shell tech-section workshop-views" aria-labelledby="workshop-title">
+          <div className="tech-copy" data-reveal>
+            <h2 id="workshop-title">Les gaines dans un local professionnel</h2>
+            <p>À l’intérieur, la gaine descend de la charpente jusqu’à la grille. En façade, le conduit métallique suit le mur et passe au-dessus de l’entrée.</p>
+            <Link className="text-action" href={routes.work}>
+              Voir les réalisations <ArrowUpRightIcon size={18} aria-hidden />
+            </Link>
+          </div>
+          {[photos.duct, photos.exteriorDuct].map((photo) => (
+            <figure key={photo.src} data-reveal data-reveal-image>
+              <ProjectPhoto photo={photo} sizes="(min-width: 85rem) 340px, (min-width: 48rem) 27vw, 45vw" />
+              <figcaption>{photo.caption}</figcaption>
+            </figure>
+          ))}
+        </section>
       </article>
     </ScrollReveal>
   );

@@ -57,3 +57,18 @@
 @media (hover: hover) {
   .climate .text-action:hover { color: var(--accent); }
 }
+
+.workshop-views {
+  display: grid;
+  gap: 2rem clamp(0.75rem, 2vw, 2rem);
+  grid-template-columns: 1fr 1fr;
+}
+.workshop-views .tech-copy { grid-column: 1 / -1; }
+.tech-copy .text-action { margin-block-start: 1rem; }
+.tech-copy .service-actions .text-action { margin: 0; }
+.workshop-views .project-photo { aspect-ratio: 3 / 4; }
+@media (min-width: 52rem) {
+  .workshop-views { grid-template-columns: 5fr 3fr 3fr; }
+  .workshop-views .tech-copy { grid-column: auto; align-self: center; padding-inline-end: 2rem; }
+  .workshop-views figure:last-child { margin-block-start: 3rem; }
+}

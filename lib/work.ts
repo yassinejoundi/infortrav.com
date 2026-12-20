@@ -47,6 +47,16 @@ export const photos = {
     alt: "Poutres métalliques blanches au-dessus du chantier",
     caption: "Ossature métallique avant la pose de la couverture",
   },
+  duct: {
+    src: media + "gaine-atelier.webp",
+    alt: "Gaine cylindrique et grille suspendues sous la charpente métallique",
+    caption: "Gaine en hauteur dans un atelier",
+  },
+  exteriorDuct: {
+    src: media + "gaine-exterieure.webp",
+    alt: "Conduit coudé en tôle au-dessus d’une porte, avec une échelle contre le mur",
+    caption: "Pose d’un conduit en façade",
+  },
   workshop: {
     src: media + "batiment-professionnel.webp",
     alt: "Équipements en hauteur le long du mur extérieur d’un bâtiment industriel",
