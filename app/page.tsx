@@ -3,9 +3,9 @@ import { About } from "@/components/home/about";
 import { Fieldwork } from "@/components/home/fieldwork";
 import { Hero } from "@/components/home/hero";
 import { Preparation } from "@/components/home/preparation";
-import { HomeQuote } from "@/components/home/quote";
 import { Services } from "@/components/home/services";
 import { Work } from "@/components/home/work";
+import { QuoteBand } from "@/components/site/quote-band";
 import { ScrollReveal } from "@/components/site/scroll-reveal";
 import { siteName } from "@/lib/site";
 import { photos } from "@/lib/work";
@@ -37,7 +37,11 @@ export default function Home() {
       <Work />
       <About />
       <Preparation />
-      <HomeQuote />
+      <QuoteBand
+        title="Décrivez votre chantier"
+        summary="Indiquez la ville et les travaux envisagés pour préparer votre demande de devis."
+        image={photos.hero.src}
+      />
     </ScrollReveal>
   );
 }

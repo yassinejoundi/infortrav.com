@@ -1,0 +1,70 @@
+.quote-band {
+  --focus: var(--canvas);
+  position: relative;
+  isolation: isolate;
+  background: var(--ink);
+  color: var(--canvas);
+  padding-block: 10.5rem 3rem;
+}
+
+.quote-band-photo {
+  position: absolute;
+  z-index: -1;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: 15rem;
+}
+.quote-band-photo img { object-fit: cover; object-position: center 42%; }
+.quote-band-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom in oklab, transparent 15%, var(--quote-photo-shade) 66%, var(--ink) 100%);
+}
+
+.quote-band-copy { max-inline-size: 32rem; }
+.quote-band h2 {
+  max-inline-size: 17ch;
+  font-size: clamp(2.125rem, 4vw, 3.75rem);
+  font-weight: 550;
+  letter-spacing: -0.035em;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+.quote-band p {
+  max-inline-size: 46ch;
+  margin-block-start: 1rem;
+  color: var(--on-dark);
+  font-size: 1.125rem;
+}
+.quote-band-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  margin-block-start: 1.5rem;
+}
+.quote-band .text-action { color: var(--canvas); text-decoration-color: currentColor; }
+
+@media (hover: hover) {
+  .quote-band .text-action:hover { text-decoration-thickness: 2px; }
+}
+@media (min-width: 56rem) {
+  .quote-band { padding-block: clamp(5rem, 8vw, 8rem); }
+  .quote-band-photo { inset-block: 0; inset-inline-start: 28%; block-size: auto; }
+  .quote-band-photo::after {
+    background: linear-gradient(to right in oklab, var(--ink), var(--quote-photo-shade) 44%, transparent);
+  }
+  .quote-band:dir(rtl) .quote-band-photo::after {
+    background: linear-gradient(to left in oklab, var(--ink), var(--quote-photo-shade) 44%, transparent);
+  }
+  .quote-band-actions { margin-block-start: 2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .quote-band-actions a { transition: none; }
+}
+@media (forced-colors: active) {
+  .quote-band { padding-block: 3rem; }
+  .quote-band-photo { display: none; }
+  .quote-band .action { border-color: LinkText; }
+}

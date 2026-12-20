@@ -20,6 +20,7 @@
   --focus: var(--orange-ink);
   --accent: var(--orange);
   --photo-shade: rgb(0 0 0 / 62%);
+  --quote-photo-shade: color-mix(in oklab, var(--ink) 84%, transparent);
   --backdrop: rgb(0 0 0 / 80%);
 }
 
