@@ -2,13 +2,23 @@ import { ArrowDownIcon } from "@phosphor-icons/react/ssr";
 import type { Metadata } from "next";
 import { ProjectPhoto } from "@/components/site/project-photo";
 import { QuoteLink } from "@/components/site/quote-link";
+import { ScrollReveal } from "@/components/site/scroll-reveal";
 import { routes, siteName } from "@/lib/site";
-import { cabinetWork, coolingWork, facadeWork, foundationsWork } from "@/lib/work";
+import { cabinetWork, coolingWork, facadeWork, foundationsWork, photos } from "@/lib/work";
 import "./work.css";
 
 const title = "Réalisations";
 const description = "Découvrez les chantiers d’INFOR TRAV en photos et en vidéo, du ferraillage des fondations à la pose des unités de climatisation.";
-const portfolio = [facadeWork, foundationsWork, cabinetWork, coolingWork];
+const portfolio = [
+  {
+    ...facadeWork,
+    detail: photos.corner,
+    text: "Au-dessus des vitrines, l’ossature reste visible sur la gauche. Les panneaux rouges et gris déjà posés suivent l’angle du bâtiment.",
+  },
+  foundationsWork,
+  cabinetWork,
+  coolingWork,
+];
 
 export const metadata: Metadata = {
   title,
@@ -44,15 +54,35 @@ export default function WorkPage() {
           </a>
         ))}
       </nav>
-      {portfolio.map(({ id, photo, trade }) => (
-        <section key={id} id={id} className="shell destination-row">
-          <div>
-            <p>{trade}</p>
-            <h2>{photo.caption}</h2>
-          </div>
-          <ProjectPhoto photo={photo} sizes="(min-width: 85rem) 685px, (min-width: 48rem) 50vw, calc(100vw - 2rem)" />
-        </section>
-      ))}
+      <ScrollReveal>
+        {portfolio.map((entry) => (
+          "detail" in entry ? (
+            <section key={entry.id} id={entry.id} className="work-entry">
+              <div className="shell">
+                <div className="work-pair" data-reveal-image>
+                  <ProjectPhoto photo={entry.photo} eager sizes="(min-width: 85rem) 840px, (min-width: 40rem) 65vw, 100vw" />
+                  <ProjectPhoto photo={entry.detail} sizes="(min-width: 85rem) 420px, (min-width: 40rem) 33vw, 100vw" />
+                </div>
+                <div className="work-copy" data-reveal>
+                  <div>
+                    <p className="trade-label">{entry.trade}</p>
+                    <h2>{entry.photo.caption}</h2>
+                  </div>
+                  <p>{entry.text}</p>
+                </div>
+              </div>
+            </section>
+          ) : (
+            <section key={entry.id} id={entry.id} className="shell destination-row">
+              <div>
+                <p>{entry.trade}</p>
+                <h2>{entry.photo.caption}</h2>
+              </div>
+              <ProjectPhoto photo={entry.photo} sizes="50vw" />
+            </section>
+          )
+        ))}
+      </ScrollReveal>
     </article>
   );
 }

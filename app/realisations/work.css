@@ -55,3 +55,35 @@
 @media (max-width: 23rem) {
   .work-index { column-gap: 0.5rem; font-size: 0.875rem; }
 }
+
+.work-entry { padding-block: var(--section-space); }
+.work-entry:first-child { padding-top: clamp(1.5rem, 3vw, 3rem); }
+.work-pair { display: grid; gap: clamp(0.75rem, 1.65vw, 1.5rem); }
+.work-pair .project-photo { aspect-ratio: 4 / 3; }
+.work-pair .project-photo + .project-photo { aspect-ratio: 5 / 4; }
+.work-copy {
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+  display: grid;
+  gap: 1rem;
+}
+.work-copy h2 {
+  margin-top: 0.75rem;
+  font-size: clamp(1.875rem, 3.4vw, 3.25rem);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.work-copy > p {
+  color: var(--muted);
+  font-size: 1.0625rem;
+  max-width: 54ch;
+}
+@media (min-width: 40rem) {
+  .work-pair { grid-template-columns: 2fr 1fr; }
+  .work-pair .project-photo { aspect-ratio: 1.6; }
+  .work-pair .project-photo + .project-photo { aspect-ratio: 0.8; }
+}
+@media (min-width: 48rem) {
+  .work-copy { grid-template-columns: 7fr 5fr; gap: 1.5rem; }
+}
