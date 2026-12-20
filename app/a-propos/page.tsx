@@ -65,6 +65,24 @@ export default function AboutPage() {
             </a>
           </address>
         </section>
+
+        <section className="shell about-section about-team" aria-labelledby="team-title">
+          <div className="about-copy" data-reveal>
+            <h2 id="team-title">Notre équipe sur le terrain</h2>
+            <p>Sur un chantier, une partie de notre travail disparaît sous les finitions. Avant la dernière couche de peinture, il y a les murs à préparer et les câbles à raccorder.</p>
+            <p>Ces images montrent notre équipe à l’œuvre, en façade, à l’intérieur et devant une armoire électrique.</p>
+          </div>
+          <video
+            controls
+            playsInline
+            preload="none"
+            width="1296"
+            height="768"
+            poster="/medias/equipe.webp"
+            src="/medias/equipe.mp4"
+            aria-label="L’équipe prépare des murs et intervient sur une armoire électrique. Vues d’une façade, d’un plafond et d’une terrasse. Film sans son de 12 secondes."
+          />
+        </section>
       </article>
     </ScrollReveal>
   );
