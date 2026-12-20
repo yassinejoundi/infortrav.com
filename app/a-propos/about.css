@@ -169,3 +169,19 @@
 @media (hover: hover) {
   .about-projects a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
 }
+
+.about-identity { display: grid; gap: 2rem; }
+.about-identity dl > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.25rem 1.5rem;
+  flex-wrap: wrap;
+  padding-block: 1rem;
+  border-block-end: 1px solid var(--divider);
+}
+.about-identity dt { color: var(--muted); }
+.about-identity dd { font-weight: 600; font-variant-numeric: tabular-nums; user-select: all; }
+@media (min-width: 54rem) {
+  .about-identity { grid-template-columns: 5fr 7fr; }
+}

@@ -26,6 +26,14 @@ export const metadata: Metadata = {
   },
 };
 
+const identifiers = [
+  ["Registre de commerce (RC)", "27215"],
+  ["Identifiant fiscal (IF)", "18783679"],
+  ["Identifiant commun de l’entreprise (ICE)", "002152634000021"],
+  ["Affiliation à la CNSS", "4868660"],
+  ["Taxe professionnelle (PAT)", "22480167"],
+];
+
 export default function AboutPage() {
   return (
     <ScrollReveal>
@@ -139,6 +147,18 @@ export default function AboutPage() {
               ))}
             </ul>
           </div>
+        </section>
+
+        <section className="shell about-section about-identity" aria-labelledby="identity-title">
+          <h2 id="identity-title">Identifiants de l’entreprise</h2>
+          <dl>
+            {identifiers.map(([label, value]) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
         </section>
       </article>
     </ScrollReveal>
