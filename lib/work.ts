@@ -57,6 +57,10 @@ export const photos = {
     alt: "Conduit coudé en tôle au-dessus d’une porte, avec une échelle contre le mur",
     caption: "Pose d’un conduit en façade",
   },
+  atelier: {
+    src: media + "atelier.webp",
+    alt: "Intérieur d’un atelier avec charpente bleue, conduits et machines",
+  },
   workshop: {
     src: media + "batiment-professionnel.webp",
     alt: "Équipements en hauteur le long du mur extérieur d’un bâtiment industriel",

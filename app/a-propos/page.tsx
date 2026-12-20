@@ -105,6 +105,20 @@ export default function AboutPage() {
             </ul>
           </div>
         </section>
+
+        <section className="shell about-section about-places" aria-labelledby="places-title">
+          <h2 id="places-title">À la maison et en atelier</h2>
+          <div className="places-pair">
+            <figure data-reveal data-reveal-image>
+              <ProjectPhoto photo={photos.terrace} sizes="(min-width: 85rem) 690px, (min-width: 48rem) 52vw, 100vw" />
+              <figcaption>Sur cette terrasse, les stores couvrent le coin repas et le salon de jardin.</figcaption>
+            </figure>
+            <figure data-reveal data-reveal-image>
+              <ProjectPhoto photo={photos.atelier} sizes="(min-width: 85rem) 550px, (min-width: 48rem) 40vw, 100vw" />
+              <figcaption>Dans cet atelier, les gaines passent sous la charpente, au-dessus des postes de travail.</figcaption>
+            </figure>
+          </div>
+        </section>
       </article>
     </ScrollReveal>
   );

@@ -118,3 +118,15 @@
 @media (hover: hover) {
   .about-trades a:hover { color: var(--orange-ink); }
 }
+
+.places-pair {
+  display: grid;
+  gap: 2rem;
+  margin-block-start: 2rem;
+}
+.places-pair .project-photo { aspect-ratio: 4 / 3; }
+.places-pair figure:first-child .project-photo { aspect-ratio: 5 / 3; }
+.places-pair figcaption { max-width: 60ch; font-size: 1rem; }
+@media (min-width: 48rem) {
+  .places-pair { grid-template-columns: 5fr 4fr; }
+}
