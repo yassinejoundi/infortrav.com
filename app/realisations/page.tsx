@@ -22,7 +22,12 @@ const portfolio = [
     text: "Dans la tranchée, les armatures sont en place avant le coulage du béton. Sur la vue de l’immeuble, les murs en brique montent entre les dalles.",
     film: "chantiers" as const,
   },
-  cabinetWork,
+  {
+    ...cabinetWork,
+    detail: photos.cables,
+    text: "Les câbles arrivent par le haut de l’armoire. À l’intérieur, on distingue les cosses qui relient chaque câble aux barres de cuivre.",
+    film: "installations" as const,
+  },
   coolingWork,
 ];
 
@@ -63,7 +68,7 @@ export default function WorkPage() {
       <ScrollReveal>
         {portfolio.map((entry) => (
           "detail" in entry ? (
-            <section key={entry.id} id={entry.id} className="work-entry">
+            <section key={entry.id} id={entry.id} className={entry.id === cabinetWork.id ? "work-entry dark-section" : "work-entry"}>
               <div className="shell">
                 <div className="work-pair" data-reveal-image>
                   <ProjectPhoto photo={entry.photo} eager={entry.id === facadeWork.id} sizes="(min-width: 85rem) 840px, (min-width: 40rem) 65vw, 100vw" />

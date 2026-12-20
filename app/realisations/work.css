@@ -93,3 +93,24 @@
   #fondations .work-pair { grid-template-columns: 1fr 2fr; }
   #fondations .project-photo + .project-photo { grid-area: 1 / 1; }
 }
+.work-entry.dark-section {
+  background: var(--ink);
+  color: var(--surface);
+  --focus: var(--accent);
+}
+.work-entry.dark-section .work-notes p { color: var(--on-dark); }
+.work-entry.dark-section .film-trigger {
+  --focus: var(--accent);
+  border: 1px solid var(--on-dark);
+}
+#armoire-electrique .work-pair { grid-template-columns: repeat(2, 1fr); }
+#armoire-electrique .project-photo { aspect-ratio: 3 / 4; }
+@media (min-width: 60rem) {
+  #armoire-electrique .shell {
+    display: grid;
+    align-items: center;
+    grid-template-columns: 7fr 5fr;
+    gap: 5vw;
+  }
+  #armoire-electrique .work-copy { grid-template-columns: auto; margin-top: 0; }
+}
