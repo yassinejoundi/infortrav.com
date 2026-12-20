@@ -2,7 +2,7 @@ import { ArrowDownIcon } from "@phosphor-icons/react/ssr";
 import type { Metadata } from "next";
 import { PhotoPair } from "./photo-pair";
 import { QuoteLink } from "@/components/site/quote-link";
-import { ServiceQuote } from "@/components/site/service-page";
+import { QuoteBand } from "@/components/site/quote-band";
 import { SiteFilm } from "@/components/site/site-film";
 import { ScrollReveal } from "@/components/site/scroll-reveal";
 import { routes, siteName } from "@/lib/site";
@@ -97,9 +97,10 @@ export default function WorkPage() {
             </div>
           </section>
         ))}
-        <ServiceQuote
-          title="Parlons de vos travaux"
-          summary="Indiquez la ville et décrivez votre projet. Si une réalisation vous intéresse, précisez laquelle dans votre demande."
+        <QuoteBand
+          title="Décrivez le résultat souhaité"
+          summary="Si une réalisation vous intéresse, indiquez laquelle et ce que vous aimeriez reprendre pour votre chantier."
+          image={photos.facade.src}
         />
       </ScrollReveal>
     </article>
