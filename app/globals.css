@@ -240,35 +240,6 @@ figcaption {
   .footer-grid { grid-template-columns: 1.4fr 0.9fr 1.2fr 1fr; }
 }
 
-.destination {
-  padding-block: var(--section-space);
-}
-.destination-intro { margin-bottom: 2.5rem; }
-.destination h1 {
-  font-size: clamp(2.5rem, 5.5vw, 5.25rem);
-  line-height: 1.04;
-  letter-spacing: -0.04em;
-  font-weight: 550;
-}
-.destination h2 {
-  font-size: clamp(1.5rem, 2.5vw, 2.25rem);
-  line-height: 1.15;
-  font-weight: 550;
-}
-.destination p, .destination-caption {
-  color: var(--muted);
-  margin-block: 0.75rem;
-  max-width: 56ch;
-}
-.destination .action { margin-top: 0.75rem; }
-.destination-row {
-  display: grid;
-  gap: 1.5rem;
-  padding-block: 1.75rem;
-  border-top: 1px solid var(--divider);
-}
-.destination-row[id] { scroll-margin-top: 1rem; }
-
 @media (hover: hover) {
   .action:hover { background: var(--orange-pressed); }
   .action--ink:hover { background: var(--surface); color: var(--ink); }
@@ -277,7 +248,6 @@ figcaption {
 }
 @media (min-width: 48rem) {
   :root { --gutter: 2.5rem; }
-  .destination-row { grid-template-columns: 0.85fr 1.15fr; gap: 3rem; }
 }
 
 .trade-label {
