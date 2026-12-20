@@ -19,6 +19,7 @@ export const navigation = [
 ] as const;
 
 export const contact = {
+  city: "Sidi Ameur El Hadi",
   phone: "06 61 78 50 89",
   phoneHref: "tel:+212661785089",
   email: "taouilahmed@libero.it",
