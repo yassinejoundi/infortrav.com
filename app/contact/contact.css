@@ -1,0 +1,60 @@
+.contact-grid {
+  display: grid;
+  gap: 2rem;
+  align-items: start;
+  padding-block: clamp(2rem, 5vw, 5rem) var(--section-space);
+}
+.contact-page h1, .contact-page h2 {
+  font-weight: 620;
+  line-height: 1.05;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+.contact-page h1 {
+  font-size: clamp(2.5rem, 4.7vw, 4.25rem);
+  margin-block: 1rem;
+}
+.contact-page h1::after {
+  content: "";
+  display: inline-block;
+  width: 0.13em;
+  height: 0.13em;
+  background: var(--accent);
+  margin-left: 0.05em;
+}
+.contact-page header > p:last-child { color: var(--muted); font-size: 1.125rem; }
+.contact-direct {
+  --focus: var(--accent);
+  background: var(--ink);
+  color: var(--surface);
+  border-radius: var(--radius-image);
+  overflow: hidden;
+}
+.contact-direct address {
+  font-style: normal;
+  padding: 0.5rem clamp(1rem, 3vw, 2.5rem);
+}
+.contact-direct address > * {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 1.25rem;
+  font-size: 0.9375rem;
+  color: var(--on-dark);
+}
+.contact-direct address > * + * { border-top: 1px solid var(--dark-divider); }
+.contact-direct svg { flex: none; color: var(--accent); }
+.contact-direct svg:last-child { margin-left: auto; color: inherit; }
+.contact-direct strong {
+  display: block;
+  color: var(--surface);
+  font-size: clamp(1.125rem, 1.65vw, 1.5rem);
+  font-weight: 570;
+  overflow-wrap: anywhere;
+}
+@media (hover: hover) {
+  .contact-direct a:hover strong { color: var(--accent); }
+}
+@media (min-width: 60rem) {
+  .contact-grid { grid-template-columns: 7fr 5fr; gap: 6vw; }
+}

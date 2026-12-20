@@ -1,59 +1,67 @@
-import { EnvelopeSimpleIcon, PhoneIcon } from "@phosphor-icons/react/ssr";
+import { ArrowUpRightIcon, EnvelopeSimpleIcon, PhoneIcon } from "@phosphor-icons/react/ssr";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { buildingServices, technicalServices } from "@/lib/services";
-import { contact, quoteLabel, routes } from "@/lib/site";
+import { contact, quoteLabel, routes, siteName } from "@/lib/site";
+import { photos } from "@/lib/work";
+import "./contact.css";
 
-const description = "Contactez INFOR TRAV par téléphone ou par e-mail pour présenter votre projet et demander un devis.";
+const description = "Préparez votre demande de devis pour vos travaux de construction, de rénovation, de finition, d’électricité ou de climatisation. Contactez INFOR TRAV à Sidi Kacem.";
 
 export const metadata: Metadata = {
   title: quoteLabel,
   description,
   alternates: { canonical: routes.contact },
+  openGraph: {
+    title: quoteLabel + " | " + siteName,
+    description,
+    locale: "fr_MA",
+    type: "website",
+    url: routes.contact,
+    images: [{ url: photos.storefront.src, alt: photos.storefront.alt }],
+  },
 };
 
-function EmailDraft({ serviceName }: { serviceName?: string }) {
+function EmailLink({ serviceName }: { serviceName?: string }) {
   const subject = serviceName ? quoteLabel + " – " + serviceName : quoteLabel;
-
   return (
-    <>
-      <a className="text-action" href={"mailto:" + contact.email + "?subject=" + encodeURIComponent(subject)}>
-        <EnvelopeSimpleIcon size={20} aria-hidden="true" /> Écrire par e-mail
-      </a>
-      <p>{contact.email}</p>
-      {serviceName && <p>Votre devis concerne « {serviceName} ».</p>}
-    </>
+    <a href={"mailto:" + contact.email + "?subject=" + encodeURIComponent(subject)}>
+      <EnvelopeSimpleIcon size={24} aria-hidden />
+      <span>Écrire par e-mail<strong>{contact.email}</strong></span>
+      <ArrowUpRightIcon size={18} aria-hidden />
+    </a>
   );
 }
 
-async function ServiceEmailDraft({ searchParams }: Pick<PageProps<"/contact">, "searchParams">) {
+async function ServiceEmail({ searchParams }: Pick<PageProps<"/contact">, "searchParams">) {
   const { service } = await searchParams;
   const selected = [...buildingServices, ...technicalServices].find(({ id }) => id === service);
-
-  return <EmailDraft serviceName={selected?.name} />;
+  return <EmailLink serviceName={selected?.name} />;
 }
 
 export default function ContactPage({ searchParams }: PageProps<"/contact">) {
   return (
-    <article className="shell destination">
-      <header className="destination-intro">
-        <h1>{quoteLabel}</h1>
-        <p>Indiquez le type de travaux, la ville et décrivez brièvement votre projet.</p>
-      </header>
-      <div className="destination-row">
-        <section>
-          <h2>Par téléphone</h2>
-          <a className="text-action" href={contact.phoneHref}>
-            <PhoneIcon size={20} aria-hidden="true" /> Appeler INFOR TRAV
-          </a>
-          <p>{contact.phone}</p>
-        </section>
-        <section>
-          <h2>Par e-mail</h2>
-          <Suspense fallback={<EmailDraft />}>
-            <ServiceEmailDraft searchParams={searchParams} />
-          </Suspense>
-        </section>
+    <article className="contact-page">
+      <div className="shell contact-grid">
+        <div>
+          <header>
+            <p className="trade-label">Contact</p>
+            <h1>{quoteLabel}</h1>
+            <p>Où se trouve votre chantier et quels travaux envisagez-vous ?</p>
+          </header>
+        </div>
+        <aside className="contact-direct" aria-label="Coordonnées">
+          <address>
+            <a href={contact.phoneHref}>
+              <PhoneIcon size={24} aria-hidden />
+              <span>Appeler INFOR TRAV<strong>{contact.phone}</strong></span>
+              <ArrowUpRightIcon size={18} aria-hidden />
+            </a>
+            <Suspense fallback={<EmailLink />}>
+              <ServiceEmail searchParams={searchParams} />
+            </Suspense>
+          </address>
+        </aside>
       </div>
     </article>
   );
