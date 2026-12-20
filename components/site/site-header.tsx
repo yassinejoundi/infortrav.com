@@ -1,68 +1,104 @@
 "use client";
 
-import { ListIcon, XIcon } from "@phosphor-icons/react/ssr";
+import { ArrowUpRightIcon, ListIcon, PhoneIcon, XIcon } from "@phosphor-icons/react/ssr";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { navigation, routes } from "@/lib/site";
+import { contact, navigation, routes } from "@/lib/site";
 import { BrandLink } from "./brand-link";
 import { QuoteLink } from "./quote-link";
 
 export function SiteHeader() {
   const pathname = usePathname();
   const previousPathname = useRef(pathname);
-  const [openedOn, setOpenedOn] = useState<string | null>(null);
-  const toggle = useRef<HTMLButtonElement>(null);
-  const open = openedOn === pathname;
+  const menu = useRef<HTMLDialogElement>(null);
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
     if (previousPathname.current === pathname) return;
     previousPathname.current = pathname;
-    document.getElementById("contenu")?.focus({ preventScroll: true });
+    menu.current?.close();
+    if (!window.location.hash) {
+      document.getElementById("contenu")?.focus({ preventScroll: true });
+    }
   }, [pathname]);
 
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 74rem)");
+    function onResize() {
+      if (desktop.matches && menu.current?.open) {
+        menu.current.close();
+        document.querySelector<HTMLElement>(".desktop-nav a")?.focus();
+      }
+    }
+    desktop.addEventListener("change", onResize);
+    return () => desktop.removeEventListener("change", onResize);
+  }, []);
+
+  const links = (
+    <ul>
+      {navigation.map(({ href, title }) => (
+        <li key={href}>
+          <Link href={href} aria-current={pathname === href ? "page" : undefined}>
+            {title} <ArrowUpRightIcon size={22} aria-hidden />
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+  const logo = <BrandLink current={pathname === routes.home} />;
+  const quote = <QuoteLink current={pathname === routes.contact} />;
+
   return (
-    <header
-      className="site-header"
-      onKeyDown={(event) => {
-        if (event.key === "Escape" && open) {
-          setOpenedOn(null);
-          toggle.current?.focus();
-        }
-      }}
-    >
+    <header className="site-header" id="haut">
       <div className="shell header-row">
-        <div onClickCapture={() => setOpenedOn(null)}><BrandLink current={pathname === routes.home} /></div>
+        {logo}
+        <nav className="desktop-nav" aria-label="Navigation principale">
+          {links}
+          <a className="header-call" href={contact.phoneHref} aria-label={"Appeler le " + contact.phone}>
+            <PhoneIcon size={21} aria-hidden />
+          </a>
+          {quote}
+        </nav>
         <button
-          type="button"
           className="menu-toggle"
-          ref={toggle}
+          type="button"
           aria-expanded={open}
-          aria-controls="site-navigation"
-          onClick={() => setOpenedOn(open ? null : pathname)}
-        >
-          {open ? <XIcon size={22} aria-hidden="true" /> : <ListIcon size={22} aria-hidden="true" />}
-          Menu
-        </button>
-        <nav
-          className="site-nav"
-          id="site-navigation"
-          aria-label="Navigation principale"
-          data-open={open}
-          onClick={(event) => {
-            if ((event.target as Element).closest("a")) setOpenedOn(null);
+          aria-haspopup="dialog"
+          aria-controls="mobile-menu"
+          onClick={() => {
+            menu.current?.showModal();
+            setOpen(true);
           }}
         >
-          <ul>
-            {navigation.map(({ href, title }) => (
-              <li key={href}>
-                <Link href={href} aria-current={pathname === href ? "page" : undefined}>{title}</Link>
-              </li>
-            ))}
-          </ul>
-          <QuoteLink current={pathname === routes.contact} />
-        </nav>
+          Menu <ListIcon size={24} aria-hidden />
+        </button>
       </div>
+      <dialog
+        id="mobile-menu"
+        ref={menu}
+        aria-label="Menu principal"
+        onClose={() => setOpen(false)}
+        onClick={(event) => {
+          if ((event.target as Element).closest("a")) menu.current?.close();
+        }}
+      >
+        <div className="menu-bar">
+          <div className="shell header-row">
+            {logo}
+            <button type="button" className="menu-toggle" onClick={() => menu.current?.close()}>
+              Fermer <XIcon size={22} aria-hidden />
+            </button>
+          </div>
+        </div>
+        <nav className="shell mobile-nav" aria-label="Navigation principale">
+          {links}
+          {quote}
+          <a className="menu-phone" href={contact.phoneHref}>
+            <PhoneIcon size={20} aria-hidden /> Appeler le {contact.phone}
+          </a>
+        </nav>
+      </dialog>
     </header>
   );
 }
