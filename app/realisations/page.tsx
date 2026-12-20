@@ -1,6 +1,6 @@
 import { ArrowDownIcon } from "@phosphor-icons/react/ssr";
 import type { Metadata } from "next";
-import { ProjectPhoto } from "@/components/site/project-photo";
+import { PhotoPair } from "./photo-pair";
 import { QuoteLink } from "@/components/site/quote-link";
 import { ServiceQuote } from "@/components/site/service-page";
 import { SiteFilm } from "@/components/site/site-film";
@@ -72,16 +72,17 @@ export default function WorkPage() {
       </nav>
       <ScrollReveal>
         {portfolio.map((entry) => (
-          <section key={entry.id} id={entry.id} className={entry.id === cabinetWork.id ? "work-entry dark-section" : "work-entry"}>
+          <section key={entry.id} id={entry.id} aria-labelledby={entry.id + "-title"} className={entry.id === cabinetWork.id ? "work-entry dark-section" : "work-entry"}>
             <div className="shell">
-              <div className="work-pair" data-reveal={entry.id === facadeWork.id ? undefined : ""} data-reveal-image>
-                <ProjectPhoto photo={entry.photo} eager={entry.id === facadeWork.id} sizes="(min-width: 85rem) 840px, (min-width: 40rem) 65vw, 100vw" />
-                <ProjectPhoto photo={entry.detail} sizes="(min-width: 85rem) 580px, (min-width: 40rem) 45vw, 100vw" />
-              </div>
+              <PhotoPair
+                photos={[entry.photo, entry.detail]}
+                trade={entry.trade}
+                lead={entry.id === facadeWork.id}
+              />
               <div className="work-copy" data-reveal>
                 <div>
                   <p className="trade-label">{entry.trade}</p>
-                  <h2>{entry.photo.caption}</h2>
+                  <h2 id={entry.id + "-title"}>{entry.photo.caption}</h2>
                 </div>
                 <div className="work-notes">
                   <p>{entry.text}</p>
