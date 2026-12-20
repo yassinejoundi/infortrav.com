@@ -1,0 +1,15 @@
+.technical .service-intro h1 {
+  max-width: 13ch;
+  font-size: clamp(2.375rem, 10.8vw, 5rem);
+}
+.technical .service-image img { object-position: 90% center; }
+@media (min-width: 50rem) {
+  .technical .service-intro h1 { font-size: min(5.9vw, 5rem); }
+}
+.technical h2 {
+  font-size: clamp(1.875rem, 3.4vw, 3.5rem);
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+  font-weight: 550;
+  text-wrap: balance;
+}

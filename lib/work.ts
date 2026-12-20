@@ -1,6 +1,10 @@
 const media = "/medias/";
 
 export const photos = {
+  rooftop: {
+    src: media + "illustration-climatisation.webp",
+    alt: "Illustration de trois unités de climatisation sur un toit au soleil couchant",
+  },
   villa: {
     src: media + "illustration-villa.webp",
     alt: "Illustration d’une villa en construction avec murs en brique et dalles en béton",
