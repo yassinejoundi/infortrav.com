@@ -17,6 +17,7 @@
   --section-space: clamp(3.5rem, 7vw, 6rem);
   --focus: var(--orange-ink);
   --accent: var(--orange);
+  --photo-shade: rgb(0 0 0 / 62%);
   --backdrop: rgb(0 0 0 / 80%);
 }
 
@@ -75,7 +76,7 @@ body {
 }
 .header-row { min-height: 4.75rem; justify-content: space-between; }
 .brand-link { width: fit-content; }
-.brand-link img { width: clamp(8rem, 14vw, 10.75rem); height: auto; }
+.brand-link img { width: clamp(8rem, 12vw, 10.75rem); height: auto; }
 .desktop-nav { display: none; }
 .site-header li a, .menu-toggle { font-weight: 600; }
 .site-header :where(li a, .action)[aria-current="page"] {

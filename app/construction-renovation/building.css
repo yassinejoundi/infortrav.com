@@ -6,7 +6,7 @@
   --focus: var(--surface);
 }
 .building-hero figure { position: relative; }
-.building-hero .villa-image { aspect-ratio: 1.75; border-radius: 0; }
+.building-hero .villa-image { aspect-ratio: 1.9; border-radius: 0; }
 .villa-image img { object-position: 85% top; }
 .building-hero figcaption {
   position: absolute;
@@ -49,14 +49,25 @@
   margin-block-start: 2rem;
 }
 .building-actions .film-trigger { border: 1px solid var(--on-dark); background: var(--backdrop); }
+@media (max-width: 28rem) {
+  .building-intro .building-actions { gap: 0.75rem; }
+  .building-intro .film-trigger { padding-inline: 0.75rem; gap: 0.5rem; }
+  .building-intro .film-trigger span { display: none; }
+}
+@media (max-width: 23.5rem) {
+  .building-intro .building-actions > button, .building-intro .action {
+    width: 100%;
+    justify-content: center;
+  }
+}
 @media (min-width: 50rem) {
   .building-hero figure { position: absolute; inset: 0; z-index: -1; }
-  .building-hero .villa-image { height: 100%; }
+  .building-hero .villa-image { width: 100%; height: 100%; aspect-ratio: auto; }
   .building-hero .villa-image::after {
-    background: linear-gradient(90deg, var(--backdrop), rgb(0 0 0 / 62%) 38%, transparent 72%);
+    background: linear-gradient(90deg, var(--backdrop), var(--photo-shade) 42%, transparent 72%);
   }
   .building-intro h1 { font-size: min(6.35vw, 5.5rem); }
-  .building-intro p:not(.trade-label) { max-width: min(40vw, 42ch); }
+  .building-intro p:not(.trade-label) { max-width: min(38vw, 42ch); }
 }
 
 .building-service-copy p, .building-quote p {
