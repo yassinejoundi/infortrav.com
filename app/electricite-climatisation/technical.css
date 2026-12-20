@@ -13,3 +13,27 @@
   font-weight: 550;
   text-wrap: balance;
 }
+
+.tech-section { padding-block: var(--section-space); }
+.tech-section:focus-visible { outline-offset: -3px; }
+.tech-split {
+  display: grid;
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+}
+.tech-copy p {
+  margin-block-start: 1rem;
+  max-width: 48ch;
+  color: var(--muted);
+  font-size: 1.0625rem;
+}
+.cabinet-views {
+  display: grid;
+  grid-template-columns: 5fr 4fr;
+  gap: clamp(0.75rem, 1.5vw, 1.5rem);
+  align-items: center;
+}
+.cabinet-views .project-photo { aspect-ratio: 3 / 4; }
+@media (min-width: 48rem) {
+  .tech-split { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+}

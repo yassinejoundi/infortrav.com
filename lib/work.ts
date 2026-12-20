@@ -52,6 +52,10 @@ export const photos = {
     alt: "Équipements en hauteur le long du mur extérieur d’un bâtiment industriel",
     caption: "Équipements fixés sur la façade d’un bâtiment industriel",
   },
+  cables: {
+    src: media + "cables-armoire.webp",
+    alt: "Câbles noirs au-dessus d’une armoire électrique, derrière une échelle",
+  },
   cabinet: {
     src: media + "armoire.webp",
     alt: "Câbles raccordés aux barres de cuivre dans une armoire électrique ouverte",
@@ -93,6 +97,12 @@ export const facadeWork = {
   id: "habillage-facade",
   photo: photos.facade,
   trade: "Travaux de finition",
+} as const;
+
+export const cabinetWork = {
+  id: "armoire-electrique",
+  photo: photos.cabinet,
+  trade: "Électricité",
 } as const;
 
 export const selectedWork = [

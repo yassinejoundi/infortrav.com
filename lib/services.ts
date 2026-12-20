@@ -22,7 +22,7 @@ export const technicalServices = [
   {
     id: "electricite",
     name: "Électricité",
-    description: "Prévoir vos installations électriques lors d’une construction ou d’une rénovation.",
+    description: "INFOR TRAV réalise les installations électriques de votre logement ou de votre local professionnel. Pour préparer les travaux, indiquez où vous souhaitez placer les prises, les éclairages et les appareils à alimenter.",
   },
   {
     id: "climatisation",
