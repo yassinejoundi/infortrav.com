@@ -5,6 +5,7 @@ import { buildingServices, technicalServices } from "@/lib/services";
 import { contact, quoteLabel, routes, siteName } from "@/lib/site";
 import { SiteFilm } from "@/components/site/site-film";
 import { ProjectPhoto } from "@/components/site/project-photo";
+import { QuoteBand } from "@/components/site/quote-band";
 import { photos } from "@/lib/work";
 import { QuoteRequest } from "./quote-request";
 import "./contact.css";
@@ -114,6 +115,15 @@ export default function ContactPage({ searchParams }: PageProps<"/contact">) {
           </details>
         </div>
       </section>
+      <QuoteBand
+        title="Échangez directement avec nous"
+        summary="Si vous avez déjà préparé un descriptif ou des photos, joignez-les à votre e-mail."
+        image={photos.atelier.src}
+      >
+        <a className="action" href={"mailto:" + contact.email + "?subject=" + encodeURIComponent(quoteLabel)}>
+          <EnvelopeSimpleIcon size={20} aria-hidden="true" /> Écrire par e-mail
+        </a>
+      </QuoteBand>
     </article>
   );
 }

@@ -4,7 +4,7 @@
   align-items: start;
   padding-block: clamp(2rem, 5vw, 5rem) var(--section-space);
 }
-.contact-page h1, .contact-page h2 {
+.contact-page h1, .contact-page :is(.quote-review, .contact-guide, .contact-questions) h2 {
   font-weight: 620;
   line-height: 1.05;
   letter-spacing: -0.05em;
@@ -109,7 +109,7 @@
 
 .contact-guide { background: var(--surface); padding-block: var(--section-space); }
 .contact-guide .shell { display: grid; gap: 2rem 1.5rem; }
-.contact-page section:not(.quote-review) h2 {
+:is(.contact-guide, .contact-questions) h2 {
   font-size: clamp(2rem, 3.5vw, 3.25rem);
   margin-block: 1rem 1.5rem;
 }
