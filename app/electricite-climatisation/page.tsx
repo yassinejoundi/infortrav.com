@@ -7,7 +7,7 @@ import { ScrollReveal } from "@/components/site/scroll-reveal";
 import { ServiceHero, ServiceIndex } from "@/components/site/service-page";
 import { serviceGroups, technicalServices } from "@/lib/services";
 import { routes, siteName } from "@/lib/site";
-import { cabinetWork, photos } from "@/lib/work";
+import { cabinetWork, coolingWork, photos } from "@/lib/work";
 import "./technical.css";
 
 const title = serviceGroups[1].title;
@@ -62,15 +62,29 @@ export default function TechnicalPage() {
           </figure>
         </section>
 
-        <section className="shell destination-row" id={cooling.id}>
-          <div>
-            <h2>{cooling.name}</h2>
-            <p>{cooling.description}</p>
-            <Link href={routes.work + "#climatisation-toiture"} className="text-action">
-              Voir cette réalisation <ArrowUpRightIcon size={17} aria-hidden />
-            </Link>
+        <section className="tech-section climate" id={cooling.id} tabIndex={-1} aria-labelledby="climate-title">
+          <div className="shell">
+            <div className="tech-copy tech-split" data-reveal>
+              <h2 id="climate-title">{cooling.name}</h2>
+              <div>
+                <p>{cooling.description}</p>
+                <div className="service-actions">
+                  <QuoteLink service={cooling.id} />
+                  <Link href={routes.work + "#" + coolingWork.id} className="text-action">
+                    Voir les unités en toiture <ArrowUpRightIcon size={18} aria-hidden />
+                  </Link>
+                </div>
+              </div>
+            </div>
+            <div className="climate-views">
+              {[photos.indoor, coolingWork.photo].map((photo) => (
+                <figure key={photo.src} data-reveal data-reveal-image>
+                  <ProjectPhoto photo={photo} sizes="(min-width: 85rem) 640px, (min-width: 48rem) 48vw, 100vw" />
+                  <figcaption>{photo.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
           </div>
-          <ProjectPhoto photo={photos.outdoor} sizes="(min-width: 48rem) 50vw, 100vw" />
         </section>
       </article>
     </ScrollReveal>

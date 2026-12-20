@@ -37,3 +37,23 @@
 @media (min-width: 48rem) {
   .tech-split { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
 }
+
+.climate {
+  --focus: var(--accent);
+  background: var(--ink);
+  color: var(--canvas);
+}
+.climate .tech-split { align-items: start; row-gap: 1rem; }
+.climate .tech-copy p { margin: 0; color: var(--on-dark); max-width: 58ch; }
+.climate .text-action { color: var(--canvas); text-decoration-color: var(--on-dark); }
+.climate .text-action svg { color: var(--accent); }
+.climate-views { display: grid; gap: 1.5rem; margin-block-start: 2.5rem; }
+.climate figcaption { color: var(--on-dark); }
+@media (min-width: 48rem) {
+  .climate-views { grid-template-columns: 4fr 5fr; }
+  .climate-views figure:first-child .project-photo { aspect-ratio: 4 / 3; }
+  .climate-views figure:last-child .project-photo { aspect-ratio: 5 / 3; }
+}
+@media (hover: hover) {
+  .climate .text-action:hover { color: var(--accent); }
+}

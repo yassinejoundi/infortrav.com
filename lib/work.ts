@@ -105,7 +105,10 @@ export const cabinetWork = {
   trade: "Électricité",
 } as const;
 
-export const selectedWork = [
-  facadeWork,
-  { id: "climatisation-toiture", photo: photos.outdoor, trade: "Climatisation" },
-] as const;
+export const coolingWork = {
+  id: "climatisation-toiture",
+  photo: photos.outdoor,
+  trade: "Climatisation",
+} as const;
+
+export const selectedWork = [facadeWork, coolingWork] as const;

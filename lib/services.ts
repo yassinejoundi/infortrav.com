@@ -27,7 +27,7 @@ export const technicalServices = [
   {
     id: "climatisation",
     name: "Climatisation",
-    description: "Prévoir une installation de climatisation adaptée aux pièces à équiper.",
+    description: "Vous souhaitez climatiser une chambre, un séjour ou plusieurs bureaux ? Indiquez la surface de chaque pièce, son exposition au soleil et les équipements déjà en place.",
   },
 ] as const;
 
