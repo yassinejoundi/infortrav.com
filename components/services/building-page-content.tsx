@@ -2,7 +2,8 @@ import { ArrowUpRightIcon, PlusIcon } from "@phosphor-icons/react/ssr";
 import Link from "next/link";
 import { ProjectPhoto } from "@/components/site/project-photo";
 import { QuoteLink } from "@/components/site/quote-link";
-import { ServiceHero, ServiceIndex, ServiceQuote } from "@/components/site/service-page";
+import { QuoteBand } from "@/components/site/quote-band";
+import { ServiceHero, ServiceIndex } from "@/components/site/service-page";
 import { ScrollReveal } from "@/components/site/scroll-reveal";
 import { buildingServices, technicalServices } from "@/lib/services";
 import { routes } from "@/lib/site";
@@ -143,9 +144,10 @@ export function BuildingPageContent({ title }: { title: string }) {
         </div>
       </section>
 
-      <ServiceQuote
-        title="Votre projet de travaux"
-        summary="Précisez la ville, le type de bâtiment et les travaux à prévoir."
+      <QuoteBand
+        title="Préparez vos travaux"
+        summary="Précisez le type de bâtiment et les travaux à réaliser, de la construction aux finitions."
+        image={photos.foundations.src}
       />
     </ScrollReveal>
   );
