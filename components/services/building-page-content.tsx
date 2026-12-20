@@ -1,26 +1,12 @@
-import {
-  ArrowDownIcon,
-  ArrowUpRightIcon,
-  BuildingsIcon,
-  HammerIcon,
-  PaintRollerIcon,
-  PlusIcon,
-  PhoneIcon,
-} from "@phosphor-icons/react/ssr";
+import { ArrowUpRightIcon, PlusIcon } from "@phosphor-icons/react/ssr";
 import Link from "next/link";
 import { ProjectPhoto } from "@/components/site/project-photo";
 import { QuoteLink } from "@/components/site/quote-link";
-import { SiteFilm } from "@/components/site/site-film";
+import { ServiceHero, ServiceIndex, ServiceQuote } from "@/components/site/service-page";
 import { ScrollReveal } from "@/components/site/scroll-reveal";
 import { buildingServices, technicalServices } from "@/lib/services";
-import { contact, routes } from "@/lib/site";
+import { routes } from "@/lib/site";
 import { facadeWork, foundationsWork, photos } from "@/lib/work";
-
-const icons = {
-  construction: BuildingsIcon,
-  renovation: HammerIcon,
-  finitions: PaintRollerIcon,
-};
 
 const examples = {
   construction: foundationsWork,
@@ -38,7 +24,7 @@ function ServiceCopy({ service }: { service: (typeof buildingServices)[number] }
     <div className="building-service-copy" data-reveal>
       <h2 id={id + "-titre"}>{name}</h2>
       <p>{description}</p>
-      <div className="building-actions">
+      <div className="service-actions">
         <QuoteLink service={id} />
         {example && (
           <Link className="text-action" href={routes.work + "#" + example.id}>
@@ -54,38 +40,14 @@ function ServiceCopy({ service }: { service: (typeof buildingServices)[number] }
 export function BuildingPageContent({ title }: { title: string }) {
   return (
     <ScrollReveal>
-      <section className="building-hero" aria-labelledby="building-title">
-        <figure>
-          <ProjectPhoto photo={photos.villa} className="villa-image" sizes="100vw" eager />
-          <figcaption>Illustration créée par IA</figcaption>
-        </figure>
-        <div className="shell building-intro">
-          <p className="trade-label">Travaux du bâtiment</p>
-          <h1 id="building-title">{title}</h1>
-          <p>INFOR TRAV construit votre maison, rénove vos locaux et réalise vos finitions intérieures et extérieures.</p>
-          <div className="building-actions">
-            <QuoteLink />
-            <SiteFilm />
-          </div>
-        </div>
-      </section>
+      <ServiceHero
+        title={title}
+        label="Travaux du bâtiment"
+        summary="INFOR TRAV construit votre maison, rénove vos locaux et réalise vos finitions intérieures et extérieures."
+        photo={photos.villa}
+      />
 
-      <nav className="building-index" aria-label="Dans cette page">
-        <ul className="shell">
-          {buildingServices.map(({ id, name }) => {
-            const Icon = icons[id];
-            return (
-              <li key={id}>
-                <a href={"#" + id}>
-                  <Icon size={32} aria-hidden="true" />
-                  <span>{name}</span>
-                  <ArrowDownIcon size={20} aria-hidden="true" />
-                </a>
-              </li>
-            );
-          })}
-        </ul>
-      </nav>
+      <ServiceIndex services={buildingServices} />
 
       <div className="building-services">
         <section className="shell building-service new-build" id={construction.id} tabIndex={-1} aria-labelledby="construction-titre">
@@ -181,20 +143,10 @@ export function BuildingPageContent({ title }: { title: string }) {
         </div>
       </section>
 
-      <section className="building-quote" aria-labelledby="building-quote-title">
-        <div className="shell building-quote-inner">
-          <div data-reveal>
-            <h2 id="building-quote-title">Votre projet de travaux</h2>
-            <p>Précisez la ville, le type de bâtiment et les travaux à prévoir.</p>
-          </div>
-          <div className="building-actions">
-            <QuoteLink inverted />
-            <a className="text-action" href={contact.phoneHref}>
-              <PhoneIcon size={20} aria-hidden /> Appeler le {contact.phone}
-            </a>
-          </div>
-        </div>
-      </section>
+      <ServiceQuote
+        title="Votre projet de travaux"
+        summary="Précisez la ville, le type de bâtiment et les travaux à prévoir."
+      />
     </ScrollReveal>
   );
 }

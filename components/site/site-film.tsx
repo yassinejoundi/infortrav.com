@@ -3,7 +3,18 @@
 import { PlayIcon, XIcon } from "@phosphor-icons/react/ssr";
 import { useRef } from "react";
 
-export function SiteFilm() {
+const films = {
+  chantiers: {
+    duration: "0:16",
+    description: "Vue des fondations, travaux sous un escalier extérieur et finitions au plafond. Film sans son.",
+  },
+  installations: {
+    duration: "0:12",
+    description: "Intervention sur une armoire électrique, puis ouverture d’un volet roulant avec une commande tactile. Film sans son.",
+  },
+};
+
+export function SiteFilm({ name = "chantiers" }: { name?: keyof typeof films }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const film = useRef<HTMLVideoElement>(null);
 
@@ -20,7 +31,7 @@ export function SiteFilm() {
         }}
       >
         <PlayIcon weight="fill" size={18} aria-hidden />
-        Voir le film <span>0:16</span>
+        Voir le film <span>{films[name].duration}</span>
       </button>
       <dialog
         ref={dialog}
@@ -33,11 +44,11 @@ export function SiteFilm() {
         </form>
         <video
           ref={film}
-          src="/medias/chantiers.mp4"
+          src={"/medias/" + name + ".mp4"}
           preload="none"
           controls
           playsInline
-          aria-label="Vue des fondations, travaux sous un escalier extérieur et finitions au plafond. Film sans son."
+          aria-label={films[name].description}
         />
       </dialog>
     </>
