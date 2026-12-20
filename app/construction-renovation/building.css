@@ -187,3 +187,26 @@
 @media (min-width: 48rem) {
   .premises-views { grid-template-columns: 1fr 1fr; }
 }
+
+.room-plan {
+  display: grid;
+  gap: 2rem;
+  background: var(--canvas);
+  align-items: center;
+}
+.room-plan a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: 1.25rem;
+  font-weight: 600;
+  font-size: 1.25rem;
+  border-block-end: 1px solid var(--divider);
+}
+.room-plan svg { color: var(--orange-ink); }
+@media (hover: hover) {
+  .room-plan a:hover { color: var(--orange-ink); }
+}
+@media (min-width: 48rem) {
+  .room-plan { grid-template-columns: 6fr 5fr; }
+}

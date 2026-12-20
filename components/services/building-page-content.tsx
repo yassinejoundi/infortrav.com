@@ -10,7 +10,7 @@ import { ProjectPhoto } from "@/components/site/project-photo";
 import { QuoteLink } from "@/components/site/quote-link";
 import { SiteFilm } from "@/components/site/site-film";
 import { ScrollReveal } from "@/components/site/scroll-reveal";
-import { buildingServices } from "@/lib/services";
+import { buildingServices, technicalServices } from "@/lib/services";
 import { routes } from "@/lib/site";
 import { facadeWork, foundationsWork, photos } from "@/lib/work";
 
@@ -141,6 +141,20 @@ export function BuildingPageContent({ title }: { title: string }) {
               <ProjectPhoto photo={photo} sizes="(min-width: 85rem) 624px, (min-width: 48rem) 46vw, 100vw" />
               <figcaption>{photo.caption}</figcaption>
             </figure>
+          ))}
+        </div>
+      </section>
+
+      <section className="shell building-service room-plan" aria-labelledby="room-title">
+        <div className="building-service-copy">
+          <h2 id="room-title">Prises et climatisation</h2>
+          <p>Un bureau change de place ? Une pièce se divise en deux ? Pensez à l’emplacement des prises et des unités de climatisation avant les finitions.</p>
+        </div>
+        <div>
+          {technicalServices.map(({ id, name }) => (
+            <Link key={id} href={routes.technical + "#" + id}>
+              {name} <ArrowUpRightIcon size={22} aria-hidden />
+            </Link>
           ))}
         </div>
       </section>
