@@ -4,11 +4,9 @@ import { quoteLabel, routes } from "@/lib/site";
 import type { ServiceId } from "@/lib/services";
 
 export function QuoteLink({
-  inverted = false,
   current = false,
   service,
 }: {
-  inverted?: boolean;
   current?: boolean;
   service?: ServiceId;
 }) {
@@ -17,7 +15,7 @@ export function QuoteLink({
   return (
     <Link
       href={href}
-      className={inverted ? "action action--ink" : "action"}
+      className="action"
       aria-current={current ? "page" : undefined}
     >
       {quoteLabel}

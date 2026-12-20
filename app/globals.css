@@ -164,7 +164,6 @@ html:has(#mobile-menu[open]) { overflow: hidden; }
 }
 .action svg { flex: none; }
 .action:active { scale: 0.96; }
-.action--ink { background: var(--ink); color: var(--canvas); }
 
 @media (prefers-reduced-motion: reduce) {
   .action:active { scale: none; }
@@ -243,7 +242,6 @@ figcaption {
 
 @media (hover: hover) {
   .action:hover { background: var(--orange-pressed); }
-  .action--ink:hover { background: var(--surface); color: var(--ink); }
   .text-action:hover { color: var(--orange-ink); }
   .site-footer a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
 }

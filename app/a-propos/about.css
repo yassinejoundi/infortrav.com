@@ -190,7 +190,6 @@
 @container (max-width: 29rem) {
   .about-identity dl > div { flex-direction: column; }
 }
-.about .service-quote h2 { text-wrap: balance; }
 @media (min-width: 54rem) {
   .about-identity { grid-template-columns: 5fr 7fr; }
 }

@@ -4,10 +4,8 @@ import {
   HammerIcon,
   LightningIcon,
   PaintRollerIcon,
-  PhoneIcon,
   SnowflakeIcon,
 } from "@phosphor-icons/react/ssr";
-import { contact } from "@/lib/site";
 import type { serviceGroups } from "@/lib/services";
 import { ProjectPhoto } from "./project-photo";
 import { QuoteLink } from "./quote-link";
@@ -68,24 +66,5 @@ export function ServiceIndex({ services }: {
         })}
       </ul>
     </nav>
-  );
-}
-
-export function ServiceQuote({ title, summary }: { title: string; summary: string }) {
-  return (
-    <section className="service-quote" aria-labelledby="service-quote-title">
-      <div className="shell service-quote-inner">
-        <div data-reveal>
-          <h2 id="service-quote-title">{title}</h2>
-          <p>{summary}</p>
-        </div>
-        <div className="service-actions">
-          <QuoteLink inverted />
-          <a className="text-action" href={contact.phoneHref}>
-            <PhoneIcon size={20} aria-hidden /> Appeler le {contact.phone}
-          </a>
-        </div>
-      </div>
-    </section>
   );
 }

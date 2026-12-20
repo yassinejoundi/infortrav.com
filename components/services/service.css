@@ -101,31 +101,3 @@
   .service-index li:first-child a { margin-inline-start: 0; }
   .service-index li:last-child a { margin-inline-end: 0; }
 }
-
-.service-quote {
-  --focus: var(--ink);
-  background: var(--orange);
-  padding-block: clamp(2.5rem, 5vw, 4.5rem);
-}
-.service-quote p { color: var(--ink); }
-.service-quote .service-actions { margin: 0; column-gap: 2rem; }
-.service-quote .text-action { color: var(--ink); text-decoration-color: currentColor; }
-@media (hover: hover) {
-  .service-quote .text-action:hover { text-decoration-thickness: 2px; }
-}
-.service-quote-inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
-}
-
-.service-quote h2 {
-  font-size: clamp(1.875rem, 3.4vw, 3.5rem);
-  font-weight: 550;
-  letter-spacing: -0.035em;
-  line-height: 1.12;
-  margin-bottom: 0.875rem;
-}
-.service-quote p { font-size: 1.0625rem; max-width: 49ch; }

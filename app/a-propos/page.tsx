@@ -3,7 +3,7 @@ import { ArrowUpRightIcon, EnvelopeSimpleIcon, MapPinIcon, PhoneIcon } from "@ph
 import Link from "next/link";
 import { ProjectPhoto } from "@/components/site/project-photo";
 import { QuoteLink } from "@/components/site/quote-link";
-import { ServiceQuote } from "@/components/site/service-page";
+import { QuoteBand } from "@/components/site/quote-band";
 import { ScrollReveal } from "@/components/site/scroll-reveal";
 import { serviceGroups } from "@/lib/services";
 import { contact, routes, siteName } from "@/lib/site";
@@ -162,9 +162,10 @@ export default function AboutPage() {
           </dl>
         </section>
 
-        <ServiceQuote
+        <QuoteBand
           title="Contacter INFOR TRAV"
-          summary="Indiquez la ville du chantier et les travaux que vous souhaitez nous confier."
+          summary="Indiquez où se trouve votre chantier et ce que vous souhaitez construire, rénover ou installer."
+          image={photos.storefront.src}
         />
       </article>
     </ScrollReveal>
