@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { About } from "@/components/home/about";
 import { Fieldwork } from "@/components/home/fieldwork";
 import { Hero } from "@/components/home/hero";
+import { HomeMotion } from "@/components/home/home-motion";
 import { HomeQuote } from "@/components/home/quote";
 import { Services } from "@/components/home/services";
 import { Work } from "@/components/home/work";
@@ -28,13 +29,13 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <>
+    <HomeMotion>
       <Hero />
       <Services />
       <Fieldwork />
       <Work />
       <About />
       <HomeQuote />
-    </>
+    </HomeMotion>
   );
 }

@@ -10,13 +10,13 @@ export function Fieldwork() {
   return (
     <div className="shell fieldwork">
       <section className="foundation-section" aria-labelledby="foundation-title">
-        <div className="section-heading">
+        <div className="section-heading" data-reveal>
           <h2 id="foundation-title">Sur le chantier</h2>
           <Link className="text-action" href={routes.building + "#construction"}>
             Découvrir la construction <ArrowUpRightIcon size={17} aria-hidden="true" />
           </Link>
         </div>
-        <figure>
+        <figure data-reveal data-reveal-image>
           <ProjectPhoto
             photo={photos.foundations}
             className="foundation-image"
@@ -28,8 +28,8 @@ export function Fieldwork() {
 
       <div className="fieldwork-pair">
         <section aria-labelledby="finish-title">
-          <ProjectPhoto photo={photos.finish} className="finish-image" sizes={halfWidth} />
-          <div className="detail-copy">
+          <div data-reveal data-reveal-image><ProjectPhoto photo={photos.finish} sizes={halfWidth} /></div>
+          <div className="detail-copy" data-reveal>
             <h2 id="finish-title">Les finitions de près</h2>
             <p>Sur cette terrasse, le store est fixé sous l’avancée du bâtiment.</p>
             <Link className="text-action" href={routes.building + "#finitions"}>
@@ -38,8 +38,8 @@ export function Fieldwork() {
           </div>
         </section>
         <section aria-labelledby="installation-title">
-          <ProjectPhoto photo={photos.indoor} className="installation-image" sizes={halfWidth} />
-          <div className="detail-copy">
+          <div data-reveal data-reveal-image><ProjectPhoto photo={photos.indoor} sizes={halfWidth} /></div>
+          <div className="detail-copy" data-reveal>
             <h2 id="installation-title">Les installations techniques</h2>
             <p>Cette unité de climatisation est posée au plafond, avec ses raccords apparents.</p>
             <Link className="text-action" href={routes.technical}>

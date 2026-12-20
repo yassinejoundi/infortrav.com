@@ -8,7 +8,7 @@ export function Work() {
   return (
     <section className="home-work dark-section" aria-labelledby="work-title">
       <div className="shell">
-        <div className="section-heading">
+        <div className="section-heading" data-reveal>
           <h2 id="work-title">Réalisations</h2>
           <Link className="text-action" href={routes.work}>
             Voir les réalisations <ArrowUpRightIcon size={17} aria-hidden="true" />
@@ -16,7 +16,7 @@ export function Work() {
         </div>
         <ul className="work-grid">
           {selectedWork.map(({ id, photo, trade }, index) => (
-            <li key={id}>
+            <li key={id} data-reveal={index / 10} data-reveal-image>
               <Link className="work-link" href={routes.work + "#" + id}>
                 <ProjectPhoto
                   photo={photo}

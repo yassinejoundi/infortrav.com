@@ -120,6 +120,10 @@ body {
 .action:active { scale: 0.96; }
 .action--ink { background: var(--ink); color: var(--canvas); }
 
+@media (prefers-reduced-motion: reduce) {
+  .action:active { scale: none; }
+}
+
 .text-action {
   display: inline-flex;
   align-items: center;
