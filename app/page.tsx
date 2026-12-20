@@ -1,3 +1,4 @@
+import { Preparation } from "@/components/home/preparation";
 import type { Metadata } from "next";
 import { About } from "@/components/home/about";
 import { Fieldwork } from "@/components/home/fieldwork";
@@ -35,8 +36,8 @@ export default function Home() {
       <Fieldwork />
       <Work />
       <About />
+      <Preparation />
       <HomeQuote />
     </ScrollReveal>
   );
 }
-

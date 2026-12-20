@@ -259,3 +259,31 @@ body:has(.site-film[open]) { overflow: hidden; }
   .finish-study > .project-photo { aspect-ratio: 3 / 4; }
   .finish-study h2 { font-size: clamp(2rem, 2.8vw, 2.75rem); }
 }
+
+.preparation {
+  display: grid;
+  gap: 2rem;
+  border-block-start: 1px solid var(--divider);
+  padding-block: var(--section-space);
+}
+.preparation details { border-block-end: 1px solid var(--divider); }
+.preparation summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding-block: 1.25rem;
+}
+.preparation summary::-webkit-details-marker { display: none; }
+.preparation svg { flex: none; color: var(--orange-ink); }
+.preparation details[open] svg { rotate: 45deg; }
+.preparation p { margin-block: 0 1.5rem; }
+@media (min-width: 48rem) {
+  .preparation { grid-template-columns: 5fr 7fr; }
+}
+@media (hover: hover) {
+  .preparation summary:hover { color: var(--orange-ink); }
+}
