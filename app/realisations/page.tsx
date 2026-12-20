@@ -28,7 +28,11 @@ const portfolio = [
     text: "Les câbles arrivent par le haut de l’armoire. À l’intérieur, on distingue les cosses qui relient chaque câble aux barres de cuivre.",
     film: "installations" as const,
   },
-  coolingWork,
+  {
+    ...coolingWork,
+    detail: photos.indoor,
+    text: "En toiture, les groupes extérieurs sont alignés derrière le muret. La vue intérieure montre une unité fixée au plafond, avec ses raccordements encore apparents.",
+  },
 ];
 
 export const metadata: Metadata = {
@@ -67,34 +71,24 @@ export default function WorkPage() {
       </nav>
       <ScrollReveal>
         {portfolio.map((entry) => (
-          "detail" in entry ? (
-            <section key={entry.id} id={entry.id} className={entry.id === cabinetWork.id ? "work-entry dark-section" : "work-entry"}>
-              <div className="shell">
-                <div className="work-pair" data-reveal-image>
-                  <ProjectPhoto photo={entry.photo} eager={entry.id === facadeWork.id} sizes="(min-width: 85rem) 840px, (min-width: 40rem) 65vw, 100vw" />
-                  <ProjectPhoto photo={entry.detail} sizes="(min-width: 85rem) 420px, (min-width: 40rem) 33vw, 100vw" />
+          <section key={entry.id} id={entry.id} className={entry.id === cabinetWork.id ? "work-entry dark-section" : "work-entry"}>
+            <div className="shell">
+              <div className="work-pair" data-reveal={entry.id === facadeWork.id ? undefined : ""} data-reveal-image>
+                <ProjectPhoto photo={entry.photo} eager={entry.id === facadeWork.id} sizes="(min-width: 85rem) 840px, (min-width: 40rem) 65vw, 100vw" />
+                <ProjectPhoto photo={entry.detail} sizes="(min-width: 85rem) 580px, (min-width: 40rem) 45vw, 100vw" />
+              </div>
+              <div className="work-copy" data-reveal>
+                <div>
+                  <p className="trade-label">{entry.trade}</p>
+                  <h2>{entry.photo.caption}</h2>
                 </div>
-                <div className="work-copy" data-reveal>
-                  <div>
-                    <p className="trade-label">{entry.trade}</p>
-                    <h2>{entry.photo.caption}</h2>
-                  </div>
-                  <div className="work-notes">
-                    <p>{entry.text}</p>
-                    {entry.film && <SiteFilm name={entry.film} />}
-                  </div>
+                <div className="work-notes">
+                  <p>{entry.text}</p>
+                  {entry.film && <SiteFilm name={entry.film} />}
                 </div>
               </div>
-            </section>
-          ) : (
-            <section key={entry.id} id={entry.id} className="shell destination-row">
-              <div>
-                <p>{entry.trade}</p>
-                <h2>{entry.photo.caption}</h2>
-              </div>
-              <ProjectPhoto photo={entry.photo} sizes="50vw" />
-            </section>
-          )
+            </div>
+          </section>
         ))}
       </ScrollReveal>
     </article>

@@ -114,3 +114,8 @@
   }
   #armoire-electrique .work-copy { grid-template-columns: auto; margin-top: 0; }
 }
+@media (min-width: 40rem) {
+  #climatisation-toiture .work-pair { grid-template-columns: 4fr 3fr; }
+  #climatisation-toiture .project-photo { aspect-ratio: 16 / 9; }
+  #climatisation-toiture .project-photo + .project-photo { aspect-ratio: 4 / 3; }
+}
