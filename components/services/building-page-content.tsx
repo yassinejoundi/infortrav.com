@@ -5,6 +5,7 @@ import {
   HammerIcon,
   PaintRollerIcon,
   PlusIcon,
+  PhoneIcon,
 } from "@phosphor-icons/react/ssr";
 import Link from "next/link";
 import { ProjectPhoto } from "@/components/site/project-photo";
@@ -12,7 +13,7 @@ import { QuoteLink } from "@/components/site/quote-link";
 import { SiteFilm } from "@/components/site/site-film";
 import { ScrollReveal } from "@/components/site/scroll-reveal";
 import { buildingServices, technicalServices } from "@/lib/services";
-import { routes } from "@/lib/site";
+import { contact, routes } from "@/lib/site";
 import { facadeWork, foundationsWork, photos } from "@/lib/work";
 
 const icons = {
@@ -183,10 +184,15 @@ export function BuildingPageContent({ title }: { title: string }) {
       <section className="building-quote" aria-labelledby="building-quote-title">
         <div className="shell building-quote-inner">
           <div data-reveal>
-            <h2 id="building-quote-title">Parlons de votre projet</h2>
-            <p>Indiquez la ville et les travaux que vous prévoyez.</p>
+            <h2 id="building-quote-title">Votre projet de travaux</h2>
+            <p>Précisez la ville, le type de bâtiment et les travaux à prévoir.</p>
           </div>
-          <div data-reveal="0.1"><QuoteLink inverted /></div>
+          <div className="building-actions">
+            <QuoteLink inverted />
+            <a className="text-action" href={contact.phoneHref}>
+              <PhoneIcon size={20} aria-hidden /> Appeler le {contact.phone}
+            </a>
+          </div>
         </div>
       </section>
     </ScrollReveal>

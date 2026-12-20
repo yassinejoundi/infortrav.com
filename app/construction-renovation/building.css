@@ -106,7 +106,6 @@
   outline-offset: -3px;
 }
 
-
 .building-service-inner {
   display: grid;
   align-items: center;
@@ -154,6 +153,11 @@
   padding-block: clamp(2.5rem, 5vw, 4.5rem);
 }
 .building-quote p { color: var(--ink); }
+.building-quote .building-actions { margin: 0; column-gap: 2rem; }
+.building-quote .text-action { color: var(--ink); text-decoration-color: currentColor; }
+@media (hover: hover) {
+  .building-quote .text-action:hover { text-decoration-thickness: 2px; }
+}
 .building-quote-inner {
   display: flex;
   flex-wrap: wrap;
