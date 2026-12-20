@@ -122,6 +122,17 @@ export default function TechnicalPage() {
             </div>
           </div>
         </section>
+
+        <section className="shell tech-section tech-split tech-renovation" aria-labelledby="renovation-plan-title">
+          <div className="tech-copy" data-reveal>
+            <h2 id="renovation-plan-title">Vous réaménagez une pièce ?</h2>
+            <p>Si une chambre devient un bureau, la position du bureau et des rangements change aussi l’emplacement des prises. Signalez les cloisons à déplacer et les murs à repeindre dans la même demande.</p>
+            <Link className="text-action" href={routes.building + "#renovation"}>
+              Voir les travaux de rénovation <ArrowUpRightIcon size={18} aria-hidden />
+            </Link>
+          </div>
+          <ProjectPhoto photo={photos.terrace} sizes="(min-width: 85rem) 705px, (min-width: 48rem) 54vw, 100vw" />
+        </section>
       </article>
     </ScrollReveal>
   );
