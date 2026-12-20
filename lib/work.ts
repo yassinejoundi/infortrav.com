@@ -1,0 +1,44 @@
+const media = "/medias/";
+
+export const photos = {
+  hero: {
+    src: media + "facade-en-chantier.webp",
+    alt: "Échafaudage devant une façade de plusieurs étages en brique et béton",
+    caption: "Façade en cours de construction",
+  },
+  foundations: {
+    src: media + "fondations.webp",
+    alt: "Armatures métalliques alignées dans une tranchée de fondation",
+    caption: "Ferraillage des fondations",
+  },
+  finish: {
+    src: media + "detail-store.webp",
+    alt: "Toile et bras d’un store vus depuis la terrasse",
+    caption: "Détail d’un store de terrasse",
+  },
+  indoor: {
+    src: media + "climatisation-interieure.webp",
+    alt: "Unité intérieure carrée avec raccords apparents sous le plafond",
+    caption: "Unité de climatisation au plafond",
+  },
+  facade: {
+    src: media + "facade-en-pose.webp",
+    alt: "Ossature de façade et premiers panneaux rouges et gris en cours de pose",
+    caption: "Habillage de façade en cours de pose",
+  },
+  outdoor: {
+    src: media + "climatisation-exterieure.webp",
+    alt: "Unités extérieures de climatisation alignées sur un toit",
+    caption: "Unités de climatisation en toiture",
+  },
+  storefront: {
+    src: media + "devanture.webp",
+    alt: "Enseigne noire et orange d’INFOR TRAV au-dessus de l’entrée",
+    caption: "Devanture d’INFOR TRAV",
+  },
+};
+
+export const selectedWork = [
+  { id: "habillage-facade", photo: photos.facade, trade: "Travaux de finition" },
+  { id: "climatisation-toiture", photo: photos.outdoor, trade: "Climatisation" },
+] as const;
