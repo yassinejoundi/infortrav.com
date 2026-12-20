@@ -38,6 +38,16 @@ export const photos = {
     alt: "Toile et bras d’un store vus depuis la terrasse",
     caption: "Détail d’un store de terrasse",
   },
+  frame: {
+    src: media + "ossature.webp",
+    alt: "Poutres métalliques blanches au-dessus du chantier",
+    caption: "Ossature métallique avant la pose de la couverture",
+  },
+  workshop: {
+    src: media + "batiment-professionnel.webp",
+    alt: "Équipements en hauteur le long du mur extérieur d’un bâtiment industriel",
+    caption: "Équipements fixés sur la façade d’un bâtiment industriel",
+  },
   cabinet: {
     src: media + "armoire.webp",
     alt: "Câbles raccordés aux barres de cuivre dans une armoire électrique ouverte",

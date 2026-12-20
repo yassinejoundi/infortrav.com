@@ -172,3 +172,18 @@
 @media (min-width: 48rem) {
   .finishes .building-service-inner { grid-template-columns: 5fr 7fr; }
 }
+
+.premises { background: var(--canvas); }
+.premises-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-block-end: 1.5rem;
+}
+.premises-heading h2 { margin: 0; }
+.premises-views { display: grid; gap: 1.5rem; }
+@media (min-width: 48rem) {
+  .premises-views { grid-template-columns: 1fr 1fr; }
+}

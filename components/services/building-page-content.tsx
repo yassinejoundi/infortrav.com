@@ -128,6 +128,23 @@ export function BuildingPageContent({ title }: { title: string }) {
         </section>
       </div>
 
+      <section className="shell building-service premises" aria-labelledby="premises-title">
+        <div className="premises-heading">
+          <h2 id="premises-title">Locaux professionnels</h2>
+          <Link className="text-action" href={routes.work}>
+            Voir les réalisations <ArrowUpRightIcon size={18} aria-hidden />
+          </Link>
+        </div>
+        <div className="premises-views">
+          {[photos.frame, photos.workshop].map((photo) => (
+            <figure key={photo.src} data-reveal data-reveal-image>
+              <ProjectPhoto photo={photo} sizes="(min-width: 85rem) 624px, (min-width: 48rem) 46vw, 100vw" />
+              <figcaption>{photo.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
       <section className="building-quote" aria-labelledby="building-quote-title">
         <div className="shell building-quote-inner">
           <div data-reveal>
