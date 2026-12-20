@@ -153,22 +153,6 @@
   gap: 2rem;
   padding-block: clamp(2rem, 4vw, 4rem);
 }
-.trade-label {
-  display: flex;
-  align-items: center;
-  gap: 0.875rem;
-  font-weight: 650;
-  font-size: 0.8125rem;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-}
-.trade-label::before {
-  content: "";
-  width: 1.875rem;
-  height: 1em;
-  transform: skew(-25deg);
-  background: repeating-linear-gradient(90deg, var(--accent) 0 6px, transparent 6px 10px);
-}
 .home-hero h1 {
   margin-block: 1.5rem;
   font-size: clamp(2.5rem, 12.4vw, 5rem);
@@ -210,33 +194,10 @@
   font-size: 0.75rem;
   border-radius: var(--radius-control);
 }
-.film-trigger, .site-film button {
-  display: flex;
-  gap: 0.75rem;
-  align-items: center;
-  padding-inline: 1rem;
-  min-height: 3rem;
-  font-weight: 600;
-  cursor: pointer;
-  background: var(--ink);
-  color: var(--surface);
-  border-radius: var(--radius-control);
-  --focus: var(--surface);
-}
-.film-trigger {
+.home-hero .film-trigger {
   position: absolute;
   inset-inline-start: 4%;
   inset-block-end: 6%;
-}
-.film-trigger svg { color: var(--accent); }
-.film-trigger span { font-size: 0.875rem; color: var(--on-dark); }
-.site-film { margin: auto; background: var(--ink); overscroll-behavior: contain; }
-.site-film button { margin-inline-start: auto; outline-offset: -4px; }
-.site-film video { height: min(80dvh, 150vw); max-width: 100%; }
-.site-film::backdrop { background: var(--backdrop); }
-body:has(.site-film[open]) { overflow: hidden; }
-@media (hover: hover) {
-  .film-trigger:hover, .site-film button:hover { color: var(--accent); }
 }
 @media (max-width: 25rem) {
   .home-hero figcaption { inset-block: 0.75rem auto; }

@@ -4,7 +4,7 @@ import { ProjectPhoto } from "@/components/site/project-photo";
 import { QuoteLink } from "@/components/site/quote-link";
 import { routes } from "@/lib/site";
 import { photos } from "@/lib/work";
-import { SiteFilm } from "./site-film";
+import { SiteFilm } from "@/components/site/site-film";
 
 export function Hero() {
   return (

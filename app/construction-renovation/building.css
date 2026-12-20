@@ -1,34 +1,69 @@
 .building-hero {
-  padding-top: clamp(2.5rem, 5.5vw, 4.75rem);
+  position: relative;
+  isolation: isolate;
+  background: var(--ink);
+  color: var(--surface);
+  --focus: var(--surface);
 }
-
-.building-intro {
-  display: grid;
-  gap: 1.25rem;
-  align-items: end;
-  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+.building-hero figure { position: relative; }
+.building-hero .villa-image { aspect-ratio: 1.75; border-radius: 0; }
+.villa-image img { object-position: 85% top; }
+.building-hero figcaption {
+  position: absolute;
+  inset-inline-end: 1rem;
+  inset-block-end: 1rem;
+  color: var(--surface);
+  background: var(--backdrop);
+  font-size: 0.75rem;
+  border-radius: var(--radius-control);
+  padding: 0.125rem 0.375rem;
 }
-
+.building-intro { padding-block: clamp(2.5rem, 7vw, 7rem); }
 .building-intro h1 {
-  max-width: 13ch;
-  font-size: clamp(2.5rem, 5.5vw, 5.25rem);
-  font-weight: 550;
-  letter-spacing: -0.045em;
-  line-height: 1.02;
+  font-size: clamp(2.625rem, 11.5vw, 5.5rem);
+  font-weight: 620;
+  letter-spacing: -0.055em;
+  line-height: 1.01;
+  max-width: 11ch;
+  margin-block: 1.5rem;
   text-wrap: balance;
 }
+.building-intro h1::after {
+  content: "";
+  display: inline-block;
+  width: 0.13em;
+  height: 0.13em;
+  margin-inline-start: 0.045em;
+  background: var(--accent);
+}
+.building-intro p:not(.trade-label) {
+  max-width: 42ch;
+  font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+  text-wrap: pretty;
+}
+.building-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  margin-block-start: 2rem;
+}
+.building-actions .film-trigger { border: 1px solid var(--on-dark); background: var(--backdrop); }
+@media (min-width: 50rem) {
+  .building-hero figure { position: absolute; inset: 0; z-index: -1; }
+  .building-hero .villa-image { height: 100%; }
+  .building-hero .villa-image::after {
+    background: linear-gradient(90deg, var(--backdrop), rgb(0 0 0 / 62%) 38%, transparent 72%);
+  }
+  .building-intro h1 { font-size: min(6.35vw, 5.5rem); }
+  .building-intro p:not(.trade-label) { max-width: min(40vw, 42ch); }
+}
 
-.building-summary p,
-.building-service-copy p,
-.building-quote p {
+.building-service-copy p, .building-quote p {
   color: var(--muted);
   font-size: 1.0625rem;
   max-width: 49ch;
 }
-
-.building-summary .action { margin-top: 1rem; }
-.building-hero-image { aspect-ratio: 16 / 10; }
-.building-hero-image img { object-position: center 28%; }
 
 .building-index { padding-block: 1.25rem 2.5rem; }
 .building-index ul { border-block: 1px solid var(--divider); }
@@ -124,13 +159,13 @@
 }
 
 @media (min-width: 48rem) {
-  .building-intro { grid-template-columns: 1fr 0.8fr; gap: 2.5rem; }
-  .building-summary { justify-self: end; }
-  .building-hero-image { aspect-ratio: 3 / 1; }
+
+
+
   .building-service-inner { grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); }
   .building-service:nth-child(2) .building-brief { max-width: 33rem; }
 }
 
 @media (min-width: 64rem) {
-  .building-intro { grid-template-columns: 1fr 0.53fr; }
+
 }

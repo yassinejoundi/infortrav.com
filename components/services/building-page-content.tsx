@@ -8,6 +8,7 @@ import {
 import Link from "next/link";
 import { ProjectPhoto } from "@/components/site/project-photo";
 import { QuoteLink } from "@/components/site/quote-link";
+import { SiteFilm } from "@/components/site/site-film";
 import { ScrollReveal } from "@/components/site/scroll-reveal";
 import { buildingServices } from "@/lib/services";
 import { routes } from "@/lib/site";
@@ -28,23 +29,20 @@ const examples = {
 export function BuildingPageContent({ title }: { title: string }) {
   return (
     <ScrollReveal>
-      <section className="shell building-hero" aria-labelledby="building-title">
-        <div className="building-intro">
+      <section className="building-hero" aria-labelledby="building-title">
+        <figure>
+          <ProjectPhoto photo={photos.villa} className="villa-image" sizes="100vw" eager />
+          <figcaption>Illustration créée par IA</figcaption>
+        </figure>
+        <div className="shell building-intro">
+          <p className="trade-label">Travaux du bâtiment</p>
           <h1 id="building-title">{title}</h1>
-          <div className="building-summary">
-            <p>INFOR TRAV réalise vos travaux de construction, de rénovation et de finition pour votre logement ou votre local professionnel.</p>
+          <p>INFOR TRAV construit votre maison, rénove vos locaux et réalise vos finitions intérieures et extérieures.</p>
+          <div className="building-actions">
             <QuoteLink />
+            <SiteFilm />
           </div>
         </div>
-        <figure>
-          <ProjectPhoto
-            photo={photos.hero}
-            className="building-hero-image"
-            sizes="(min-width: 85rem) 1280px, (min-width: 48rem) calc(100vw - 5rem), calc(100vw - 2rem)"
-            eager
-          />
-          <figcaption>{photos.hero.caption}</figcaption>
-        </figure>
       </section>
 
       <nav className="shell building-index" aria-label="Dans cette page">

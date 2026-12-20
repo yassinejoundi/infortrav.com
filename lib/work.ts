@@ -1,6 +1,10 @@
 const media = "/medias/";
 
 export const photos = {
+  villa: {
+    src: media + "illustration-villa.webp",
+    alt: "Illustration d’une villa en construction avec murs en brique et dalles en béton",
+  },
   illustration: {
     src: media + "illustration-construction.webp",
     alt: "Illustration montrant un immeuble en brique et béton sous une grue",
