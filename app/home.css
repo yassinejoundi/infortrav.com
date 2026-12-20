@@ -247,3 +247,18 @@ body:has(.site-film[open]) { overflow: hidden; }
   .home-hero { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
   .home-hero h1 { font-size: min(5.65vw, 4.875rem); }
 }
+
+.finish-study {
+  margin-block-start: var(--section-space);
+  display: grid;
+  align-items: center;
+  gap: 2rem;
+  padding: clamp(1rem, 3vw, 3rem);
+  background: var(--surface);
+}
+.finish-study .text-action { margin-block-start: 1rem; }
+@media (min-width: 56rem) {
+  .finish-study { grid-template-columns: 5fr 4fr 3fr; }
+  .finish-study > .project-photo { aspect-ratio: 3 / 4; }
+  .finish-study h2 { font-size: clamp(2rem, 2.8vw, 2.75rem); }
+}

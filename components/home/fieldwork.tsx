@@ -26,17 +26,21 @@ export function Fieldwork() {
         </div>
       </section>
 
+      <section className="finish-study" aria-labelledby="finish-title">
+        <div data-reveal data-reveal-image>
+          <ProjectPhoto photo={photos.terrace} sizes={halfWidth} />
+        </div>
+        <div className="section-intro" data-reveal>
+          <h2 id="finish-title">À l’ombre du store</h2>
+          <p>Sur la terrasse, les bras articulés soutiennent la toile sans poteau devant les baies vitrées.</p>
+          <Link className="text-action" href={routes.building + "#finitions"}>
+            Voir les travaux de finition <ArrowUpRightIcon size={17} aria-hidden />
+          </Link>
+        </div>
+        <ProjectPhoto photo={photos.finish} sizes="(min-width: 48rem) 30vw, 100vw" />
+      </section>
+
       <div className="fieldwork-pair">
-        <section aria-labelledby="finish-title">
-          <div data-reveal data-reveal-image><ProjectPhoto photo={photos.finish} sizes={halfWidth} /></div>
-          <div className="detail-copy" data-reveal>
-            <h2 id="finish-title">Les finitions de près</h2>
-            <p>Sur cette terrasse, le store est fixé sous l’avancée du bâtiment.</p>
-            <Link className="text-action" href={routes.building + "#finitions"}>
-              Voir les travaux de finition <ArrowUpRightIcon size={17} aria-hidden="true" />
-            </Link>
-          </div>
-        </section>
         <section aria-labelledby="installation-title">
           <div data-reveal data-reveal-image><ProjectPhoto photo={photos.indoor} sizes={halfWidth} /></div>
           <div className="detail-copy" data-reveal>

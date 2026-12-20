@@ -15,6 +15,10 @@ export const photos = {
     alt: "Armatures métalliques alignées dans une tranchée de fondation",
     caption: "Ferraillage des fondations",
   },
+  terrace: {
+    src: media + "terrasse.webp",
+    alt: "Stores blancs déployés au-dessus du salon et de la table de jardin",
+  },
   finish: {
     src: media + "detail-store.webp",
     alt: "Toile et bras d’un store vus depuis la terrasse",
@@ -58,4 +62,3 @@ export const selectedWork = [
   facadeWork,
   { id: "climatisation-toiture", photo: photos.outdoor, trade: "Climatisation" },
 ] as const;
-
