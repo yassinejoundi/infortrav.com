@@ -1,8 +1,9 @@
-import { ArrowUpRightIcon, EnvelopeSimpleIcon, PhoneIcon } from "@phosphor-icons/react/ssr";
+import { ArrowUpRightIcon, EnvelopeSimpleIcon, MapPinIcon, PhoneIcon } from "@phosphor-icons/react/ssr";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { buildingServices, technicalServices } from "@/lib/services";
 import { contact, quoteLabel, routes, siteName } from "@/lib/site";
+import { ProjectPhoto } from "@/components/site/project-photo";
 import { photos } from "@/lib/work";
 import "./contact.css";
 
@@ -60,7 +61,12 @@ export default function ContactPage({ searchParams }: PageProps<"/contact">) {
             <Suspense fallback={<EmailLink />}>
               <ServiceEmail searchParams={searchParams} />
             </Suspense>
+            <p>
+              <MapPinIcon size={24} aria-hidden />
+              <span>Adresse<strong>{contact.street}, {contact.city}<br />{contact.province}, Maroc</strong></span>
+            </p>
           </address>
+          <ProjectPhoto photo={photos.storefront} sizes="(min-width: 60rem) 38vw, 100vw" eager />
         </aside>
       </div>
     </article>

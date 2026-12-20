@@ -58,3 +58,6 @@
 @media (min-width: 60rem) {
   .contact-grid { grid-template-columns: 7fr 5fr; gap: 6vw; }
 }
+.contact-direct p strong { font-size: 1.0625rem; }
+.contact-direct .project-photo { aspect-ratio: 1.85; border-radius: 0; }
+.contact-direct img { object-position: center 28%; }
