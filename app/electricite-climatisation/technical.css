@@ -84,3 +84,5 @@
 .awning-study h2 { max-width: 15ch; }
 
 .tech-renovation .project-photo { aspect-ratio: 2 / 1; }
+
+.tech-faq { background: var(--surface); }
