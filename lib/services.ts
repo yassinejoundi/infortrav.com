@@ -14,7 +14,7 @@ export const buildingServices = [
   {
     id: "finitions",
     name: "Travaux de finition",
-    description: "Vous cherchez à terminer un chantier ou à reprendre des finitions existantes ? Précisez les surfaces concernées et l’aspect que vous souhaitez obtenir.",
+    description: "À l’intérieur comme en façade, les finitions dépendent du support et de l’aspect recherché. Indiquez les surfaces concernées, leur état et le rendu que vous souhaitez.",
   },
 ] as const;
 

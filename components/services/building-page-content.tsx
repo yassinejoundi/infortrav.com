@@ -114,10 +114,16 @@ export function BuildingPageContent({ title }: { title: string }) {
           </div>
         </section>
 
-        <section className="building-service" id={finish.id} tabIndex={-1} aria-labelledby="finitions-titre">
+        <section className="building-service finishes" id={finish.id} tabIndex={-1} aria-labelledby="finitions-titre">
           <div className="shell building-service-inner">
             <ServiceCopy service={finish} />
-            <ProjectPhoto photo={photos.facade} sizes="(min-width: 48rem) 55vw, 100vw" />
+            <figure data-reveal data-reveal-image>
+              <div className="facade-pair">
+                <ProjectPhoto photo={photos.facade} sizes="(min-width: 48rem) 32vw, 55vw" />
+                <ProjectPhoto photo={photos.corner} sizes="(min-width: 48rem) 22vw, 40vw" />
+              </div>
+              <figcaption>Pose des panneaux de façade, de la vitrine au retour d’angle.</figcaption>
+            </figure>
           </div>
         </section>
       </div>

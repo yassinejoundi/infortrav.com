@@ -48,6 +48,10 @@ export const photos = {
     alt: "Unité intérieure carrée avec raccords apparents sous le plafond",
     caption: "Unité de climatisation au plafond",
   },
+  corner: {
+    src: media + "angle-facade.webp",
+    alt: "Panneaux rouges et gris au-dessus des vitrines et sur l’angle du bâtiment",
+  },
   facade: {
     src: media + "facade-en-pose.webp",
     alt: "Ossature de façade et premiers panneaux rouges et gris en cours de pose",
