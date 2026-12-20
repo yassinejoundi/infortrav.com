@@ -9,9 +9,9 @@ export function Work() {
     <section className="home-work dark-section" aria-labelledby="work-title">
       <div className="shell">
         <div className="section-heading" data-reveal>
-          <h2 id="work-title">Réalisations</h2>
+          <h2 id="work-title">Chantiers en images</h2>
           <Link className="text-action" href={routes.work}>
-            Voir les réalisations <ArrowUpRightIcon size={17} aria-hidden="true" />
+            Toutes les réalisations <ArrowUpRightIcon size={17} aria-hidden="true" />
           </Link>
         </div>
         <ul className="work-grid">
@@ -20,9 +20,7 @@ export function Work() {
               <Link className="work-link" href={routes.work + "#" + id}>
                 <ProjectPhoto
                   photo={photo}
-                  sizes={index === 0
-                    ? "(min-width: 85rem) 745px, (min-width: 48rem) 55vw, calc(100vw - 2rem)"
-                    : "(min-width: 85rem) 505px, (min-width: 48rem) 38vw, calc(100vw - 2rem)"}
+                  sizes="(min-width: 85rem) 624px, (min-width: 48rem) 46vw, 100vw"
                 />
                 <div className="work-caption">
                   <div>
