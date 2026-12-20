@@ -4,7 +4,7 @@ import { inView } from "motion";
 import { animate } from "motion/mini";
 import { useEffect, useRef, type ReactNode } from "react";
 
-export function HomeMotion({ children }: { children: ReactNode }) {
+export function ScrollReveal({ children }: { children: ReactNode }) {
   const scope = useRef<HTMLDivElement>(null);
 
   useEffect(() => {

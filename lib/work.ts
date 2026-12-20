@@ -38,7 +38,19 @@ export const photos = {
   },
 };
 
+export const foundationsWork = {
+  id: "fondations",
+  photo: photos.foundations,
+  trade: "Construction",
+} as const;
+
+export const facadeWork = {
+  id: "habillage-facade",
+  photo: photos.facade,
+  trade: "Travaux de finition",
+} as const;
+
 export const selectedWork = [
-  { id: "habillage-facade", photo: photos.facade, trade: "Travaux de finition" },
+  facadeWork,
   { id: "climatisation-toiture", photo: photos.outdoor, trade: "Climatisation" },
 ] as const;

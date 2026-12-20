@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ProjectPhoto } from "@/components/site/project-photo";
 import { QuoteLink } from "@/components/site/quote-link";
 import { routes } from "@/lib/site";
-import { photos, selectedWork } from "@/lib/work";
+import { foundationsWork, selectedWork } from "@/lib/work";
 
 const description = "Des exemples en images, des fondations aux finitions et aux installations de climatisation.";
 
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 };
 
 const projects = [
-  { id: "fondations", photo: photos.foundations, trade: "Construction" },
+  foundationsWork,
   ...selectedWork,
 ];
 

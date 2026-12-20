@@ -1,26 +1,27 @@
 import type { Metadata } from "next";
-import { ServicePage } from "@/components/site/service-page";
-import { routes } from "@/lib/site";
+import { BuildingPageContent } from "@/components/services/building-page-content";
 import { serviceGroups } from "@/lib/services";
+import { routes, siteName } from "@/lib/site";
 import { photos } from "@/lib/work";
+import "./building.css";
 
-const description = "Découvrez les travaux de construction, de rénovation et de finition proposés par INFOR TRAV.";
+const title = serviceGroups[0].title;
+const description = "Construction neuve, rénovation de bâtiments et travaux de finition. Découvrez les interventions d’INFOR TRAV et demandez un devis pour votre projet.";
 
 export const metadata: Metadata = {
-  title: serviceGroups[0].title,
+  title,
   description,
   alternates: { canonical: routes.building },
+  openGraph: {
+    title: title + " | " + siteName,
+    description,
+    locale: "fr_MA",
+    type: "website",
+    url: routes.building,
+    images: [{ url: photos.hero.src, alt: photos.hero.alt }],
+  },
 };
 
 export default function BuildingPage() {
-  return (
-    <ServicePage
-      group={serviceGroups[0]}
-      description={description}
-      examples={{
-        construction: { id: "fondations", photo: photos.foundations },
-        finitions: { id: "habillage-facade", photo: photos.facade },
-      }}
-    />
-  );
+  return <BuildingPageContent title={title} />;
 }

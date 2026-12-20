@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import { About } from "@/components/home/about";
 import { Fieldwork } from "@/components/home/fieldwork";
 import { Hero } from "@/components/home/hero";
-import { HomeMotion } from "@/components/home/home-motion";
 import { HomeQuote } from "@/components/home/quote";
 import { Services } from "@/components/home/services";
 import { Work } from "@/components/home/work";
+import { ScrollReveal } from "@/components/site/scroll-reveal";
 import { siteName } from "@/lib/site";
 import { photos } from "@/lib/work";
 import "./home.css";
@@ -29,13 +29,13 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <HomeMotion>
+    <ScrollReveal>
       <Hero />
       <Services />
       <Fieldwork />
       <Work />
       <About />
       <HomeQuote />
-    </HomeMotion>
+    </ScrollReveal>
   );
 }
