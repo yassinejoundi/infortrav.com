@@ -11,19 +11,19 @@ export function Fieldwork() {
     <div className="shell fieldwork">
       <section className="foundation-section" aria-labelledby="foundation-title">
         <div className="section-heading" data-reveal>
-          <h2 id="foundation-title">Sur le chantier</h2>
+          <h2 id="foundation-title">Des fondations aux étages</h2>
           <Link className="text-action" href={routes.building + "#construction"}>
             Découvrir la construction <ArrowUpRightIcon size={17} aria-hidden="true" />
           </Link>
         </div>
-        <figure data-reveal data-reveal-image>
-          <ProjectPhoto
-            photo={photos.foundations}
-            className="foundation-image"
-            sizes="(min-width: 85rem) 1280px, (min-width: 48rem) calc(100vw - 5rem), calc(100vw - 2rem)"
-          />
-          <figcaption>{photos.foundations.caption}</figcaption>
-        </figure>
+        <div className="structure-views">
+          {[photos.foundations, photos.hero].map((photo) => (
+            <figure key={photo.src} data-reveal data-reveal-image>
+              <ProjectPhoto photo={photo} sizes="(min-width: 85rem) 750px, (min-width: 48rem) 55vw, 100vw" />
+              <figcaption>{photo.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
       </section>
 
       <div className="fieldwork-pair">

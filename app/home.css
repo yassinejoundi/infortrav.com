@@ -62,8 +62,9 @@
 }
 
 .fieldwork { padding-block: var(--section-space); }
-.foundation-image { aspect-ratio: 4 / 3; }
-.foundation-image img { object-position: center 68%; }
+.structure-views { display: grid; gap: 1.5rem; }
+.structure-views .project-photo { aspect-ratio: 4 / 3; }
+.structure-views img { object-position: center 65%; }
 
 .fieldwork-pair {
   display: grid;
@@ -139,7 +140,8 @@
 }
 
 @media (min-width: 48rem) {
-  .foundation-image { aspect-ratio: 2.45 / 1; }
+  .structure-views { grid-template-columns: 3fr 2fr; }
+  .structure-views figure:last-child .project-photo { aspect-ratio: 8 / 9; }
   .fieldwork-pair { grid-template-columns: 1fr 1fr; gap: 2rem; }
   .fieldwork-pair section + section { padding-top: 3.5rem; }
   .work-grid { grid-template-columns: 3fr 2fr; }
