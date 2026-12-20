@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ArrowUpRightIcon } from "@phosphor-icons/react/ssr";
+import { ArrowUpRightIcon, EnvelopeSimpleIcon, MapPinIcon, PhoneIcon } from "@phosphor-icons/react/ssr";
 import Link from "next/link";
 import { ProjectPhoto } from "@/components/site/project-photo";
 import { QuoteLink } from "@/components/site/quote-link";
@@ -47,6 +47,24 @@ export default function AboutPage() {
             eager
           />
         </header>
+
+        <section className="about-contact" aria-labelledby="contact-title">
+          <h2 className="sr-only" id="contact-title">Coordonnées d’INFOR TRAV</h2>
+          <address className="shell">
+            <div>
+              <MapPinIcon size={30} aria-hidden />
+              <p><strong>{contact.street}</strong>{contact.city}, {contact.province}, Maroc</p>
+            </div>
+            <a href={contact.phoneHref}>
+              <PhoneIcon size={30} aria-hidden />
+              <span><strong>Appeler INFOR TRAV</strong>{contact.phone}</span>
+            </a>
+            <a href={"mailto:" + contact.email}>
+              <EnvelopeSimpleIcon size={30} aria-hidden />
+              <span><strong>Écrire par e-mail</strong>{contact.email}</span>
+            </a>
+          </address>
+        </section>
       </article>
     </ScrollReveal>
   );
