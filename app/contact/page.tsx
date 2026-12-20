@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { buildingServices, technicalServices } from "@/lib/services";
 import { contact, quoteLabel, routes, siteName } from "@/lib/site";
+import { SiteFilm } from "@/components/site/site-film";
 import { ProjectPhoto } from "@/components/site/project-photo";
 import { photos } from "@/lib/work";
 import { QuoteRequest } from "./quote-request";
@@ -71,6 +72,24 @@ export default function ContactPage({ searchParams }: PageProps<"/contact">) {
           <ProjectPhoto photo={photos.storefront} sizes="(min-width: 60rem) 38vw, 100vw" eager />
         </aside>
       </div>
+      <section className="contact-guide">
+        <div className="shell">
+          <div>
+            <p className="trade-label">Photos du chantier</p>
+            <h2>Quelles photos joindre ?</h2>
+            <p>Si vous avez des photos, ajoutez-les dans WhatsApp ou à votre e-mail avant l’envoi. Voici deux exemples tirés de nos chantiers.</p>
+            <SiteFilm />
+          </div>
+          <figure>
+            <ProjectPhoto photo={photos.facade} sizes="(min-width: 60rem) 34vw, (min-width: 34rem) 55vw, 100vw" />
+            <figcaption><strong>Vue d’ensemble</strong>Montrez la pièce ou la façade entière.</figcaption>
+          </figure>
+          <figure>
+            <ProjectPhoto photo={photos.corner} sizes="(min-width: 60rem) 23vw, (min-width: 34rem) 40vw, 100vw" />
+            <figcaption><strong>Vue de détail</strong>Cadrez la zone à reprendre.</figcaption>
+          </figure>
+        </div>
+      </section>
     </article>
   );
 }
