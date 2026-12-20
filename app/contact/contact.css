@@ -126,3 +126,7 @@
   .contact-guide .shell > div { grid-column: auto; padding-right: 1.5rem; }
 }
 .contact-questions { padding-block: var(--section-space); }
+.contact-questions summary { text-wrap: pretty; }
+@media (scripting: none) {
+  .contact-guide .film-trigger { display: none; }
+}

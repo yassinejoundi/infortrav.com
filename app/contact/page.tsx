@@ -25,9 +25,10 @@ export const metadata: Metadata = {
   },
 };
 
-function EmailLink() {
+function EmailLink({ serviceName }: { serviceName?: string }) {
+  const subject = serviceName ? quoteLabel + " – " + serviceName : quoteLabel;
   return (
-    <a href={"mailto:" + contact.email + "?subject=" + encodeURIComponent(quoteLabel)}>
+    <a href={"mailto:" + contact.email + "?subject=" + encodeURIComponent(subject)}>
       <EnvelopeSimpleIcon size={24} aria-hidden />
       <span>Écrire par e-mail<strong>{contact.email}</strong></span>
       <ArrowUpRightIcon size={18} aria-hidden />
@@ -35,9 +36,13 @@ function EmailLink() {
   );
 }
 
-async function ServiceRequest({ searchParams }: Pick<PageProps<"/contact">, "searchParams">) {
+async function ServiceRequest({ searchParams, emailOnly }: {
+  searchParams: PageProps<"/contact">["searchParams"];
+  emailOnly?: boolean;
+}) {
   const { service } = await searchParams;
   const selected = [...buildingServices, ...technicalServices].find(({ id }) => id === service);
+  if (emailOnly) return <EmailLink serviceName={selected?.name} />;
   return <QuoteRequest key={selected?.id} initialService={selected?.id} />;
 }
 
@@ -49,7 +54,7 @@ export default function ContactPage({ searchParams }: PageProps<"/contact">) {
           <header>
             <p className="trade-label">Contact</p>
             <h1>{quoteLabel}</h1>
-            <p>Où se trouve votre chantier et quels travaux envisagez-vous ?</p>
+            <p>Où se trouve votre chantier et quels travaux envisagez-vous ?</p>
           </header>
           <Suspense fallback={<p role="status">Préparation du formulaire…</p>}>
             <ServiceRequest searchParams={searchParams} />
@@ -63,10 +68,12 @@ export default function ContactPage({ searchParams }: PageProps<"/contact">) {
               <span>Appeler INFOR TRAV<strong>{contact.phone}</strong></span>
               <ArrowUpRightIcon size={18} aria-hidden />
             </a>
-            <EmailLink />
+            <Suspense fallback={<EmailLink />}>
+              <ServiceRequest searchParams={searchParams} emailOnly />
+            </Suspense>
             <p>
               <MapPinIcon size={24} aria-hidden />
-              <span>Adresse<strong>{contact.street}, {contact.city}<br />{contact.province}, Maroc</strong></span>
+              <span>Adresse<strong>{contact.street}<br />{contact.city}<br />{contact.province}, Maroc</strong></span>
             </p>
           </address>
           <ProjectPhoto photo={photos.storefront} sizes="(min-width: 60rem) 38vw, 100vw" eager />
@@ -76,7 +83,7 @@ export default function ContactPage({ searchParams }: PageProps<"/contact">) {
         <div className="shell">
           <div>
             <p className="trade-label">Photos du chantier</p>
-            <h2>Quelles photos joindre ?</h2>
+            <h2>Quelles photos joindre ?</h2>
             <p>Si vous avez des photos, ajoutez-les dans WhatsApp ou à votre e-mail avant l’envoi. Voici deux exemples tirés de nos chantiers.</p>
             <SiteFilm />
           </div>
@@ -94,15 +101,15 @@ export default function ContactPage({ searchParams }: PageProps<"/contact">) {
         <h2>Avant l’envoi</h2>
         <div>
           <details>
-            <summary>Comment regrouper plusieurs travaux ? <PlusIcon size={22} aria-hidden /></summary>
+            <summary>Comment regrouper plusieurs travaux ? <PlusIcon size={22} aria-hidden /></summary>
             <p>Choisissez le type de travaux principal, puis listez les autres interventions dans « Votre projet ». Par exemple, pour rénover une cuisine, précisez si vous souhaitez aussi déplacer des prises.</p>
           </details>
           <details>
-            <summary>Faut-il connaître les dimensions exactes ? <PlusIcon size={22} aria-hidden /></summary>
+            <summary>Faut-il connaître les dimensions exactes ? <PlusIcon size={22} aria-hidden /></summary>
             <p>Une estimation suffit pour décrire votre projet. Si vous ne connaissez pas la surface, indiquez les pièces concernées et ce que vous voulez y changer.</p>
           </details>
           <details>
-            <summary>Quand ma demande est-elle envoyée ? <PlusIcon size={22} aria-hidden /></summary>
+            <summary>Quand ma demande est-elle envoyée ? <PlusIcon size={22} aria-hidden /></summary>
             <p>Le formulaire prépare un message. Après vérification, ouvrez WhatsApp ou votre messagerie, puis appuyez sur « Envoyer ». Le site ne conserve pas votre demande.</p>
           </details>
         </div>
