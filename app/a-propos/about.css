@@ -130,3 +130,42 @@
 @media (min-width: 48rem) {
   .places-pair { grid-template-columns: 5fr 4fr; }
 }
+
+.about-projects {
+  --focus: var(--accent);
+  color: var(--canvas);
+  background: var(--ink);
+}
+.projects-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  margin-block-end: 2rem;
+}
+.about-projects .text-action { color: var(--canvas); }
+.about-projects ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem clamp(0.875rem, 2vw, 1.5rem);
+}
+.about-projects li a { display: block; }
+.about-projects .project-photo { aspect-ratio: 1; }
+.about-projects span {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-block-start: 1rem;
+  font-weight: 550;
+  line-height: 1.35;
+}
+.about-projects svg { color: var(--accent); flex: none; }
+@media (min-width: 55rem) {
+  .about-projects ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .about-projects span { font-size: 1.125rem; }
+}
+@media (hover: hover) {
+  .about-projects a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+}

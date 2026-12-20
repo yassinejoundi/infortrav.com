@@ -126,3 +126,4 @@ export const coolingWork = {
 } as const;
 
 export const selectedWork = [facadeWork, coolingWork] as const;
+export const projects = [foundationsWork, ...selectedWork, cabinetWork] as const;

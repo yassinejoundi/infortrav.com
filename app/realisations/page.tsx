@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ProjectPhoto } from "@/components/site/project-photo";
 import { QuoteLink } from "@/components/site/quote-link";
 import { routes } from "@/lib/site";
-import { cabinetWork, foundationsWork, selectedWork } from "@/lib/work";
+import { projects } from "@/lib/work";
 
 const description = "Des exemples en images, des fondations aux finitions, en passant par l’électricité et la climatisation.";
 
@@ -11,12 +11,6 @@ export const metadata: Metadata = {
   description,
   alternates: { canonical: routes.work },
 };
-
-const projects = [
-  foundationsWork,
-  ...selectedWork,
-  cabinetWork,
-];
 
 export default function WorkPage() {
   return (

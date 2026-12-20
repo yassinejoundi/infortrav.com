@@ -6,7 +6,7 @@ import { QuoteLink } from "@/components/site/quote-link";
 import { ScrollReveal } from "@/components/site/scroll-reveal";
 import { serviceGroups } from "@/lib/services";
 import { contact, routes, siteName } from "@/lib/site";
-import { photos } from "@/lib/work";
+import { photos, projects } from "@/lib/work";
 import "./about.css";
 
 const title = "À propos";
@@ -117,6 +117,27 @@ export default function AboutPage() {
               <ProjectPhoto photo={photos.atelier} sizes="(min-width: 85rem) 550px, (min-width: 48rem) 40vw, 100vw" />
               <figcaption>Dans cet atelier, les gaines passent sous la charpente, au-dessus des postes de travail.</figcaption>
             </figure>
+          </div>
+        </section>
+
+        <section className="about-section about-projects dark-section" aria-labelledby="projects-title">
+          <div className="shell">
+            <div className="projects-heading">
+              <h2 id="projects-title">Nos chantiers en détail</h2>
+              <Link href={routes.work} className="text-action">
+                Toutes les réalisations <ArrowUpRightIcon size={18} aria-hidden />
+              </Link>
+            </div>
+            <ul>
+              {projects.map(({ photo, id }) => (
+                <li key={id} data-reveal data-reveal-image>
+                  <Link href={routes.work + "#" + id}>
+                    <ProjectPhoto photo={photo} sizes="(min-width: 85rem) 302px, (min-width: 55rem) 23vw, 48vw" />
+                    <span>{photo.caption} <ArrowUpRightIcon size={18} aria-hidden /></span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
       </article>
