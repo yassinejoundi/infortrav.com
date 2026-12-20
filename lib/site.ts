@@ -1,0 +1,25 @@
+export const siteName = "INFOR TRAV";
+export const siteUrl = "https://infortrav.com";
+export const quoteLabel = "Demander un devis";
+
+export const routes = {
+  home: "/",
+  building: "/construction-renovation",
+  technical: "/electricite-climatisation",
+  work: "/realisations",
+  about: "/a-propos",
+  contact: "/contact",
+} as const;
+
+export const navigation = [
+  { href: routes.building, title: "Construction et rénovation" },
+  { href: routes.technical, title: "Électricité et climatisation" },
+  { href: routes.work, title: "Réalisations" },
+  { href: routes.about, title: "À propos" },
+] as const;
+
+export const contact = {
+  phone: "06 61 78 50 89",
+  phoneHref: "tel:+212661785089",
+  email: "taouilahmed@libero.it",
+};
