@@ -2,6 +2,7 @@ import { ArrowDownIcon } from "@phosphor-icons/react/ssr";
 import type { Metadata } from "next";
 import { ProjectPhoto } from "@/components/site/project-photo";
 import { QuoteLink } from "@/components/site/quote-link";
+import { ServiceQuote } from "@/components/site/service-page";
 import { SiteFilm } from "@/components/site/site-film";
 import { ScrollReveal } from "@/components/site/scroll-reveal";
 import { routes, siteName } from "@/lib/site";
@@ -90,6 +91,10 @@ export default function WorkPage() {
             </div>
           </section>
         ))}
+        <ServiceQuote
+          title="Quels travaux envisagez-vous ?"
+          summary="Indiquez la ville et décrivez votre projet. Si une réalisation vous intéresse, précisez laquelle dans votre demande."
+        />
       </ScrollReveal>
     </article>
   );
