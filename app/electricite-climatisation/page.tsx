@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ProjectPhoto } from "@/components/site/project-photo";
 import { QuoteLink } from "@/components/site/quote-link";
 import { ScrollReveal } from "@/components/site/scroll-reveal";
-import { ServiceHero } from "@/components/site/service-page";
+import { ServiceHero, ServiceIndex } from "@/components/site/service-page";
 import { serviceGroups, technicalServices } from "@/lib/services";
 import { routes, siteName } from "@/lib/site";
 import { photos } from "@/lib/work";
@@ -40,6 +40,7 @@ export default function TechnicalPage() {
           photo={photos.rooftop}
           film="installations"
         />
+        <ServiceIndex services={technicalServices} />
 
         <section className="shell destination-row" id={power.id}>
           <div>
