@@ -102,6 +102,26 @@ export default function TechnicalPage() {
             </figure>
           ))}
         </section>
+
+        <section className="tech-section awning-study" aria-labelledby="awning-title">
+          <div className="shell tech-split">
+            <video
+              width="540"
+              height="962"
+              controls
+              playsInline
+              preload="none"
+              poster="/medias/store-terrasse.webp"
+              src="/medias/store-terrasse.mp4"
+              aria-label="La toile du store se replie le long des rails au-dessus de la terrasse. Vidéo sans son."
+            />
+            <div className="tech-copy" data-reveal>
+              <h2 id="awning-title">Un store en mouvement</h2>
+              <p>Sur cette terrasse, la toile se replie le long des rails pour laisser entrer la lumière.</p>
+              <p>Vous prévoyez un store ou un volet motorisé ? Indiquez où vous souhaitez placer la commande et si une alimentation électrique existe déjà à proximité.</p>
+            </div>
+          </div>
+        </section>
       </article>
     </ScrollReveal>
   );

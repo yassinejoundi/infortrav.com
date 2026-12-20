@@ -72,3 +72,13 @@
   .workshop-views .tech-copy { grid-column: auto; align-self: center; padding-inline-end: 2rem; }
   .workshop-views figure:last-child { margin-block-start: 3rem; }
 }
+
+.awning-study { background: var(--surface); }
+.awning-study video {
+  width: min(100%, 20rem);
+  height: auto;
+  justify-self: center;
+  border-radius: var(--radius-image);
+  background: var(--ink);
+}
+.awning-study h2 { max-width: 15ch; }
