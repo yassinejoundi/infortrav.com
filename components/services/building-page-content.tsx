@@ -45,16 +45,16 @@ export function BuildingPageContent({ title }: { title: string }) {
         </div>
       </section>
 
-      <nav className="shell building-index" aria-label="Dans cette page">
-        <ul>
+      <nav className="building-index" aria-label="Dans cette page">
+        <ul className="shell">
           {buildingServices.map(({ id, name }) => {
             const Icon = icons[id];
             return (
               <li key={id}>
                 <a href={"#" + id}>
-                  <Icon size={23} aria-hidden="true" />
+                  <Icon size={32} aria-hidden="true" />
                   <span>{name}</span>
-                  <ArrowDownIcon size={17} weight="bold" aria-hidden="true" />
+                  <ArrowDownIcon size={20} aria-hidden="true" />
                 </a>
               </li>
             );
