@@ -39,14 +39,14 @@
 }
 
 .home-work, .home-quote { padding-block: var(--section-space); }
-.section-intro h2, .section-heading h2, .detail-copy h2, .home-quote h2 {
+.section-intro h2, .section-heading h2, .home-quote h2 {
   font-size: clamp(1.875rem, 3.4vw, 3.5rem);
   line-height: 1.12;
   font-weight: 550;
   letter-spacing: -0.035em;
   text-wrap: balance;
 }
-.section-intro p, .detail-copy p, .home-quote p {
+.section-intro p, .home-quote p {
   max-width: 57ch;
   margin-top: 0.875rem;
   color: var(--muted);
@@ -66,16 +66,14 @@
 .structure-views .project-photo { aspect-ratio: 4 / 3; }
 .structure-views img { object-position: center 65%; }
 
-.fieldwork-pair {
+.installations {
   display: grid;
-  gap: 2.5rem;
-  margin-top: var(--section-space);
+  gap: 2rem;
+  margin-block-start: var(--section-space);
+  align-items: center;
 }
-.fieldwork-pair section { display: flex; flex-direction: column; }
-.fieldwork-pair .project-photo { aspect-ratio: 3 / 2; }
-.detail-copy { margin-top: 1.25rem; }
-.detail-copy h2 { font-size: clamp(1.625rem, 2.5vw, 2.5rem); text-wrap: pretty; }
-.detail-copy .text-action, .home-about .text-action { margin-top: 0.625rem; }
+.installations figure:first-of-type .project-photo { aspect-ratio: 4 / 5; }
+.installations .text-action, .home-about .text-action { margin-top: 0.625rem; }
 
 .dark-section {
   --focus: var(--orange);
@@ -142,8 +140,7 @@
 @media (min-width: 48rem) {
   .structure-views { grid-template-columns: 3fr 2fr; }
   .structure-views figure:last-child .project-photo { aspect-ratio: 8 / 9; }
-  .fieldwork-pair { grid-template-columns: 1fr 1fr; gap: 2rem; }
-  .fieldwork-pair section + section { padding-top: 3.5rem; }
+  .installations { grid-template-columns: 4fr 3fr 5fr; }
   .work-grid { grid-template-columns: 3fr 2fr; }
   .home-about { grid-template-columns: 1.1fr 0.9fr; gap: clamp(2rem, 6vw, 6rem); }
 }

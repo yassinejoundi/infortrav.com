@@ -40,18 +40,21 @@ export function Fieldwork() {
         <ProjectPhoto photo={photos.finish} sizes="(min-width: 48rem) 30vw, 100vw" />
       </section>
 
-      <div className="fieldwork-pair">
-        <section aria-labelledby="installation-title">
-          <div data-reveal data-reveal-image><ProjectPhoto photo={photos.indoor} sizes={halfWidth} /></div>
-          <div className="detail-copy" data-reveal>
-            <h2 id="installation-title">Les installations techniques</h2>
-            <p>Cette unité de climatisation est posée au plafond, avec ses raccords apparents.</p>
-            <Link className="text-action" href={routes.technical}>
-              Voir électricité et climatisation <ArrowUpRightIcon size={17} aria-hidden="true" />
-            </Link>
-          </div>
-        </section>
-      </div>
+      <section className="installations" aria-labelledby="installation-title">
+        <div className="section-intro" data-reveal>
+          <h2 id="installation-title">Électricité et climatisation</h2>
+          <p>Vous rénovez une pièce ? Indiquez où vous prévoyez de placer vos appareils et quelles pièces vous souhaitez climatiser.</p>
+          <Link className="text-action" href={routes.technical}>
+            Voir les installations techniques <ArrowUpRightIcon size={17} aria-hidden />
+          </Link>
+        </div>
+        {[photos.cabinet, photos.indoor].map((photo) => (
+          <figure key={photo.src} data-reveal data-reveal-image>
+            <ProjectPhoto photo={photo} sizes={halfWidth} />
+            <figcaption>{photo.caption}</figcaption>
+          </figure>
+        ))}
+      </section>
     </div>
   );
 }

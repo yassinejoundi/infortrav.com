@@ -24,6 +24,11 @@ export const photos = {
     alt: "Toile et bras d’un store vus depuis la terrasse",
     caption: "Détail d’un store de terrasse",
   },
+  cabinet: {
+    src: media + "armoire.webp",
+    alt: "Câbles raccordés aux barres de cuivre dans une armoire électrique ouverte",
+    caption: "Raccordements dans une armoire électrique",
+  },
   indoor: {
     src: media + "climatisation-interieure.webp",
     alt: "Unité intérieure carrée avec raccords apparents sous le plafond",
