@@ -287,3 +287,9 @@ body:has(.site-film[open]) { overflow: hidden; }
 @media (hover: hover) {
   .preparation summary:hover { color: var(--orange-ink); }
 }
+
+.quote-options { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; }
+.quote-options .text-action { color: var(--ink); text-decoration-color: currentColor; }
+@media (hover: hover) {
+  .quote-options .text-action:hover { text-decoration-thickness: 2px; }
+}
