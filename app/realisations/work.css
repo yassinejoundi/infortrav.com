@@ -60,7 +60,12 @@
 .work-entry:first-child { padding-top: clamp(1.5rem, 3vw, 3rem); }
 .work-pair { display: grid; gap: clamp(0.75rem, 1.65vw, 1.5rem); }
 .work-pair .project-photo { aspect-ratio: 4 / 3; }
-.work-pair a + a .project-photo { aspect-ratio: 5 / 4; }
+.work-pair a + a .project-photo { aspect-ratio: 1; }
+#habillage-facade .work-pair a + a img { object-position: center top; }
+@media (max-width: 39.999rem) {
+  #climatisation-toiture .work-pair a:first-child .project-photo { aspect-ratio: 16 / 9; }
+  #climatisation-toiture .work-pair a + a .project-photo { aspect-ratio: 4 / 3; }
+}
 .work-copy {
   margin-top: clamp(1.5rem, 3vw, 2.5rem);
   display: grid;

@@ -15,12 +15,12 @@ const portfolio = [
   {
     ...facadeWork,
     detail: photos.corner,
-    text: "Au-dessus des vitrines, l’ossature reste visible sur la gauche. Les panneaux rouges et gris déjà posés suivent l’angle du bâtiment.",
+    text: "La pose se poursuit au-dessus des vitrines. À l’angle du bâtiment, les panneaux rouges et gris encadrent la fenêtre de l’étage.",
   },
   {
     ...foundationsWork,
     detail: photos.building,
-    text: "Dans la tranchée, les armatures sont en place avant le coulage du béton. Sur la vue de l’immeuble, les murs en brique montent entre les dalles.",
+    text: "Dans la tranchée, les armatures sont en place avant le coulage du béton. Sur l’immeuble en construction, les murs de brique prennent forme entre les dalles.",
     film: "chantiers" as const,
   },
   {
@@ -72,7 +72,12 @@ export default function WorkPage() {
       </nav>
       <ScrollReveal>
         {portfolio.map((entry) => (
-          <section key={entry.id} id={entry.id} aria-labelledby={entry.id + "-title"} className={entry.id === cabinetWork.id ? "work-entry dark-section" : "work-entry"}>
+          <section
+            key={entry.id}
+            id={entry.id}
+            aria-labelledby={entry.id + "-title"}
+            className={entry.id === cabinetWork.id ? "work-entry dark-section" : "work-entry"}
+          >
             <div className="shell">
               <PhotoPair
                 photos={[entry.photo, entry.detail]}
@@ -93,7 +98,7 @@ export default function WorkPage() {
           </section>
         ))}
         <ServiceQuote
-          title="Quels travaux envisagez-vous ?"
+          title="Parlons de vos travaux"
           summary="Indiquez la ville et décrivez votre projet. Si une réalisation vous intéresse, précisez laquelle dans votre demande."
         />
       </ScrollReveal>
