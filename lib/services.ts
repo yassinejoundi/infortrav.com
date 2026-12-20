@@ -4,17 +4,17 @@ export const buildingServices = [
   {
     id: "construction",
     name: "Construction",
-    description: "Construire un bâtiment à partir de votre projet.",
+    description: "Vous avez un projet de bâtiment neuf ? Présentez-nous l’usage prévu, l’emplacement du chantier et les travaux que vous souhaitez nous confier.",
   },
   {
     id: "renovation",
     name: "Rénovation",
-    description: "Réaménager un bâtiment existant selon vos besoins.",
+    description: "Vous souhaitez remettre en état un espace ou l’adapter à un nouvel usage ? Décrivez ce que vous voulez conserver et ce qui doit changer.",
   },
   {
     id: "finitions",
     name: "Travaux de finition",
-    description: "Soigner les surfaces et les détails visibles de vos espaces.",
+    description: "Vous cherchez à terminer un chantier ou à reprendre des finitions existantes ? Précisez les surfaces concernées et l’aspect que vous souhaitez obtenir.",
   },
 ] as const;
 
@@ -35,3 +35,5 @@ export const serviceGroups = [
   { title: "Construction et rénovation", href: routes.building, services: buildingServices },
   { title: "Électricité et climatisation", href: routes.technical, services: technicalServices },
 ] as const;
+
+export type ServiceId = (typeof serviceGroups)[number]["services"][number]["id"];

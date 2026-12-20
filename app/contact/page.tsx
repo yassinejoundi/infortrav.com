@@ -1,5 +1,7 @@
 import { EnvelopeSimpleIcon, PhoneIcon } from "@phosphor-icons/react/ssr";
 import type { Metadata } from "next";
+import { Suspense } from "react";
+import { buildingServices, technicalServices } from "@/lib/services";
 import { contact, quoteLabel, routes } from "@/lib/site";
 
 const description = "Contactez INFOR TRAV par téléphone ou par e-mail pour présenter votre projet et demander un devis.";
@@ -10,7 +12,28 @@ export const metadata: Metadata = {
   alternates: { canonical: routes.contact },
 };
 
-export default function ContactPage() {
+function EmailDraft({ serviceName }: { serviceName?: string }) {
+  const subject = serviceName ? quoteLabel + " – " + serviceName : quoteLabel;
+
+  return (
+    <>
+      <a className="text-action" href={"mailto:" + contact.email + "?subject=" + encodeURIComponent(subject)}>
+        <EnvelopeSimpleIcon size={20} aria-hidden="true" /> Écrire par e-mail
+      </a>
+      <p>{contact.email}</p>
+      {serviceName && <p>Votre devis concerne « {serviceName} ».</p>}
+    </>
+  );
+}
+
+async function ServiceEmailDraft({ searchParams }: Pick<PageProps<"/contact">, "searchParams">) {
+  const { service } = await searchParams;
+  const selected = [...buildingServices, ...technicalServices].find(({ id }) => id === service);
+
+  return <EmailDraft serviceName={selected?.name} />;
+}
+
+export default function ContactPage({ searchParams }: PageProps<"/contact">) {
   return (
     <article className="shell destination">
       <header className="destination-intro">
@@ -27,10 +50,9 @@ export default function ContactPage() {
         </section>
         <section>
           <h2>Par e-mail</h2>
-          <a className="text-action" href={"mailto:" + contact.email + "?subject=" + encodeURIComponent(quoteLabel)}>
-            <EnvelopeSimpleIcon size={20} aria-hidden="true" /> Écrire par e-mail
-          </a>
-          <p>{contact.email}</p>
+          <Suspense fallback={<EmailDraft />}>
+            <ServiceEmailDraft searchParams={searchParams} />
+          </Suspense>
         </section>
       </div>
     </article>
