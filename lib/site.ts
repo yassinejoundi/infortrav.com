@@ -24,5 +24,6 @@ export const contact = {
   province: "Sidi Kacem",
   phone: "06 61 78 50 89",
   phoneHref: "tel:+212661785089",
+  whatsapp: "https://wa.me/212661785089",
   email: "taouilahmed@libero.it",
 };

@@ -5,6 +5,7 @@ import { buildingServices, technicalServices } from "@/lib/services";
 import { contact, quoteLabel, routes, siteName } from "@/lib/site";
 import { ProjectPhoto } from "@/components/site/project-photo";
 import { photos } from "@/lib/work";
+import { QuoteRequest } from "./quote-request";
 import "./contact.css";
 
 const description = "Préparez votre demande de devis pour vos travaux de construction, de rénovation, de finition, d’électricité ou de climatisation. Contactez INFOR TRAV à Sidi Kacem.";
@@ -23,10 +24,9 @@ export const metadata: Metadata = {
   },
 };
 
-function EmailLink({ serviceName }: { serviceName?: string }) {
-  const subject = serviceName ? quoteLabel + " – " + serviceName : quoteLabel;
+function EmailLink() {
   return (
-    <a href={"mailto:" + contact.email + "?subject=" + encodeURIComponent(subject)}>
+    <a href={"mailto:" + contact.email + "?subject=" + encodeURIComponent(quoteLabel)}>
       <EnvelopeSimpleIcon size={24} aria-hidden />
       <span>Écrire par e-mail<strong>{contact.email}</strong></span>
       <ArrowUpRightIcon size={18} aria-hidden />
@@ -34,10 +34,10 @@ function EmailLink({ serviceName }: { serviceName?: string }) {
   );
 }
 
-async function ServiceEmail({ searchParams }: Pick<PageProps<"/contact">, "searchParams">) {
+async function ServiceRequest({ searchParams }: Pick<PageProps<"/contact">, "searchParams">) {
   const { service } = await searchParams;
   const selected = [...buildingServices, ...technicalServices].find(({ id }) => id === service);
-  return <EmailLink serviceName={selected?.name} />;
+  return <QuoteRequest key={selected?.id} initialService={selected?.id} />;
 }
 
 export default function ContactPage({ searchParams }: PageProps<"/contact">) {
@@ -50,6 +50,10 @@ export default function ContactPage({ searchParams }: PageProps<"/contact">) {
             <h1>{quoteLabel}</h1>
             <p>Où se trouve votre chantier et quels travaux envisagez-vous ?</p>
           </header>
+          <Suspense fallback={<p role="status">Préparation du formulaire…</p>}>
+            <ServiceRequest searchParams={searchParams} />
+          </Suspense>
+          <noscript>Pour demander un devis, appelez-nous ou écrivez-nous par e-mail.</noscript>
         </div>
         <aside className="contact-direct" aria-label="Coordonnées">
           <address>
@@ -58,9 +62,7 @@ export default function ContactPage({ searchParams }: PageProps<"/contact">) {
               <span>Appeler INFOR TRAV<strong>{contact.phone}</strong></span>
               <ArrowUpRightIcon size={18} aria-hidden />
             </a>
-            <Suspense fallback={<EmailLink />}>
-              <ServiceEmail searchParams={searchParams} />
-            </Suspense>
+            <EmailLink />
             <p>
               <MapPinIcon size={24} aria-hidden />
               <span>Adresse<strong>{contact.street}, {contact.city}<br />{contact.province}, Maroc</strong></span>

@@ -61,3 +61,48 @@
 .contact-direct p strong { font-size: 1.0625rem; }
 .contact-direct .project-photo { aspect-ratio: 1.85; border-radius: 0; }
 .contact-direct img { object-position: center 28%; }
+
+.quote-form, .quote-review {
+  margin-top: 2rem;
+  display: grid;
+  gap: 1.25rem 1rem;
+}
+.quote-form > div, .quote-review { min-width: 0; }
+.quote-form label { display: block; margin-bottom: 0.5rem; font-weight: 620; }
+.quote-form :is(input, select, textarea) {
+  display: block;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.625rem 0.75rem;
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  border: 1px solid var(--control-border);
+}
+.quote-form textarea { resize: vertical; }
+.quote-form ::placeholder { color: var(--muted); }
+.quote-form [aria-invalid=true] { border-color: var(--error); }
+.quote-error { display: block; color: var(--error); margin-top: 0.5rem; }
+.quote-wide { grid-column: 1 / -1; }
+.quote-next, .quote-review > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  align-items: center;
+  margin-top: 0.5rem;
+}
+.quote-next p { flex: 1 1 14rem; font-size: 0.9375rem; color: var(--muted); }
+.quote-review h2 { font-size: 1.625rem; }
+.quote-message {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 1.5rem;
+  background: var(--surface);
+  border-left: 4px solid var(--accent);
+}
+.contact-page button, .quote-form select { cursor: pointer; }
+@media (min-width: 34rem) {
+  .quote-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (scripting: none) {
+  .quote-form, .contact-page [role=status] { display: none; }
+}
