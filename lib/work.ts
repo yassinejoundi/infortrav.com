@@ -28,6 +28,11 @@ export const photos = {
     src: media + "terrasse.webp",
     alt: "Stores blancs déployés au-dessus du salon et de la table de jardin",
   },
+  staircase: {
+    src: media + "sous-escalier.webp",
+    alt: "Ouvrier équipé d’une ponceuse sous la volée d’un escalier extérieur",
+    caption: "Préparation de la surface sous un escalier",
+  },
   finish: {
     src: media + "detail-store.webp",
     alt: "Toile et bras d’un store vus depuis la terrasse",

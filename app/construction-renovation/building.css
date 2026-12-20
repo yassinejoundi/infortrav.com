@@ -105,7 +105,7 @@
 .building-service:focus-visible {
   outline-offset: -3px;
 }
-.building-service:nth-child(even) { background: var(--canvas); }
+
 
 .building-service-inner {
   display: grid;
@@ -135,21 +135,18 @@
   .new-build .building-service-copy p { max-width: 60ch; }
 }
 
-.building-brief {
-  border: 1px solid var(--divider);
-  border-radius: var(--radius-image);
-  padding: clamp(1.25rem, 4vw, 2.5rem);
-  background: var(--surface);
+.renovation { background: var(--ink); color: var(--canvas); --focus: var(--accent); }
+.renovation .building-service-copy p, .renovation figcaption { color: var(--on-dark); }
+.renovation figure { max-width: 27rem; justify-self: center; width: 100%; }
+.renovation .project-photo { aspect-ratio: 4 / 5; }
+.renovation img { object-position: center 20%; }
+.renovation-note {
+  margin-block-start: 2.5rem;
+  padding-inline-start: 1.5rem;
+  border-inline-start: 3px solid var(--accent);
 }
-.building-brief h3 { font-size: 1.25rem; font-weight: 650; line-height: 1.25; }
-.building-brief ul {
-  display: grid;
-  gap: 0.625rem;
-  padding-inline-start: 1.125rem;
-  list-style: square;
-  margin-top: 1rem;
-}
-.building-brief li::marker { color: var(--orange-ink); }
+.renovation-note h3 { font-weight: 600; }
+.renovation-note p { max-width: 42ch; margin-block-start: 0.5rem; color: var(--on-dark); }
 
 .building-quote {
   --focus: var(--ink);

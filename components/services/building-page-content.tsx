@@ -98,36 +98,28 @@ export function BuildingPageContent({ title }: { title: string }) {
           </div>
         </section>
 
-        {[renovation, finish].map((service) => {
-          const { id } = service;
-          const example = examples[id];
-          return (
-            <section className="building-service" key={id} id={id} tabIndex={-1} aria-labelledby={id + "-titre"}>
-              <div className="shell building-service-inner">
-                <ServiceCopy service={service} />
-                {example ? (
-                  <figure data-reveal data-reveal-image>
-                    <ProjectPhoto
-                      className={"building-example-image building-example-image--" + id}
-                      photo={example.photo}
-                      sizes="(min-width: 85rem) 718px, (min-width: 48rem) 54vw, calc(100vw - 2rem)"
-                    />
-                    <figcaption>{example.photo.caption}</figcaption>
-                  </figure>
-                ) : (
-                  <div className="building-brief" data-reveal="0.1">
-                    <h3>Pour décrire votre rénovation</h3>
-                    <ul>
-                      <li>Le bâtiment et les pièces concernés</li>
-                      <li>L’état actuel des espaces</li>
-                      <li>L’usage prévu après les travaux</li>
-                    </ul>
-                  </div>
-                )}
+        <section className="building-service renovation" id={renovation.id} tabIndex={-1} aria-labelledby="renovation-titre">
+          <div className="shell building-service-inner">
+            <figure data-reveal data-reveal-image>
+              <ProjectPhoto photo={photos.staircase} sizes="(min-width: 64rem) 430px, (min-width: 48rem) 40vw, 100vw" />
+              <figcaption>{photos.staircase.caption}</figcaption>
+            </figure>
+            <div>
+              <ServiceCopy service={renovation} />
+              <div className="renovation-note">
+                <h3>Un exemple de demande</h3>
+                <p>« Je souhaite transformer deux chambres en bureau, garder le sol et refaire les murs. »</p>
               </div>
-            </section>
-          );
-        })}
+            </div>
+          </div>
+        </section>
+
+        <section className="building-service" id={finish.id} tabIndex={-1} aria-labelledby="finitions-titre">
+          <div className="shell building-service-inner">
+            <ServiceCopy service={finish} />
+            <ProjectPhoto photo={photos.facade} sizes="(min-width: 48rem) 55vw, 100vw" />
+          </div>
+        </section>
       </div>
 
       <section className="building-quote" aria-labelledby="building-quote-title">

@@ -9,7 +9,7 @@ export const buildingServices = [
   {
     id: "renovation",
     name: "Rénovation",
-    description: "Vous souhaitez remettre en état un espace ou l’adapter à un nouvel usage ? Décrivez ce que vous voulez conserver et ce qui doit changer.",
+    description: "Pour remettre une pièce en état ou changer son usage, commencez par décrire ce que vous voulez garder. Précisez ensuite les surfaces à reprendre et les aménagements à modifier.",
   },
   {
     id: "finitions",
