@@ -1,8 +1,8 @@
-import { Preparation } from "@/components/home/preparation";
 import type { Metadata } from "next";
 import { About } from "@/components/home/about";
 import { Fieldwork } from "@/components/home/fieldwork";
 import { Hero } from "@/components/home/hero";
+import { Preparation } from "@/components/home/preparation";
 import { HomeQuote } from "@/components/home/quote";
 import { Services } from "@/components/home/services";
 import { Work } from "@/components/home/work";

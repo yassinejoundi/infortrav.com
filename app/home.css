@@ -13,6 +13,9 @@
   font-weight: 550;
   transition: color 160ms;
 }
+@media (prefers-reduced-motion: reduce) {
+  .trade-list a { transition: none; }
+}
 .trade-list li + li { border-block-start: 1px solid var(--dark-divider); }
 .trade-list svg:first-child { color: var(--accent); }
 .trade-list svg:last-child { margin-inline-start: auto; }
@@ -132,7 +135,6 @@
 }
 
 @media (hover: hover) {
-
   .work-link:hover h3 { text-decoration: underline; text-underline-offset: 0.2em; }
   .dark-section .text-action:hover { color: var(--on-dark); }
 }
@@ -144,8 +146,6 @@
   .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .home-about { grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 6rem); }
 }
-
-
 
 .home-hero {
   display: grid;
@@ -187,6 +187,7 @@
 }
 .hero-summary {
   max-width: 39ch;
+  text-wrap: pretty;
   color: var(--muted);
   font-size: clamp(1.0625rem, 1.45vw, 1.25rem);
 }
@@ -237,8 +238,8 @@ body:has(.site-film[open]) { overflow: hidden; }
 @media (hover: hover) {
   .film-trigger:hover, .site-film button:hover { color: var(--accent); }
 }
-@media (max-width: 24rem) {
-  .film-trigger span { display: none; }
+@media (max-width: 25rem) {
+  .home-hero figcaption { inset-block: 0.75rem auto; }
 }
 @media (min-width: 58rem) {
   .home-hero { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
