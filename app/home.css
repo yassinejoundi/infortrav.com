@@ -169,7 +169,6 @@
   margin-top: 2rem;
 }
 .home-hero figure { position: relative; }
-.hero-image { aspect-ratio: 4 / 3; }
 .home-hero .hero-video {
   display: block;
   width: 100%;
@@ -180,16 +179,6 @@
   background: var(--ink);
   outline: 1px solid rgb(0 0 0 / 10%);
   outline-offset: -1px;
-}
-.home-hero figcaption {
-  position: absolute;
-  inset-block-start: 0.75rem;
-  inset-inline-end: 0.75rem;
-  background: var(--backdrop);
-  color: var(--surface);
-  padding: 0.125rem 0.375rem;
-  font-size: 0.75rem;
-  border-radius: var(--radius-control);
 }
 .home-hero .film-trigger {
   position: absolute;
@@ -218,9 +207,6 @@
 .home-hero .hero-video-control svg { color: var(--accent); }
 @media (hover: hover) {
   .home-hero .hero-video-control:hover { color: var(--accent); }
-}
-@media (max-width: 25rem) {
-  .home-hero figcaption { max-width: calc(100% - 1.5rem); }
 }
 @media (min-width: 58rem) {
   .home-hero { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }

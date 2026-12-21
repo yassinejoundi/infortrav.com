@@ -62,7 +62,6 @@ export function HeroVideo() {
         className="hero-video-control"
         type="button"
         aria-label={isPlaying ? "Mettre le film en pause" : "Lire le film"}
-        aria-pressed={isPlaying}
         onClick={togglePlayback}
       >
         {isPlaying ? (

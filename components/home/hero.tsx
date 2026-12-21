@@ -22,7 +22,6 @@ export function Hero() {
       <figure>
         <HeroVideo />
         <SiteFilm />
-        <figcaption>Images de chantier INFOR TRAV et plan de stock Pexels.</figcaption>
       </figure>
     </section>
   );

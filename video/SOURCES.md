@@ -7,7 +7,7 @@ Composition Remotion 4, 960 × 720, 24 i/s, 15 secondes. Le film est muet. Les c
 - `foundations.jpeg` et `climatisation.jpeg` proviennent du dossier `.docs/infortrav assets/` fourni avec le projet.
 - `facade.mp4`, `finitions.mp4` et `electricite.mp4` proviennent des vidéos du dossier `.docs/infortrav assets/` fourni avec le projet.
 - `pexels-worker.mp4` est le clip Pexels 32244797, « Construction Worker on Site During Building Phase », par Usman AbdulrasheedGambo. Page du clip : <https://www.pexels.com/video/construction-worker-on-site-during-building-phase-32244797/>. Licence Pexels : <https://www.pexels.com/legal-pages/license/>.
-- Le plan Pexels est signalé comme plan de stock dans le film et la légende du site.
+- Le plan Pexels est signalé comme plan de stock dans le film.
 - Le logo final reprend `public/marque/infor-trav.png`.
 
 ## Rendu
