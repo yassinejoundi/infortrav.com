@@ -2,8 +2,10 @@
 
 import { ArrowLeftIcon, ArrowRightIcon, ArrowsOutIcon, XIcon } from "@phosphor-icons/react/ssr";
 import Image from "next/image";
+import { motion } from "motion/react";
 import { useRef, useState } from "react";
 import { ProjectPhoto } from "@/components/site/project-photo";
+import { scrollReveal } from "@/lib/scroll-motion";
 
 type Photo = { src: string; alt: string };
 
@@ -22,11 +24,12 @@ export function PhotoPair({ photos, trade, lead }: {
 
   return (
     <>
-      <div className="work-pair" data-reveal={lead ? undefined : ""} data-reveal-image>
+      <div className="work-pair">
         {photos.map((photo, i) => (
-          <a
+          <motion.a
             key={photo.src}
             href={photo.src}
+            {...scrollReveal(i ? "right" : "left", "media", i * 0.1)}
             aria-label={"Agrandir la photo — " + photo.alt}
             aria-haspopup="dialog"
             onClick={(event) => {
@@ -44,7 +47,7 @@ export function PhotoPair({ photos, trade, lead }: {
                 : "(min-width: 85rem) 580px, (min-width: 40rem) 45vw, 100vw"}
             />
             <span><ArrowsOutIcon size={20} aria-hidden /></span>
-          </a>
+          </motion.a>
         ))}
       </div>
       <dialog
