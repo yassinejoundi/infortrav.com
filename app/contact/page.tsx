@@ -115,7 +115,7 @@ export default function ContactPage({ searchParams }: PageProps<"/contact">) {
           />
           <FaqDisclosure
             question="Quand ma demande est-elle envoyée ?"
-            answer="Le formulaire prépare un message. Après vérification, ouvrez WhatsApp ou votre messagerie, puis appuyez sur « Envoyer ». Le site ne conserve pas votre demande."
+            answer="Après validation du formulaire, votre demande est enregistrée pour permettre à INFOR TRAV de vous répondre."
           />
         </div>
       </section>

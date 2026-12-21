@@ -1,10 +1,12 @@
 "use client";
 
-import { ArrowRightIcon, ArrowUpRightIcon, CaretDownIcon, WhatsappLogoIcon } from "@phosphor-icons/react/ssr";
+import { ArrowRightIcon, CaretDownIcon } from "@phosphor-icons/react/ssr";
+import { ProjectPhoto } from "@/components/site/project-photo";
+import { validateQuoteRequest, type QuoteErrors, type QuoteRequest as Quote } from "@/lib/quote-request";
+import { photos } from "@/lib/work";
 import { AnimatePresence, motion, useReducedMotion, type Variants } from "motion/react";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { buildingServices, technicalServices, type ServiceId } from "@/lib/services";
-import { contact, quoteLabel } from "@/lib/site";
 
 const services = [...buildingServices, ...technicalServices];
 const other = "Autre / à préciser";
@@ -21,42 +23,14 @@ const examples = {
   other: "Je voudrais rénover une cuisine de 15 m² et déplacer deux prises.",
 };
 
-type Quote = {
-  service: ServiceId | "other";
-  city: string;
-  project: string;
-  name: string;
-  phone: string;
-  email: string;
-};
-
-function isValidPhone(value: string) {
-  const normalized = value.trim().replace(/[\s().-]/g, "");
-  return /^(?:\+[1-9]\d{7,14}|0[1-9]\d{7,9})$/.test(normalized);
-}
-
-function validate(quote: Quote) {
-  const errors: Partial<Record<keyof Quote, string>> = {};
-  if (!quote.name.trim()) errors.name = "Indiquez votre nom.";
-  const phone = quote.phone.trim();
-  const email = quote.email.trim();
-  if (!phone && !email) errors.phone = "Indiquez un numéro de téléphone ou une adresse e-mail.";
-  else if (phone && !isValidPhone(phone)) errors.phone = "Vérifiez le format, par exemple 06 61 78 50 89.";
-  if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
-    errors.email = "Indiquez une adresse e-mail valide.";
-  }
-  if (!quote.city.trim()) errors.city = "Indiquez la ville du chantier.";
-  if (!quote.project.trim()) errors.project = "Décrivez les travaux souhaités en quelques mots.";
-  return errors;
-}
-
 function focusAfterRender(id: string) {
   requestAnimationFrame(() => document.getElementById(id)?.focus());
 }
 
-function ServiceDropdown({ value, onChange }: {
+function ServiceDropdown({ value, onChange, error }: {
   value: Quote["service"];
   onChange: (value: Quote["service"]) => void;
+  error?: string;
 }) {
   const id = useId();
   const trigger = useRef<HTMLButtonElement>(null);
@@ -144,6 +118,8 @@ function ServiceDropdown({ value, onChange }: {
         aria-expanded={open}
         aria-controls={open ? id : undefined}
         aria-activedescendant={open ? `${id}-option-${activeIndex}` : undefined}
+        aria-invalid={Boolean(error)}
+        aria-describedby={error ? "service-error" : undefined}
         onClick={() => {
           setActiveIndex(selectedIndex);
           setOpen((value) => !value);
@@ -195,13 +171,85 @@ function ServiceDropdown({ value, onChange }: {
   );
 }
 
+function QuoteSuccessDialog({ open, onClose, opener }: {
+  open: boolean;
+  onClose: () => void;
+  opener: React.RefObject<HTMLButtonElement | null>;
+}) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
+  const reduceMotion = useReducedMotion();
+
+  useLayoutEffect(() => {
+    if (open && dialog.current && !dialog.current.open) {
+      dialog.current.showModal();
+      closeButton.current?.focus();
+    }
+  }, [open]);
+
+  return (
+    <dialog
+      ref={dialog}
+      className="quote-success-dialog"
+      aria-modal="true"
+      aria-labelledby="quote-success-title"
+      onCancel={(event) => {
+        event.preventDefault();
+        onClose();
+      }}
+      onClick={(event) => {
+        if (event.target === dialog.current) onClose();
+      }}
+    >
+      <AnimatePresence
+        initial={false}
+        onExitComplete={() => {
+          if (!open && dialog.current?.open) {
+            dialog.current.close();
+            opener.current?.focus();
+          }
+        }}
+      >
+        {open && (
+          <motion.div
+            className="quote-success-card"
+            initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.98 }}
+            animate={reduceMotion
+              ? { opacity: 1, transition: { duration: 0.15, ease: "easeOut" } }
+              : { opacity: 1, y: 0, scale: 1, transition: { duration: 0.38, ease: "easeOut" } }}
+            exit={reduceMotion
+              ? { opacity: 0, transition: { duration: 0.15, ease: "easeOut" } }
+              : { opacity: 0, y: -12, scale: 0.99, transition: { duration: 0.15, ease: "easeOut" } }}
+          >
+            <div className="quote-success-media">
+              <ProjectPhoto photo={photos.quoteConfirmation} sizes="(max-width: 32rem) 92vw, 28rem" />
+              <span className="quote-success-label">Illustration</span>
+            </div>
+            <div className="quote-success-copy">
+              <p className="trade-label">Demande envoyée</p>
+              <h2 id="quote-success-title">Merci pour votre demande de devis.</h2>
+              <p>Votre demande a bien été reçue. Nous vous répondrons dans les meilleurs délais.</p>
+              <button ref={closeButton} className="action" type="button" onClick={onClose}>Fermer</button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </dialog>
+  );
+}
+
 export function QuoteRequest({ initialService }: { initialService?: ServiceId }) {
-  const [quote, setQuote] = useState<Quote>({
+  const emptyQuote: Quote = {
     service: initialService ?? "other", city: "", project: "", name: "", phone: "", email: "",
-  });
+  };
+  const [quote, setQuote] = useState<Quote>(emptyQuote);
   const [attempted, setAttempted] = useState(false);
-  const [review, setReview] = useState(false);
-  const errors = attempted ? validate(quote) : {};
+  const [serverErrors, setServerErrors] = useState<QuoteErrors>({});
+  const [pending, setPending] = useState(false);
+  const [failure, setFailure] = useState("");
+  const [complete, setComplete] = useState(false);
+  const submitButton = useRef<HTMLButtonElement>(null);
+  const errors = attempted ? { ...validateQuoteRequest(quote).errors, ...serverErrors } : serverErrors;
 
   function field(key: Exclude<keyof Quote, "service">) {
     const isContactMethod = key === "phone" || key === "email";
@@ -211,8 +259,16 @@ export function QuoteRequest({ initialService }: { initialService?: ServiceId })
     ].filter(Boolean).join(" ");
     return {
       id: key, name: key, required: !isContactMethod, value: quote[key],
-      onChange: (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
-        setQuote({ ...quote, [key]: event.target.value }),
+      onChange: (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+        const value = event.currentTarget.value;
+        setQuote((current) => ({ ...current, [key]: value }));
+        setServerErrors((current) => {
+          const next = { ...current };
+          delete next[key];
+          return next;
+        });
+        setFailure("");
+      },
       "aria-invalid": Boolean(errors[key]),
       "aria-describedby": describedBy || undefined,
     };
@@ -222,109 +278,112 @@ export function QuoteRequest({ initialService }: { initialService?: ServiceId })
     return errors[key] && <span className="quote-error" id={key + "-error"}>{errors[key]}</span>;
   }
 
-  if (review) {
-    const service = services.find(({ id }) => id === quote.service);
-    const subject = service ? quoteLabel + " – " + service.name : quoteLabel;
-    const message = [
-      "Bonjour INFOR TRAV, je souhaite obtenir un devis.",
-      "",
-      "Type de travaux : " + (service?.name ?? other),
-      "Ville : " + quote.city.trim(),
-      "Projet : " + quote.project.trim(),
-      "",
-      "Nom : " + quote.name.trim(),
-      ...(quote.phone.trim() ? ["Téléphone : " + quote.phone.trim()] : []),
-      ...(quote.email.trim() ? ["E-mail : " + quote.email.trim()] : []),
-    ].join("\n");
-    const body = encodeURIComponent(message);
-
-    return (
-      <section className="quote-review">
-        <h2 id="review" tabIndex={-1}>Votre demande de devis</h2>
-        <p className="quote-message">{message}</p>
-        <button type="button" className="text-action" onClick={() => {
-          setReview(false);
-          focusAfterRender("service");
-        }}>Modifier ma demande</button>
-        <p>Rien n’a encore été envoyé. Envoyez votre demande dans WhatsApp ou dans votre messagerie.</p>
-        <div>
-          <a className="action" href={contact.whatsapp + "?text=" + body} target="_blank" rel="noopener noreferrer">
-            <WhatsappLogoIcon size={23} aria-hidden /> Ouvrir WhatsApp <ArrowUpRightIcon size={18} aria-hidden />
-          </a>
-          <a className="text-action" href={"mailto:" + contact.email + "?subject=" + encodeURIComponent(subject) + "&body=" + body}>
-            Écrire par e-mail
-          </a>
-        </div>
-      </section>
-    );
-  }
-
   return (
-    <form className="quote-form" noValidate method="post" onSubmit={(event) => {
-      event.preventDefault();
-      setAttempted(true);
-      const first = Object.keys(validate(quote))[0];
-      if (first) return focusAfterRender(first);
-      setReview(true);
-      focusAfterRender("review");
-    }}>
-      <div className="quote-contact-fields quote-wide">
-        <div className="quote-contact-row">
-          <div>
-            <label htmlFor="name">Votre nom</label>
-            <input {...field("name")} autoComplete="name" maxLength={80} />
-            {error("name")}
+    <>
+      <form className="quote-form" noValidate method="post" aria-busy={pending} onSubmit={async (event) => {
+        event.preventDefault();
+        setAttempted(true);
+        setServerErrors({});
+        setFailure("");
+        const invalid = validateQuoteRequest(quote).errors;
+        const first = Object.keys(invalid)[0];
+        if (first) return focusAfterRender(first);
+
+        setPending(true);
+        try {
+          const response = await fetch("/api/quote-requests", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(quote),
+          });
+          const result = await response.json() as { message?: string; errors?: QuoteErrors };
+          if (!response.ok) {
+            setServerErrors(result.errors ?? {});
+            setFailure(result.message ?? "Votre demande n’a pas pu être envoyée. Réessayez.");
+            const firstServerError = Object.keys(result.errors ?? {})[0];
+            if (firstServerError) focusAfterRender(firstServerError);
+            return;
+          }
+          setQuote(emptyQuote);
+          setAttempted(false);
+          setServerErrors({});
+          setComplete(true);
+        } catch {
+          setFailure("Votre demande n’a pas pu être envoyée. Vérifiez votre connexion puis réessayez.");
+        } finally {
+          setPending(false);
+        }
+      }}>
+        <div className="quote-contact-fields quote-wide">
+          <div className="quote-contact-row">
+            <div>
+              <label htmlFor="name">Votre nom</label>
+              <input {...field("name")} autoComplete="name" maxLength={80} />
+              {error("name")}
+            </div>
+            <div>
+              <label htmlFor="phone">Téléphone ou WhatsApp</label>
+              <input
+                {...field("phone")}
+                type="tel"
+                inputMode="tel"
+                autoComplete="tel"
+                placeholder="06 61 78 50 89"
+                maxLength={24}
+              />
+              {error("phone")}
+            </div>
           </div>
+          <p className="quote-contact-hint" id="contact-details-hint">
+            Indiquez un numéro valide ou une adresse e-mail pour être recontacté.
+          </p>
           <div>
-            <label htmlFor="phone">Téléphone ou WhatsApp</label>
+            <label htmlFor="email">Adresse e-mail (facultatif)</label>
             <input
-              {...field("phone")}
-              type="tel"
-              inputMode="tel"
-              autoComplete="tel"
-              placeholder="06 61 78 50 89"
-              maxLength={24}
+              {...field("email")}
+              type="email"
+              autoComplete="email"
+              autoCapitalize="none"
+              spellCheck={false}
+              maxLength={120}
             />
-            {error("phone")}
+            {error("email")}
           </div>
         </div>
-        <p className="quote-contact-hint" id="contact-details-hint">
-          Indiquez un numéro valide ou une adresse e-mail pour être recontacté.
-        </p>
         <div>
-          <label htmlFor="email">Adresse e-mail (facultatif)</label>
-          <input
-            {...field("email")}
-            type="email"
-            autoComplete="email"
-            autoCapitalize="none"
-            spellCheck={false}
-            maxLength={120}
+          <label id="service-label" htmlFor="service">Type de travaux</label>
+          <ServiceDropdown
+            value={quote.service}
+            error={errors.service}
+            onChange={(service) => {
+              setQuote((current) => ({ ...current, service }));
+              setServerErrors((current) => ({ ...current, service: undefined }));
+            }}
           />
-          {error("email")}
+          {error("service")}
         </div>
-      </div>
-      <div>
-        <label id="service-label" htmlFor="service">Type de travaux</label>
-        <ServiceDropdown
-          value={quote.service}
-          onChange={(service) => setQuote({ ...quote, service })}
-        />
-      </div>
-      <div>
-        <label htmlFor="city">Ville</label>
-        <input {...field("city")} placeholder="Ex. Sidi Kacem" maxLength={70} />
-        {error("city")}
-      </div>
-      <div className="quote-wide">
-        <label htmlFor="project">Votre projet</label>
-        <textarea {...field("project")} rows={4} maxLength={800} placeholder={examples[quote.service]} />
-        {error("project")}
-      </div>
-      <div className="quote-wide quote-next">
-        <button className="action" type="submit">Vérifier ma demande <ArrowRightIcon size={20} aria-hidden /></button>
-        <p>Vous pourrez ensuite l’envoyer par WhatsApp ou par e-mail.</p>
-      </div>
-    </form>
+        <div>
+          <label htmlFor="city">Ville</label>
+          <input {...field("city")} placeholder="Ex. Sidi Kacem" maxLength={70} />
+          {error("city")}
+        </div>
+        <div className="quote-wide">
+          <label htmlFor="project">Votre projet</label>
+          <textarea {...field("project")} rows={4} maxLength={800} placeholder={examples[quote.service]} />
+          {error("project")}
+        </div>
+        <div className="quote-wide quote-next">
+          <div>
+            <button ref={submitButton} className="action" type="submit" disabled={pending}>
+              {pending ? "Envoi de votre demande…" : "Envoyer ma demande"}
+              {!pending && <ArrowRightIcon size={20} aria-hidden />}
+            </button>
+            <p>Vos coordonnées servent à répondre à votre demande de devis.</p>
+            {failure && <p className="quote-submit-error" role="alert">{failure}</p>}
+          </div>
+        </div>
+      </form>
+      <QuoteSuccessDialog open={complete} onClose={() => setComplete(false)} opener={submitButton} />
+    </>
   );
 }
