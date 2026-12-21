@@ -3,6 +3,7 @@
 import { ArrowUpRightIcon, EnvelopeSimpleIcon, MapPinIcon, PhoneIcon } from "@phosphor-icons/react/ssr";
 import Link from "next/link";
 import { motion } from "motion/react";
+import { HeroVideo } from "@/components/home/hero-video";
 import { ProjectPhoto } from "@/components/site/project-photo";
 import { QuoteBand } from "@/components/site/quote-band";
 import { QuoteLink } from "@/components/site/quote-link";
@@ -69,17 +70,16 @@ export function AboutContent() {
           <motion.p {...scrollReveal("left", "text", 0.1)}>Sur un chantier, une partie de notre travail disparaît sous les finitions. Avant la dernière couche de peinture, il y a les murs à préparer et les câbles à raccorder.</motion.p>
           <motion.p {...scrollReveal("left", "text", 0.2)}>Ce film de 12 secondes suit l’équipe pendant une intervention sur une façade, la préparation des murs et un raccordement électrique.</motion.p>
         </div>
-        <motion.video
-          controls
-          playsInline
-          preload="none"
-          width="720"
-          height="960"
-          poster="/medias/equipe.webp"
-          src="/medias/equipe.mp4"
-          aria-label="Film muet de douze secondes montrant l’équipe en intervention sur une façade, lors de la préparation d’un mur et devant une armoire électrique."
-          {...scrollReveal("right", "media")}
-        />
+        <motion.div className="about-team-player" {...scrollReveal("right", "media")}>
+          <HeroVideo
+            src="/medias/equipe.mp4"
+            poster="/medias/equipe.webp"
+            width={720}
+            height={960}
+            label="Film muet d’INFOR TRAV sur le terrain"
+            description="Douze secondes d’interventions sur une façade, de préparation d’un mur et de raccordement électrique."
+          />
+        </motion.div>
       </section>
 
       <section className="about-section about-trades" aria-labelledby="trades-title">

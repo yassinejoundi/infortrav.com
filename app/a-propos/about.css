@@ -85,12 +85,39 @@
   align-items: center;
   gap: clamp(2rem, 5vw, 5rem);
 }
-.about-team video {
+.about-team-player {
+  position: relative;
   width: min(100%, 28rem);
-  height: auto;
   justify-self: center;
+}
+.about-team-player video {
+  display: block;
+  width: 100%;
+  height: auto;
   background: var(--ink);
   border-radius: var(--radius-image);
+}
+.about-team-player .hero-video-control {
+  position: absolute;
+  inset-inline-end: 4%;
+  inset-block-start: 4%;
+  z-index: 2;
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  min-width: 3rem;
+  min-height: 3rem;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 35%);
+  border-radius: var(--radius-control);
+  color: var(--surface);
+  background: var(--backdrop);
+  cursor: pointer;
+  --focus: var(--surface);
+}
+.about-team-player .hero-video-control svg { color: var(--accent); }
+@media (hover: hover) {
+  .about-team-player .hero-video-control:hover { color: var(--accent); }
 }
 @media (min-width: 52rem) {
   .about-team { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
