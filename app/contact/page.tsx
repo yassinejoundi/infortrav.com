@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     locale: "fr_MA",
     type: "website",
     url: routes.contact,
-    images: [{ url: photos.storefront.src, alt: photos.storefront.alt }],
+    images: [{ url: photos.contactHero.src, alt: photos.contactHero.alt }],
   },
 };
 
@@ -78,7 +78,10 @@ export default function ContactPage({ searchParams }: PageProps<"/contact">) {
               <span>Adresse<strong>{contact.street}<br />{contact.city}<br />{contact.province}, Maroc</strong></span>
             </p>
           </address>
-          <ProjectPhoto photo={photos.storefront} sizes="(min-width: 60rem) 38vw, 100vw" eager />
+          <div className="contact-hero">
+            <ProjectPhoto photo={photos.contactHero} sizes="(min-width: 60rem) 38vw, 100vw" eager />
+            <span className="contact-hero-label" aria-hidden="true">Illustration</span>
+          </div>
         </aside>
       </div>
       <section className="contact-guide">

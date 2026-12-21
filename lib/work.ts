@@ -99,6 +99,10 @@ export const photos = {
     alt: "Enseigne noire et orange d’INFOR TRAV au-dessus de l’entrée",
     caption: "Devanture d’INFOR TRAV",
   },
+  contactHero: {
+    src: media + "contact-renovation-illustration.webp",
+    alt: "Illustration d’un intérieur en cours de rénovation avec des matériaux rangés",
+  },
 };
 
 export const foundationsWork = {
