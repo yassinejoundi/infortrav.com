@@ -20,3 +20,18 @@ npx remotion still video/index.tsx InforTravHero public/medias/infortrav-hero-po
 ```
 
 Les informations de l’entreprise et l’autorisation d’utiliser les médias locaux doivent être revérifiées avant publication. Le plan de stock ne doit pas être présenté comme une réalisation INFOR TRAV. La photo de climatisation montre la marque Midea.
+
+## Film « Notre équipe sur le terrain »
+
+Composition Remotion 4, 720 × 960 (format 3:4), 24 i/s, 12 secondes. Le film est muet et plein cadre, avec des mouvements subtils et des fondus enchaînés.
+
+- `team-exterior.mp4` reprend `WhatsApp Video 2026-12-17 at 8.10.27 PM (1).mp4` du dossier `.docs/infortrav assets/`.
+- `team-wall-prep.mp4` reprend `WhatsApp Video 2026-12-17 at 8.10.27 PM.mp4` du dossier `.docs/infortrav assets/`.
+- `team-electrical.mp4` reprend `WhatsApp Video 2026-12-17 at 8.10.29 PM.mp4` du dossier `.docs/infortrav assets/`.
+
+```powershell
+npx remotion render video/index.tsx InforTravAbout public/medias/equipe.mp4 --public-dir .docs/remotion-inputs --license-key=free-license --crf=22
+npx remotion still video/index.tsx InforTravAbout public/medias/equipe.webp --frame=150 --image-format=webp --public-dir .docs/remotion-inputs --license-key=free-license
+```
+
+Confirmer l’autorisation de diffusion des images et des personnes reconnaissables avant publication.

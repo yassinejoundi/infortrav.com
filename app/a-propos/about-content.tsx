@@ -67,17 +67,17 @@ export function AboutContent() {
         <div className="about-copy">
           <motion.h2 id="team-title" {...scrollReveal("left")}>Notre équipe sur le terrain</motion.h2>
           <motion.p {...scrollReveal("left", "text", 0.1)}>Sur un chantier, une partie de notre travail disparaît sous les finitions. Avant la dernière couche de peinture, il y a les murs à préparer et les câbles à raccorder.</motion.p>
-          <motion.p {...scrollReveal("left", "text", 0.2)}>Ce film de 12 secondes montre notre équipe à l’œuvre, en façade, à l’intérieur et devant une armoire électrique.</motion.p>
+          <motion.p {...scrollReveal("left", "text", 0.2)}>Ce film de 12 secondes suit l’équipe pendant une intervention sur une façade, la préparation des murs et un raccordement électrique.</motion.p>
         </div>
         <motion.video
           controls
           playsInline
           preload="none"
-          width="1080"
-          height="640"
+          width="720"
+          height="960"
           poster="/medias/equipe.webp"
           src="/medias/equipe.mp4"
-          aria-label="L’équipe prépare des murs et intervient sur une armoire électrique. Vues d’une façade, d’un plafond et d’une terrasse. Film sans son de 12 secondes."
+          aria-label="Film muet de douze secondes montrant l’équipe en intervention sur une façade, lors de la préparation d’un mur et devant une armoire électrique."
           {...scrollReveal("right", "media")}
         />
       </section>
