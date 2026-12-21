@@ -303,24 +303,32 @@ body:has(.site-film[open]) { overflow: hidden; }
 }
 
 .quote-faq { display: grid; gap: 2rem; }
-.quote-faq details { border-block-end: 1px solid var(--divider); }
-.quote-faq summary {
+.quote-faq .faq-disclosure { border-block-end: 1px solid var(--divider); }
+.quote-faq .faq-trigger {
   display: flex;
+  width: 100%;
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
   font-size: 1.125rem;
   font-weight: 600;
+  font-family: inherit;
+  line-height: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  text-align: start;
   cursor: pointer;
   padding-block: 1.25rem;
 }
-.quote-faq summary::-webkit-details-marker { display: none; }
-.quote-faq svg { flex: none; color: var(--orange-ink); }
-.quote-faq details[open] svg { rotate: 45deg; }
-.quote-faq details p { max-width: 60ch; color: var(--muted); margin-block: 0 1.5rem; }
+.quote-faq .faq-trigger > span:first-child { min-width: 0; }
+.quote-faq .faq-icon { display: inline-flex; flex: none; color: var(--orange-ink); }
+.quote-faq .faq-panel { overflow: hidden; }
+.quote-faq .faq-answer { max-width: 60ch; padding-block-end: 1.5rem; color: var(--muted); }
+.quote-faq .faq-answer p { margin: 0; }
 @media (min-width: 48rem) {
   .quote-faq { grid-template-columns: 5fr 7fr; }
 }
 @media (hover: hover) {
-  .quote-faq summary:hover { color: var(--orange-ink); }
+  .quote-faq .faq-trigger:hover { color: var(--orange-ink); }
 }

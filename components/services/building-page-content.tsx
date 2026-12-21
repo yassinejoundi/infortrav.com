@@ -1,5 +1,6 @@
-import { ArrowUpRightIcon, PlusIcon } from "@phosphor-icons/react/ssr";
+import { ArrowUpRightIcon } from "@phosphor-icons/react/ssr";
 import Link from "next/link";
+import { FaqDisclosure } from "@/components/site/faq-disclosure";
 import { ProjectPhoto } from "@/components/site/project-photo";
 import { QuoteLink } from "@/components/site/quote-link";
 import { QuoteBand } from "@/components/site/quote-band";
@@ -128,18 +129,18 @@ export function BuildingPageContent({ title }: { title: string }) {
         <div className="shell quote-faq">
           <h2 id="faq-title">Avant de demander un devis</h2>
           <div>
-            <details>
-              <summary>Je n’ai pas encore de plan. Que préciser ? <PlusIcon size={22} aria-hidden /></summary>
-              <p>Décrivez les pièces souhaitées et leur usage. Une surface approximative suffit pour présenter votre idée. Signalez les dimensions qui restent à vérifier.</p>
-            </details>
-            <details>
-              <summary>Le local restera occupé. Faut-il le signaler ? <PlusIcon size={22} aria-hidden /></summary>
-              <p>Oui. Indiquez les espaces qui doivent rester accessibles, vos horaires et les contraintes d’accès au bâtiment.</p>
-            </details>
-            <details>
-              <summary>Quelles photos préparer pour une rénovation ? <PlusIcon size={22} aria-hidden /></summary>
-              <p>Prévoyez une vue d’ensemble de chaque pièce et une photo de près des surfaces à reprendre. Évitez les visages et les documents personnels.</p>
-            </details>
+            <FaqDisclosure
+              question="Je n’ai pas encore de plan. Que préciser ?"
+              answer="Décrivez les pièces souhaitées et leur usage. Une surface approximative suffit pour présenter votre idée. Signalez les dimensions qui restent à vérifier."
+            />
+            <FaqDisclosure
+              question="Le local restera occupé. Faut-il le signaler ?"
+              answer="Oui. Indiquez les espaces qui doivent rester accessibles, vos horaires et les contraintes d’accès au bâtiment."
+            />
+            <FaqDisclosure
+              question="Quelles photos préparer pour une rénovation ?"
+              answer="Prévoyez une vue d’ensemble de chaque pièce et une photo de près des surfaces à reprendre. Évitez les visages et les documents personnels."
+            />
           </div>
         </div>
       </section>

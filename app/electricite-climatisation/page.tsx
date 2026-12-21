@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { ArrowUpRightIcon, PlusIcon } from "@phosphor-icons/react/ssr";
+import { ArrowUpRightIcon } from "@phosphor-icons/react/ssr";
 import Link from "next/link";
+import { FaqDisclosure } from "@/components/site/faq-disclosure";
 import { ProjectPhoto } from "@/components/site/project-photo";
 import { QuoteLink } from "@/components/site/quote-link";
 import { ScrollReveal } from "@/components/site/scroll-reveal";
@@ -139,18 +140,18 @@ export default function TechnicalPage() {
           <div className="shell quote-faq">
             <h2 id="technical-faq-title">Préparer votre demande de devis</h2>
             <div>
-              <details>
-                <summary>Que préciser pour une installation électrique ? <PlusIcon size={22} aria-hidden /></summary>
-                <p>Indiquez les pièces concernées et les appareils que vous allez y utiliser. Pour un atelier, précisez aussi où se trouveront les machines.</p>
-              </details>
-              <details>
-                <summary>Comment décrire les pièces à climatiser ? <PlusIcon size={22} aria-hidden /></summary>
-                <p>Pour chaque pièce, donnez sa surface approximative, sa hauteur sous plafond et les heures où le soleil entre par les fenêtres.</p>
-              </details>
-              <details>
-                <summary>Puis-je regrouper les deux types de travaux ? <PlusIcon size={22} aria-hidden /></summary>
-                <p>Oui. Indiquez dans le même message ce qui relève de l’électricité et de la climatisation. Précisez si les lieux sont occupés pendant les travaux.</p>
-              </details>
+              <FaqDisclosure
+                question="Que préciser pour une installation électrique ?"
+                answer="Indiquez les pièces concernées et les appareils que vous allez y utiliser. Pour un atelier, précisez aussi où se trouveront les machines."
+              />
+              <FaqDisclosure
+                question="Comment décrire les pièces à climatiser ?"
+                answer="Pour chaque pièce, donnez sa surface approximative, sa hauteur sous plafond et les heures où le soleil entre par les fenêtres."
+              />
+              <FaqDisclosure
+                question="Puis-je regrouper les deux types de travaux ?"
+                answer="Oui. Indiquez dans le même message ce qui relève de l’électricité et de la climatisation. Précisez si les lieux sont occupés pendant les travaux."
+              />
             </div>
           </div>
         </section>

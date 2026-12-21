@@ -1,4 +1,4 @@
-import { PlusIcon } from "@phosphor-icons/react/ssr";
+import { FaqDisclosure } from "@/components/site/faq-disclosure";
 
 const questions = [
   {
@@ -21,10 +21,7 @@ export function Preparation() {
       <h2 id="prep-title">Préparer votre demande de devis</h2>
       <div>
         {questions.map(({ question, answer }) => (
-          <details key={question}>
-            <summary>{question}<PlusIcon size={22} aria-hidden /></summary>
-            <p>{answer}</p>
-          </details>
+          <FaqDisclosure key={question} question={question} answer={answer} />
         ))}
       </div>
     </section>
