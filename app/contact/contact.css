@@ -179,6 +179,7 @@
   margin: auto;
   padding: 0;
   overflow: auto;
+  overscroll-behavior: contain;
   border: 0;
   background: transparent;
   color: var(--ink);
@@ -216,7 +217,23 @@
   text-wrap: balance;
 }
 .quote-success-copy > p:not(.trade-label) { max-width: 38ch; color: var(--muted); }
-.quote-success-copy .action { margin-block-start: 1.25rem; min-width: 7rem; }
+.quote-success-actions { display: grid; gap: 0.625rem; margin-block-start: 1.25rem; }
+.quote-whatsapp-action {
+  display: flex;
+  min-height: 3.125rem;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--ink);
+  font-weight: 650;
+}
+.quote-whatsapp-action span { flex: 1; min-width: 0; }
+.quote-whatsapp-action svg { flex: none; }
+.quote-success-actions p { color: var(--muted); font-size: 0.875rem; }
+.quote-success-dismiss { min-height: 44px; margin-block-start: 0.5rem; }
 @media (forced-colors: active) {
   .quote-form :is(input, textarea, .quote-select-trigger):focus-visible {
     outline: 2px solid Highlight;
@@ -226,6 +243,7 @@
 }
 @media (hover: hover) {
   .quote-select-option:hover { background: var(--canvas); }
+  .quote-whatsapp-action:hover { background: var(--canvas); }
 }
 @media (min-width: 34rem) {
   .quote-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }

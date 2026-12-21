@@ -1,9 +1,10 @@
 "use client";
 
-import { ArrowRightIcon, CaretDownIcon } from "@phosphor-icons/react/ssr";
+import { ArrowRightIcon, ArrowUpRightIcon, CaretDownIcon, WhatsappLogoIcon } from "@phosphor-icons/react/ssr";
 import { ProjectPhoto } from "@/components/site/project-photo";
 import { validateQuoteRequest, type QuoteErrors, type QuoteRequest as Quote } from "@/lib/quote-request";
 import { photos } from "@/lib/work";
+import { contact } from "@/lib/site";
 import { AnimatePresence, motion, useReducedMotion, type Variants } from "motion/react";
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { buildingServices, technicalServices, type ServiceId } from "@/lib/services";
@@ -171,14 +172,28 @@ function ServiceDropdown({ value, onChange, error }: {
   );
 }
 
-function QuoteSuccessDialog({ open, onClose, opener }: {
+function QuoteSuccessDialog({ open, quote, onClose, onClosed, opener }: {
   open: boolean;
+  quote: Quote | null;
   onClose: () => void;
+  onClosed: () => void;
   opener: React.RefObject<HTMLButtonElement | null>;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
   const reduceMotion = useReducedMotion();
+  const service = quote && services.find(({ id }) => id === quote.service);
+  const message = quote && [
+    "Bonjour INFOR TRAV, je souhaite obtenir un devis.",
+    "",
+    "Type de travaux : " + (service?.name ?? other),
+    "Ville : " + quote.city,
+    "Projet : " + quote.project,
+    "",
+    "Nom : " + quote.name,
+    ...(quote.phone ? ["Téléphone : " + quote.phone] : []),
+    ...(quote.email ? ["E-mail : " + quote.email] : []),
+  ].join("\n");
 
   useLayoutEffect(() => {
     if (open && dialog.current && !dialog.current.open) {
@@ -207,6 +222,7 @@ function QuoteSuccessDialog({ open, onClose, opener }: {
           if (!open && dialog.current?.open) {
             dialog.current.close();
             opener.current?.focus();
+            onClosed();
           }
         }}
       >
@@ -229,7 +245,23 @@ function QuoteSuccessDialog({ open, onClose, opener }: {
               <p className="trade-label">Demande envoyée</p>
               <h2 id="quote-success-title">Merci pour votre demande de devis.</h2>
               <p>Votre demande a bien été reçue. Nous vous répondrons dans les meilleurs délais.</p>
-              <button ref={closeButton} className="action" type="button" onClick={onClose}>Fermer</button>
+              {message && (
+                <div className="quote-success-actions">
+                  <a
+                    className="quote-whatsapp-action"
+                    href={contact.whatsapp + "?text=" + encodeURIComponent(message)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-describedby="quote-whatsapp-note"
+                  >
+                    <WhatsappLogoIcon size={24} aria-hidden />
+                    <span>Continuer dans WhatsApp</span>
+                    <ArrowUpRightIcon size={18} aria-hidden />
+                  </a>
+                  <p id="quote-whatsapp-note">Un message préparé s’ouvrira dans un nouvel onglet. Vous pourrez le relire avant l’envoi.</p>
+                </div>
+              )}
+              <button ref={closeButton} className="text-action quote-success-dismiss" type="button" onClick={onClose}>Fermer</button>
             </div>
           </motion.div>
         )}
@@ -248,6 +280,7 @@ export function QuoteRequest({ initialService }: { initialService?: ServiceId })
   const [pending, setPending] = useState(false);
   const [failure, setFailure] = useState("");
   const [complete, setComplete] = useState(false);
+  const [submittedQuote, setSubmittedQuote] = useState<Quote | null>(null);
   const submitButton = useRef<HTMLButtonElement>(null);
   const errors = attempted ? { ...validateQuoteRequest(quote).errors, ...serverErrors } : serverErrors;
 
@@ -285,7 +318,8 @@ export function QuoteRequest({ initialService }: { initialService?: ServiceId })
         setAttempted(true);
         setServerErrors({});
         setFailure("");
-        const invalid = validateQuoteRequest(quote).errors;
+        const submission = validateQuoteRequest(quote);
+        const invalid = submission.errors;
         const first = Object.keys(invalid)[0];
         if (first) return focusAfterRender(first);
 
@@ -294,7 +328,7 @@ export function QuoteRequest({ initialService }: { initialService?: ServiceId })
           const response = await fetch("/api/quote-requests", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(quote),
+            body: JSON.stringify(submission.quote),
           });
           const result = await response.json() as { message?: string; errors?: QuoteErrors };
           if (!response.ok) {
@@ -304,6 +338,7 @@ export function QuoteRequest({ initialService }: { initialService?: ServiceId })
             if (firstServerError) focusAfterRender(firstServerError);
             return;
           }
+          setSubmittedQuote(submission.quote);
           setQuote(emptyQuote);
           setAttempted(false);
           setServerErrors({});
@@ -383,7 +418,13 @@ export function QuoteRequest({ initialService }: { initialService?: ServiceId })
           </div>
         </div>
       </form>
-      <QuoteSuccessDialog open={complete} onClose={() => setComplete(false)} opener={submitButton} />
+      <QuoteSuccessDialog
+        open={complete}
+        quote={submittedQuote}
+        onClose={() => setComplete(false)}
+        onClosed={() => setSubmittedQuote(null)}
+        opener={submitButton}
+      />
     </>
   );
 }
