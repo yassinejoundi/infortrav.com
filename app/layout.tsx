@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="fr" className={instrumentSans.variable}>
+    <html lang="fr" className={instrumentSans.variable} suppressHydrationWarning>
       <body>
         <Script id="motion-ready" strategy="beforeInteractive">
           {`document.documentElement.classList.add("motion-ready");`}
