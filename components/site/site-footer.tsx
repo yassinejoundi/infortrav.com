@@ -1,7 +1,8 @@
-import { ArrowUpIcon, ArrowUpRightIcon, EnvelopeSimpleIcon, PhoneIcon } from "@phosphor-icons/react/ssr";
+import { ArrowUpRightIcon, EnvelopeSimpleIcon, PhoneIcon } from "@phosphor-icons/react/ssr";
 import Link from "next/link";
 import { serviceGroups } from "@/lib/services";
 import { contact, navigation, quoteLabel, routes, siteName } from "@/lib/site";
+import { BackToTop } from "./back-to-top";
 import { BrandLink } from "./brand-link";
 import { FooterYear } from "./footer-year";
 
@@ -49,7 +50,7 @@ export function SiteFooter() {
           <a className="footer-credit" href="https://www.yassinejoundi.com">
             Site réalisé par Yassine Joundi <ArrowUpRightIcon size={18} aria-hidden />
           </a>
-          <a href="#haut">Haut de page <ArrowUpIcon size={18} aria-hidden /></a>
+          <BackToTop />
         </div>
       </div>
     </footer>

@@ -50,7 +50,7 @@ export function SiteHeader() {
   const quote = <QuoteLink current={pathname === routes.contact} />;
 
   return (
-    <header className="site-header" id="haut">
+    <header className="site-header" id="haut" tabIndex={-1}>
       <div className="shell header-row">
         {logo}
         <nav className="desktop-nav" aria-label="Navigation principale">
