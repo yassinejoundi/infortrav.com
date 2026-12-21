@@ -314,7 +314,7 @@ export function QuoteRequest({ initialService }: { initialService?: ServiceId })
 
   return (
     <>
-      <motion.form className="quote-form" noValidate method="post" aria-busy={pending} {...scrollReveal("left", "text")} onSubmit={async (event) => {
+      <motion.form className="quote-form" noValidate method="post" aria-busy={pending} onSubmit={async (event) => {
         event.preventDefault();
         setAttempted(true);
         setServerErrors({});
@@ -352,12 +352,12 @@ export function QuoteRequest({ initialService }: { initialService?: ServiceId })
       }}>
         <div className="quote-contact-fields quote-wide">
           <div className="quote-contact-row">
-            <div>
+            <motion.div {...scrollReveal("left", "text")}>
               <label htmlFor="name">Votre nom</label>
               <input {...field("name")} autoComplete="name" maxLength={80} />
               {error("name")}
-            </div>
-            <div>
+            </motion.div>
+            <motion.div {...scrollReveal("right", "text", 0.08)}>
               <label htmlFor="phone">Téléphone ou WhatsApp</label>
               <input
                 {...field("phone")}
@@ -368,12 +368,12 @@ export function QuoteRequest({ initialService }: { initialService?: ServiceId })
                 maxLength={24}
               />
               {error("phone")}
-            </div>
+            </motion.div>
           </div>
-          <p className="quote-contact-hint" id="contact-details-hint">
+          <motion.p className="quote-contact-hint" id="contact-details-hint" {...scrollReveal("left", "text", 0.12)}>
             Indiquez un numéro valide ou une adresse e-mail pour être recontacté.
-          </p>
-          <div>
+          </motion.p>
+          <motion.div {...scrollReveal("right", "text", 0.16)}>
             <label htmlFor="email">Adresse e-mail (facultatif)</label>
             <input
               {...field("email")}
@@ -384,9 +384,9 @@ export function QuoteRequest({ initialService }: { initialService?: ServiceId })
               maxLength={120}
             />
             {error("email")}
-          </div>
+          </motion.div>
         </div>
-        <div>
+        <motion.div {...scrollReveal("left", "text", 0.22)}>
           <label id="service-label" htmlFor="service">Type de travaux</label>
           <ServiceDropdown
             value={quote.service}
@@ -397,18 +397,18 @@ export function QuoteRequest({ initialService }: { initialService?: ServiceId })
             }}
           />
           {error("service")}
-        </div>
-        <div>
+        </motion.div>
+        <motion.div {...scrollReveal("right", "text", 0.28)}>
           <label htmlFor="city">Ville</label>
           <input {...field("city")} placeholder="Ex. Sidi Kacem" maxLength={70} />
           {error("city")}
-        </div>
-        <div className="quote-wide">
+        </motion.div>
+        <motion.div className="quote-wide" {...scrollReveal("left", "text", 0.34)}>
           <label htmlFor="project">Votre projet</label>
           <textarea {...field("project")} rows={4} maxLength={800} placeholder={examples[quote.service]} />
           {error("project")}
-        </div>
-        <div className="quote-wide quote-next">
+        </motion.div>
+        <motion.div className="quote-wide quote-next" {...scrollReveal("right", "text", 0.4)}>
           <div>
             <button ref={submitButton} className="action" type="submit" disabled={pending}>
               {pending ? "Envoi de votre demande…" : "Envoyer ma demande"}
@@ -417,7 +417,7 @@ export function QuoteRequest({ initialService }: { initialService?: ServiceId })
             <p>Vos coordonnées servent à répondre à votre demande de devis.</p>
             {failure && <p className="quote-submit-error" role="alert">{failure}</p>}
           </div>
-        </div>
+        </motion.div>
       </motion.form>
       <QuoteSuccessDialog
         open={complete}
