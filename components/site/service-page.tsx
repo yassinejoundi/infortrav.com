@@ -35,7 +35,6 @@ export function ServiceHero({ title, label, summary, photo, film }: {
     <section className="service-hero" aria-labelledby="service-title">
       <figure>
         <ProjectPhoto photo={photo} className="service-image" sizes="100vw" eager />
-        <figcaption>Illustration créée par IA</figcaption>
       </figure>
       <div className="shell service-intro">
         <p className="trade-label">{label}</p>

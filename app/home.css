@@ -170,9 +170,20 @@
 }
 .home-hero figure { position: relative; }
 .hero-image { aspect-ratio: 4 / 3; }
+.home-hero .hero-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-image);
+  background: var(--ink);
+  outline: 1px solid rgb(0 0 0 / 10%);
+  outline-offset: -1px;
+}
 .home-hero figcaption {
   position: absolute;
-  inset-block-end: 0.75rem;
+  inset-block-start: 0.75rem;
   inset-inline-end: 0.75rem;
   background: var(--backdrop);
   color: var(--surface);
@@ -184,9 +195,32 @@
   position: absolute;
   inset-inline-start: 4%;
   inset-block-end: 6%;
+  z-index: 2;
+}
+.home-hero .hero-video-control {
+  position: absolute;
+  inset-inline-end: 4%;
+  inset-block-end: 6%;
+  z-index: 2;
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  min-width: 3rem;
+  min-height: 3rem;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 35%);
+  border-radius: var(--radius-control);
+  color: var(--surface);
+  background: var(--backdrop);
+  cursor: pointer;
+  --focus: var(--surface);
+}
+.home-hero .hero-video-control svg { color: var(--accent); }
+@media (hover: hover) {
+  .home-hero .hero-video-control:hover { color: var(--accent); }
 }
 @media (max-width: 25rem) {
-  .home-hero figcaption { inset-block: 0.75rem auto; }
+  .home-hero figcaption { max-width: calc(100% - 1.5rem); }
 }
 @media (min-width: 58rem) {
   .home-hero { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }

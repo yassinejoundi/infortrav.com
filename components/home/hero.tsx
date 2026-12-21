@@ -1,10 +1,9 @@
 import { ArrowRightIcon } from "@phosphor-icons/react/ssr";
 import Link from "next/link";
-import { ProjectPhoto } from "@/components/site/project-photo";
 import { QuoteLink } from "@/components/site/quote-link";
 import { routes } from "@/lib/site";
-import { photos } from "@/lib/work";
 import { SiteFilm } from "@/components/site/site-film";
+import { HeroVideo } from "./hero-video";
 
 export function Hero() {
   return (
@@ -21,14 +20,9 @@ export function Hero() {
         </div>
       </div>
       <figure>
-        <ProjectPhoto
-          className="hero-image"
-          photo={photos.illustration}
-          sizes="(min-width: 85rem) 716px, (min-width: 58rem) 53vw, 100vw"
-          eager
-        />
+        <HeroVideo />
         <SiteFilm />
-        <figcaption>Illustration créée par IA</figcaption>
+        <figcaption>Images de chantier INFOR TRAV et plan de stock Pexels.</figcaption>
       </figure>
     </section>
   );
