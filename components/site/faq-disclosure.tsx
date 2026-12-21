@@ -3,6 +3,7 @@
 import { PlusIcon } from "@phosphor-icons/react/ssr";
 import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useId, useRef, useState } from "react";
+import { scrollReveal } from "@/lib/scroll-motion";
 
 export function FaqDisclosure({ question, answer }: { question: string; answer: string }) {
   const id = useId();
@@ -24,7 +25,7 @@ export function FaqDisclosure({ question, answer }: { question: string; answer: 
   const duration = open ? 0.25 : 0.15;
 
   return (
-    <div className="faq-disclosure">
+    <motion.div className="faq-disclosure" {...scrollReveal("left", "text")}>
       <button
         className="faq-trigger"
         type="button"
@@ -62,6 +63,6 @@ export function FaqDisclosure({ question, answer }: { question: string; answer: 
           <p>{answer}</p>
         </div>
       </motion.div>
-    </div>
+    </motion.div>
   );
 }

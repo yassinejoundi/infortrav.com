@@ -1,3 +1,5 @@
+"use client";
+
 import {
   ArrowDownIcon,
   BuildingsIcon,
@@ -6,7 +8,9 @@ import {
   PaintRollerIcon,
   SnowflakeIcon,
 } from "@phosphor-icons/react/ssr";
+import { motion } from "motion/react";
 import type { serviceGroups } from "@/lib/services";
+import { scrollReveal } from "@/lib/scroll-motion";
 import { ProjectPhoto } from "./project-photo";
 import { QuoteLink } from "./quote-link";
 import { SiteFilm } from "./site-film";
@@ -52,16 +56,16 @@ export function ServiceIndex({ services }: {
   return (
     <nav className="service-index" aria-label="Dans cette page">
       <ul className="shell">
-        {services.map(({ id, name }) => {
+        {services.map(({ id, name }, index) => {
           const Icon = icons[id];
           return (
-            <li key={id}>
+            <motion.li key={id} {...scrollReveal(index % 2 ? "right" : "left", "text", index * 0.08)}>
               <a href={"#" + id}>
                 <Icon size={32} aria-hidden="true" />
                 <span>{name}</span>
                 <ArrowDownIcon size={20} aria-hidden="true" />
               </a>
-            </li>
+            </motion.li>
           );
         })}
       </ul>

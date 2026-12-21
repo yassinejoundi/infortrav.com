@@ -1,6 +1,10 @@
+"use client";
+
 import { PhoneIcon } from "@phosphor-icons/react/ssr";
 import Image from "next/image";
 import type { ReactNode } from "react";
+import { motion } from "motion/react";
+import { scrollReveal } from "@/lib/scroll-motion";
 import { contact } from "@/lib/site";
 import { QuoteLink } from "./quote-link";
 import "./quote-band.css";
@@ -13,18 +17,18 @@ export function QuoteBand({ title, summary, image, children = <QuoteLink /> }: {
 }) {
   return (
     <section className="quote-band" aria-labelledby="closing-quote-title">
-      <div className="quote-band-photo" aria-hidden="true">
+      <motion.div className="quote-band-photo" aria-hidden="true" {...scrollReveal("left", "media")}>
         <Image src={image} alt="" fill sizes="(min-width: 56rem) 72vw, 100vw" />
-      </div>
+      </motion.div>
       <div className="shell">
         <div className="quote-band-copy">
-          <h2 id="closing-quote-title">{title}</h2>
-          <p>{summary}</p>
+          <motion.h2 id="closing-quote-title" {...scrollReveal("left")}>{title}</motion.h2>
+          <motion.p {...scrollReveal("left", "text", 0.1)}>{summary}</motion.p>
           <div className="quote-band-actions">
-            {children}
-            <a className="text-action" href={contact.phoneHref}>
+            <motion.div {...scrollReveal("left", "text", 0.2)}>{children}</motion.div>
+            <motion.a className="text-action" href={contact.phoneHref} {...scrollReveal("right", "text", 0.25)}>
               <PhoneIcon size={20} aria-hidden="true" /> Appeler le {contact.phone}
-            </a>
+            </motion.a>
           </div>
         </div>
       </div>

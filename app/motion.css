@@ -1,0 +1,17 @@
+@media (prefers-reduced-motion: no-preference) {
+  .motion-ready [data-scroll-reveal="left"] {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+
+  .motion-ready [data-scroll-reveal="right"] {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-ready [data-scroll-reveal] {
+    opacity: 0;
+  }
+}
