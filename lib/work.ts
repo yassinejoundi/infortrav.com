@@ -103,6 +103,10 @@ export const photos = {
     src: media + "contact-renovation-illustration.webp",
     alt: "Illustration d’un intérieur en cours de rénovation avec des matériaux rangés",
   },
+  quoteConfirmation: {
+    src: media + "quote-confirmation.webp",
+    alt: "Illustration de deux ouvriers consultant un plan dans un intérieur en rénovation",
+  },
 };
 
 export const foundationsWork = {
