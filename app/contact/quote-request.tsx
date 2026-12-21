@@ -1,12 +1,17 @@
 "use client";
 
-import { ArrowRightIcon, ArrowUpRightIcon, WhatsappLogoIcon } from "@phosphor-icons/react/ssr";
-import { useState } from "react";
+import { ArrowRightIcon, ArrowUpRightIcon, CaretDownIcon, WhatsappLogoIcon } from "@phosphor-icons/react/ssr";
+import { AnimatePresence, motion, useReducedMotion, type Variants } from "motion/react";
+import { useEffect, useId, useRef, useState } from "react";
 import { buildingServices, technicalServices, type ServiceId } from "@/lib/services";
 import { contact, quoteLabel } from "@/lib/site";
 
 const services = [...buildingServices, ...technicalServices];
 const other = "Autre / à préciser";
+const serviceOptions: { id: ServiceId | "other"; name: string }[] = [
+  { id: "other", name: other },
+  ...services,
+];
 const examples = {
   construction: "Je souhaite construire une maison de plain-pied de 100 m².",
   renovation: "Je voudrais refaire le sol de ma cuisine en gardant les meubles.",
@@ -40,6 +45,147 @@ function validate(quote: Quote) {
 
 function focusAfterRender(id: string) {
   requestAnimationFrame(() => document.getElementById(id)?.focus());
+}
+
+function ServiceDropdown({ value, onChange }: {
+  value: Quote["service"];
+  onChange: (value: Quote["service"]) => void;
+}) {
+  const id = useId();
+  const trigger = useRef<HTMLButtonElement>(null);
+  const typeahead = useRef("");
+  const typeaheadTimer = useRef<number | null>(null);
+  const reduceMotion = useReducedMotion();
+  const selectedIndex = serviceOptions.findIndex(({ id: option }) => option === value);
+  const [open, setOpen] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(selectedIndex);
+
+  useEffect(() => () => {
+    if (typeaheadTimer.current !== null) window.clearTimeout(typeaheadTimer.current);
+  }, []);
+
+  useEffect(() => {
+    if (open) {
+      document.getElementById(`${id}-option-${activeIndex}`)?.scrollIntoView({ block: "nearest" });
+    }
+  }, [activeIndex, id, open]);
+
+  const menuVariants: Variants = reduceMotion
+    ? {
+        open: { opacity: 1, transition: { duration: 0.15, ease: "easeOut" } },
+        closed: { opacity: 0, transition: { duration: 0.15, ease: "easeOut" } },
+      }
+    : {
+        open: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.25, ease: "easeOut" } },
+        closed: { opacity: 0, y: -8, scale: 0.99, transition: { duration: 0.15, ease: "easeOut" } },
+      };
+
+  function choose(index: number) {
+    onChange(serviceOptions[index].id);
+    setOpen(false);
+    trigger.current?.focus();
+  }
+
+  function handleKeyDown(event: React.KeyboardEvent<HTMLButtonElement>) {
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      if (!open) {
+        setActiveIndex(selectedIndex);
+        setOpen(true);
+        return;
+      }
+      const direction = event.key === "ArrowDown" ? 1 : -1;
+      setActiveIndex((index) => (index + direction + serviceOptions.length) % serviceOptions.length);
+    } else if (event.key === "Home" || event.key === "End") {
+      event.preventDefault();
+      setActiveIndex(event.key === "Home" ? 0 : serviceOptions.length - 1);
+      setOpen(true);
+    } else if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      if (open) choose(activeIndex);
+      else {
+        setActiveIndex(selectedIndex);
+        setOpen(true);
+      }
+    } else if (event.key === "Escape" && open) {
+      event.preventDefault();
+      setOpen(false);
+    } else if (event.key.length === 1 && !event.altKey && !event.ctrlKey && !event.metaKey) {
+      const query = (typeahead.current + event.key).toLocaleLowerCase("fr");
+      typeahead.current = query;
+      const match = serviceOptions.findIndex(({ name }) => name.toLocaleLowerCase("fr").startsWith(query));
+      if (match >= 0) {
+        setActiveIndex(match);
+        setOpen(true);
+      }
+      if (typeaheadTimer.current !== null) window.clearTimeout(typeaheadTimer.current);
+      typeaheadTimer.current = window.setTimeout(() => { typeahead.current = ""; }, 600);
+    }
+  }
+
+  return (
+    <div className="quote-select" onBlur={(event) => {
+      if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setOpen(false);
+    }}>
+      <button
+        ref={trigger}
+        className="quote-select-trigger"
+        id="service"
+        type="button"
+        role="combobox"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-controls={open ? id : undefined}
+        aria-activedescendant={open ? `${id}-option-${activeIndex}` : undefined}
+        onClick={() => {
+          setActiveIndex(selectedIndex);
+          setOpen((value) => !value);
+        }}
+        onKeyDown={handleKeyDown}
+      >
+        <span>{serviceOptions[selectedIndex]?.name ?? other}</span>
+        <motion.span
+          className="quote-select-arrow"
+          aria-hidden="true"
+          animate={{ rotate: open ? 180 : 0 }}
+          transition={reduceMotion ? { duration: 0 } : { type: "spring", duration: 0.3, bounce: 0 }}
+        >
+          <CaretDownIcon size={20} aria-hidden />
+        </motion.span>
+      </button>
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.ul
+            className="quote-select-menu"
+            id={id}
+            role="listbox"
+            aria-labelledby="service-label"
+            initial="closed"
+            animate="open"
+            exit="closed"
+            variants={menuVariants}
+          >
+            {serviceOptions.map(({ id: option, name }, index) => (
+              <li
+                className="quote-select-option"
+                id={`${id}-option-${index}`}
+                key={option}
+                role="option"
+                aria-selected={value === option}
+                data-active={activeIndex === index}
+                onMouseMove={() => setActiveIndex(index)}
+                onPointerDown={(event) => event.preventDefault()}
+                onClick={() => choose(index)}
+              >
+                <span>{name}</span>
+                {value === option && <span aria-hidden="true">✓</span>}
+              </li>
+            ))}
+          </motion.ul>
+        )}
+      </AnimatePresence>
+    </div>
+  );
 }
 
 export function QuoteRequest({ initialService }: { initialService?: ServiceId }) {
@@ -110,12 +256,11 @@ export function QuoteRequest({ initialService }: { initialService?: ServiceId })
       focusAfterRender("review");
     }}>
       <div>
-        <label htmlFor="service">Type de travaux</label>
-        <select id="service" name="service" value={quote.service}
-          onChange={(event) => setQuote({ ...quote, service: event.target.value as Quote["service"] })}>
-          <option value="other">{other}</option>
-          {services.map(({ id, name }) => <option key={id} value={id}>{name}</option>)}
-        </select>
+        <label id="service-label" htmlFor="service">Type de travaux</label>
+        <ServiceDropdown
+          value={quote.service}
+          onChange={(service) => setQuote({ ...quote, service })}
+        />
       </div>
       <div>
         <label htmlFor="city">Ville</label>
