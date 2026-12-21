@@ -26,20 +26,27 @@ type Quote = {
   city: string;
   project: string;
   name: string;
-  replyTo: string;
+  phone: string;
+  email: string;
 };
+
+function isValidPhone(value: string) {
+  const normalized = value.trim().replace(/[\s().-]/g, "");
+  return /^(?:\+[1-9]\d{7,14}|0[1-9]\d{7,9})$/.test(normalized);
+}
 
 function validate(quote: Quote) {
   const errors: Partial<Record<keyof Quote, string>> = {};
+  if (!quote.name.trim()) errors.name = "Indiquez votre nom.";
+  const phone = quote.phone.trim();
+  const email = quote.email.trim();
+  if (!phone && !email) errors.phone = "Indiquez un numéro de téléphone ou une adresse e-mail.";
+  else if (phone && !isValidPhone(phone)) errors.phone = "Vérifiez le format, par exemple 06 61 78 50 89.";
+  if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+    errors.email = "Indiquez une adresse e-mail valide.";
+  }
   if (!quote.city.trim()) errors.city = "Indiquez la ville du chantier.";
   if (!quote.project.trim()) errors.project = "Décrivez les travaux souhaités en quelques mots.";
-  if (!quote.name.trim()) errors.name = "Indiquez votre nom.";
-  const reply = quote.replyTo.trim();
-  const email = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(reply);
-  const phone = /^\+?[\d(). -]+$/.test(reply) && /^\d{7,15}$/.test(reply.replace(/\D/g, ""));
-  if (!email && !phone) {
-    errors.replyTo = "Indiquez un numéro de téléphone ou une adresse e-mail valide.";
-  }
   return errors;
 }
 
@@ -190,19 +197,24 @@ function ServiceDropdown({ value, onChange }: {
 
 export function QuoteRequest({ initialService }: { initialService?: ServiceId }) {
   const [quote, setQuote] = useState<Quote>({
-    service: initialService ?? "other", city: "", project: "", name: "", replyTo: "",
+    service: initialService ?? "other", city: "", project: "", name: "", phone: "", email: "",
   });
   const [attempted, setAttempted] = useState(false);
   const [review, setReview] = useState(false);
   const errors = attempted ? validate(quote) : {};
 
   function field(key: Exclude<keyof Quote, "service">) {
+    const isContactMethod = key === "phone" || key === "email";
+    const describedBy = [
+      isContactMethod ? "contact-details-hint" : undefined,
+      errors[key] ? key + "-error" : undefined,
+    ].filter(Boolean).join(" ");
     return {
-      id: key, name: key, required: true, value: quote[key],
+      id: key, name: key, required: !isContactMethod, value: quote[key],
       onChange: (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
         setQuote({ ...quote, [key]: event.target.value }),
       "aria-invalid": Boolean(errors[key]),
-      "aria-describedby": errors[key] ? key + "-error" : undefined,
+      "aria-describedby": describedBy || undefined,
     };
   }
 
@@ -220,8 +232,9 @@ export function QuoteRequest({ initialService }: { initialService?: ServiceId })
       "Ville : " + quote.city.trim(),
       "Projet : " + quote.project.trim(),
       "",
-      quote.name.trim(),
-      quote.replyTo.trim(),
+      "Nom : " + quote.name.trim(),
+      ...(quote.phone.trim() ? ["Téléphone : " + quote.phone.trim()] : []),
+      ...(quote.email.trim() ? ["E-mail : " + quote.email.trim()] : []),
     ].join("\n");
     const body = encodeURIComponent(message);
 
@@ -255,6 +268,42 @@ export function QuoteRequest({ initialService }: { initialService?: ServiceId })
       setReview(true);
       focusAfterRender("review");
     }}>
+      <div className="quote-contact-fields quote-wide">
+        <div className="quote-contact-row">
+          <div>
+            <label htmlFor="name">Votre nom</label>
+            <input {...field("name")} autoComplete="name" maxLength={80} />
+            {error("name")}
+          </div>
+          <div>
+            <label htmlFor="phone">Téléphone ou WhatsApp</label>
+            <input
+              {...field("phone")}
+              type="tel"
+              inputMode="tel"
+              autoComplete="tel"
+              placeholder="06 61 78 50 89"
+              maxLength={24}
+            />
+            {error("phone")}
+          </div>
+        </div>
+        <p className="quote-contact-hint" id="contact-details-hint">
+          Indiquez un numéro valide ou une adresse e-mail pour être recontacté.
+        </p>
+        <div>
+          <label htmlFor="email">Adresse e-mail (facultatif)</label>
+          <input
+            {...field("email")}
+            type="email"
+            autoComplete="email"
+            autoCapitalize="none"
+            spellCheck={false}
+            maxLength={120}
+          />
+          {error("email")}
+        </div>
+      </div>
       <div>
         <label id="service-label" htmlFor="service">Type de travaux</label>
         <ServiceDropdown
@@ -271,16 +320,6 @@ export function QuoteRequest({ initialService }: { initialService?: ServiceId })
         <label htmlFor="project">Votre projet</label>
         <textarea {...field("project")} rows={4} maxLength={800} placeholder={examples[quote.service]} />
         {error("project")}
-      </div>
-      <div>
-        <label htmlFor="name">Votre nom</label>
-        <input {...field("name")} autoComplete="name" maxLength={80} />
-        {error("name")}
-      </div>
-      <div>
-        <label htmlFor="replyTo">Téléphone ou e-mail</label>
-        <input {...field("replyTo")} autoCapitalize="none" spellCheck={false} maxLength={120} />
-        {error("replyTo")}
       </div>
       <div className="quote-wide quote-next">
         <button className="action" type="submit">Vérifier ma demande <ArrowRightIcon size={20} aria-hidden /></button>
