@@ -5,6 +5,7 @@ import { ProjectPhoto } from "@/components/site/project-photo";
 import { validateQuoteRequest, type QuoteErrors, type QuoteRequest as Quote } from "@/lib/quote-request";
 import { photos } from "@/lib/work";
 import { contact } from "@/lib/site";
+import { scrollReveal } from "@/lib/scroll-motion";
 import { AnimatePresence, motion, useReducedMotion, type Variants } from "motion/react";
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { buildingServices, technicalServices, type ServiceId } from "@/lib/services";
@@ -313,7 +314,7 @@ export function QuoteRequest({ initialService }: { initialService?: ServiceId })
 
   return (
     <>
-      <form className="quote-form" noValidate method="post" aria-busy={pending} onSubmit={async (event) => {
+      <motion.form className="quote-form" noValidate method="post" aria-busy={pending} {...scrollReveal("left", "text")} onSubmit={async (event) => {
         event.preventDefault();
         setAttempted(true);
         setServerErrors({});
@@ -417,7 +418,7 @@ export function QuoteRequest({ initialService }: { initialService?: ServiceId })
             {failure && <p className="quote-submit-error" role="alert">{failure}</p>}
           </div>
         </div>
-      </form>
+      </motion.form>
       <QuoteSuccessDialog
         open={complete}
         quote={submittedQuote}

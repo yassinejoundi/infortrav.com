@@ -1,13 +1,12 @@
-import { ArrowUpRightIcon, EnvelopeSimpleIcon, MapPinIcon, PhoneIcon } from "@phosphor-icons/react/ssr";
+import { ArrowUpRightIcon, EnvelopeSimpleIcon } from "@phosphor-icons/react/ssr";
 import Image from "next/image";
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { FaqDisclosure } from "@/components/site/faq-disclosure";
 import { buildingServices, technicalServices } from "@/lib/services";
 import { contact, quoteLabel, routes, siteName } from "@/lib/site";
-import { SiteFilm } from "@/components/site/site-film";
 import { ProjectPhoto } from "@/components/site/project-photo";
 import { QuoteBand } from "@/components/site/quote-band";
+import { ContactDetails, ContactGuide, ContactLead, ContactQuestions } from "./contact-content";
 import { photos } from "@/lib/work";
 import { QuoteRequest } from "./quote-request";
 import "./contact-brand.css";
@@ -55,31 +54,20 @@ export default function ContactPage({ searchParams }: PageProps<"/contact">) {
     <article className="contact-page">
       <div className="shell contact-grid">
         <div>
-          <header>
-            <p className="trade-label">Contact</p>
-            <h1>{quoteLabel}</h1>
-            <p>Où se trouve votre chantier et quels travaux envisagez-vous ?</p>
-          </header>
+          <ContactLead />
           <Suspense fallback={<p role="status">Préparation du formulaire…</p>}>
             <ServiceRequest searchParams={searchParams} />
           </Suspense>
           <noscript>Pour demander un devis, appelez-nous ou écrivez-nous par e-mail.</noscript>
         </div>
         <aside className="contact-direct" aria-label="Coordonnées">
-          <address>
-            <a href={contact.phoneHref}>
-              <PhoneIcon size={24} aria-hidden />
-              <span>Appeler INFOR TRAV<strong>{contact.phone}</strong></span>
-              <ArrowUpRightIcon size={18} aria-hidden />
-            </a>
-            <Suspense fallback={<EmailLink />}>
-              <ServiceRequest searchParams={searchParams} emailOnly />
-            </Suspense>
-            <p>
-              <MapPinIcon size={24} aria-hidden />
-              <span>Adresse<strong>{contact.street}<br />{contact.city}<br />{contact.province}, Maroc</strong></span>
-            </p>
-          </address>
+          <ContactDetails
+            emailLink={
+              <Suspense fallback={<EmailLink />}>
+                <ServiceRequest searchParams={searchParams} emailOnly />
+              </Suspense>
+            }
+          />
           <div className="contact-hero">
             <ProjectPhoto photo={photos.contactHero} sizes="(min-width: 60rem) 38vw, 100vw" eager />
             <div className="contact-brand-mark">
@@ -95,41 +83,8 @@ export default function ContactPage({ searchParams }: PageProps<"/contact">) {
           </div>
         </aside>
       </div>
-      <section className="contact-guide">
-        <div className="shell">
-          <div>
-            <p className="trade-label">Photos du chantier</p>
-            <h2>Quelles photos joindre ?</h2>
-            <p>Si vous avez des photos, ajoutez-les dans WhatsApp ou à votre e-mail avant l’envoi. Voici deux exemples tirés de nos chantiers.</p>
-            <SiteFilm />
-          </div>
-          <figure>
-            <ProjectPhoto photo={photos.facade} sizes="(min-width: 60rem) 34vw, (min-width: 34rem) 55vw, 100vw" />
-            <figcaption><strong>Vue d’ensemble</strong>Montrez la pièce ou la façade entière.</figcaption>
-          </figure>
-          <figure>
-            <ProjectPhoto photo={photos.corner} sizes="(min-width: 60rem) 23vw, (min-width: 34rem) 40vw, 100vw" />
-            <figcaption><strong>Vue de détail</strong>Cadrez la zone à reprendre.</figcaption>
-          </figure>
-        </div>
-      </section>
-      <section className="shell quote-faq contact-questions">
-        <h2>Avant l’envoi</h2>
-        <div>
-          <FaqDisclosure
-            question="Comment regrouper plusieurs travaux ?"
-            answer="Choisissez le type de travaux principal, puis listez les autres interventions dans « Votre projet ». Par exemple, pour rénover une cuisine, précisez si vous souhaitez aussi déplacer des prises."
-          />
-          <FaqDisclosure
-            question="Faut-il connaître les dimensions exactes ?"
-            answer="Une estimation suffit pour décrire votre projet. Si vous ne connaissez pas la surface, indiquez les pièces concernées et ce que vous voulez y changer."
-          />
-          <FaqDisclosure
-            question="Quand ma demande est-elle envoyée ?"
-            answer="Après validation du formulaire, votre demande est enregistrée pour permettre à INFOR TRAV de vous répondre."
-          />
-        </div>
-      </section>
+      <ContactGuide />
+      <ContactQuestions />
       <QuoteBand
         title="Échangez directement avec nous"
         summary="Si vous avez déjà préparé un descriptif ou des photos, joignez-les à votre e-mail."
