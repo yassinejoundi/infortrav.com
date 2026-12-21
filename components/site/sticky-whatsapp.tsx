@@ -4,6 +4,7 @@ import { ArrowUpRightIcon, WhatsappLogoIcon } from "@phosphor-icons/react/ssr";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { contact } from "@/lib/site";
+import "./sticky-whatsapp.css";
 
 export function StickyWhatsApp() {
   const button = useRef<HTMLAnchorElement>(null);
@@ -58,7 +59,7 @@ export function StickyWhatsApp() {
       onFocus={() => setFocused(true)}
       onBlur={() => setFocused(false)}
     >
-      <WhatsappLogoIcon size={22} aria-hidden />
+      <WhatsappLogoIcon size={30} aria-hidden />
       <AnimatePresence initial={false}>
         {expanded && (
           <motion.span
