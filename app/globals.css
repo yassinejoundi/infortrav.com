@@ -252,21 +252,26 @@ figcaption {
   z-index: 15;
   inset-inline-end: max(var(--gutter), env(safe-area-inset-right));
   display: inline-flex;
+  width: 3.5rem;
+  height: 3.5rem;
   align-items: center;
   justify-content: center;
   gap: 0.625rem;
-  min-height: 3.25rem;
-  padding: 0.75rem 1rem;
-  border: 1px solid var(--ink);
+  padding-inline: 0;
+  border: 1px solid var(--orange-ink);
   border-radius: 999px;
-  background: var(--orange);
-  color: var(--ink);
+  background: var(--orange-ink);
+  color: var(--surface);
   font-weight: 650;
   --focus: var(--ink);
-  transition: opacity 150ms ease-out, background-color 160ms ease-out;
+  transition: opacity 150ms ease-out;
+  -webkit-tap-highlight-color: transparent;
 }
+.sticky-whatsapp[data-expanded="true"] { width: auto; padding-inline: 1rem; }
 .sticky-whatsapp[data-hidden="true"] { opacity: 0; pointer-events: none; }
 .sticky-whatsapp svg { flex: none; }
+.sticky-whatsapp-label { display: inline-flex; align-items: center; gap: 0.5rem; overflow: hidden; white-space: nowrap; }
+.sticky-whatsapp:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 @media (min-width: 36rem) {
   .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -276,7 +281,6 @@ figcaption {
 
 @media (hover: hover) {
   .action:hover { background: var(--orange-pressed); }
-  .sticky-whatsapp:hover { background: var(--orange-pressed); }
   .text-action:hover { color: var(--orange-ink); }
   .site-footer a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
 }
