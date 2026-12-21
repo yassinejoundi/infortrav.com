@@ -71,8 +71,8 @@ export function HeroVideo() {
         )}
       </button>
       <span className="sr-only" id="hero-video-description">
-        Film muet de quinze secondes présentant la construction, la rénovation, les finitions,
-        l’électricité et la climatisation. Un plan de stock est signalé dans le film.
+        Film muet en plein cadre montrant des travaux de construction, de finition, d’électricité
+        et de climatisation.
       </span>
     </>
   );
