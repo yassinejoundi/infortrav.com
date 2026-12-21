@@ -1,4 +1,5 @@
 import { ArrowUpRightIcon, EnvelopeSimpleIcon, MapPinIcon, PhoneIcon } from "@phosphor-icons/react/ssr";
+import Image from "next/image";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { FaqDisclosure } from "@/components/site/faq-disclosure";
@@ -9,6 +10,7 @@ import { ProjectPhoto } from "@/components/site/project-photo";
 import { QuoteBand } from "@/components/site/quote-band";
 import { photos } from "@/lib/work";
 import { QuoteRequest } from "./quote-request";
+import "./contact-brand.css";
 import "./contact.css";
 
 const description = "Préparez votre demande de devis pour vos travaux de construction, de rénovation, de finition, d’électricité ou de climatisation. Contactez INFOR TRAV à Sidi Kacem.";
@@ -80,6 +82,15 @@ export default function ContactPage({ searchParams }: PageProps<"/contact">) {
           </address>
           <div className="contact-hero">
             <ProjectPhoto photo={photos.contactHero} sizes="(min-width: 60rem) 38vw, 100vw" eager />
+            <div className="contact-brand-mark">
+              <Image
+                src="/marque/infor-trav.png"
+                alt="INFOR TRAV"
+                fill
+                sizes="(min-width: 60rem) 24vw, 60vw"
+                loading="eager"
+              />
+            </div>
             <span className="contact-hero-label" aria-hidden="true">Illustration</span>
           </div>
         </aside>

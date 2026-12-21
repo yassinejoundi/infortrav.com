@@ -100,8 +100,8 @@ export const photos = {
     caption: "Devanture d’INFOR TRAV",
   },
   contactHero: {
-    src: media + "contact-renovation-illustration.webp",
-    alt: "Illustration d’un intérieur en cours de rénovation avec des matériaux rangés",
+    src: media + "contact-brand-background.webp",
+    alt: "Illustration d’un plan et d’outils de mesure posés dans un intérieur en chantier",
   },
   quoteConfirmation: {
     src: media + "quote-confirmation.webp",
