@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
+import { StickyWhatsApp } from "@/components/site/sticky-whatsapp";
 import { siteName, siteUrl } from "@/lib/site";
 import "./globals.css";
 
@@ -25,6 +26,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SiteHeader />
         <main id="contenu" tabIndex={-1}>{children}</main>
         <SiteFooter />
+        <StickyWhatsApp />
       </body>
     </html>
   );

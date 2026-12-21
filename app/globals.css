@@ -247,6 +247,26 @@ figcaption {
 .footer-base .shell { flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.25rem; padding-block: 1rem; font-size: 0.9375rem; }
 .footer-credit { width: fit-content; text-decoration: underline; text-decoration-color: var(--dark-divider); text-underline-offset: 0.25em; }
 .footer-base svg { color: var(--accent); }
+.sticky-whatsapp {
+  position: fixed;
+  z-index: 15;
+  inset-inline-end: max(var(--gutter), env(safe-area-inset-right));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 3.25rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: var(--orange);
+  color: var(--ink);
+  font-weight: 650;
+  --focus: var(--ink);
+  transition: opacity 150ms ease-out, background-color 160ms ease-out;
+}
+.sticky-whatsapp[data-hidden="true"] { opacity: 0; pointer-events: none; }
+.sticky-whatsapp svg { flex: none; }
 @media (min-width: 36rem) {
   .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -256,6 +276,7 @@ figcaption {
 
 @media (hover: hover) {
   .action:hover { background: var(--orange-pressed); }
+  .sticky-whatsapp:hover { background: var(--orange-pressed); }
   .text-action:hover { color: var(--orange-ink); }
   .site-footer a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
 }
