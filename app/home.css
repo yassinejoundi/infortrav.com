@@ -204,7 +204,7 @@
 .finish-study .text-action { margin-block-start: 1rem; }
 @media (min-width: 56rem) {
   .finish-study { grid-template-columns: 5fr 4fr 3fr; }
-  .finish-study > .project-photo { aspect-ratio: 3 / 4; }
+  .finish-study > .finish-detail .project-photo { aspect-ratio: 3 / 4; }
   .finish-study h2 { font-size: clamp(2rem, 2.8vw, 2.75rem); }
 }
 

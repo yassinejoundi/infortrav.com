@@ -6,7 +6,6 @@ import { Preparation } from "@/components/home/preparation";
 import { Services } from "@/components/home/services";
 import { Work } from "@/components/home/work";
 import { QuoteBand } from "@/components/site/quote-band";
-import { ScrollReveal } from "@/components/site/scroll-reveal";
 import { siteName } from "@/lib/site";
 import { photos } from "@/lib/work";
 import "./home.css";
@@ -30,7 +29,7 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <ScrollReveal>
+    <>
       <Hero />
       <Services />
       <Fieldwork />
@@ -42,6 +41,6 @@ export default function Home() {
         summary="Indiquez la ville et les travaux envisagés pour préparer votre demande de devis."
         image={photos.hero.src}
       />
-    </ScrollReveal>
+    </>
   );
 }

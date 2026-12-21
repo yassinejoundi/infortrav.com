@@ -1,4 +1,8 @@
+"use client";
+
 import { FaqDisclosure } from "@/components/site/faq-disclosure";
+import { motion } from "motion/react";
+import { scrollReveal } from "@/lib/scroll-motion";
 
 const questions = [
   {
@@ -18,7 +22,7 @@ const questions = [
 export function Preparation() {
   return (
     <section className="shell preparation section-intro quote-faq" aria-labelledby="prep-title">
-      <h2 id="prep-title">Préparer votre demande de devis</h2>
+      <motion.h2 id="prep-title" {...scrollReveal("right")}>Préparer votre demande de devis</motion.h2>
       <div>
         {questions.map(({ question, answer }) => (
           <FaqDisclosure key={question} question={question} answer={answer} />
