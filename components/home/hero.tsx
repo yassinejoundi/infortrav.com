@@ -2,7 +2,6 @@ import { ArrowRightIcon } from "@phosphor-icons/react/ssr";
 import Link from "next/link";
 import { QuoteLink } from "@/components/site/quote-link";
 import { routes } from "@/lib/site";
-import { SiteFilm } from "@/components/site/site-film";
 import { HeroVideo } from "./hero-video";
 
 export function Hero() {
@@ -21,7 +20,6 @@ export function Hero() {
       </div>
       <figure>
         <HeroVideo />
-        <SiteFilm />
       </figure>
     </section>
   );

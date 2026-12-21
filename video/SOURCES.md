@@ -1,7 +1,7 @@
 # Film d’accueil INFOR TRAV
 
 Composition Remotion 4, 960 × 720, 24 i/s, 15 secondes. Le film est muet. Les clips locaux avec son sont rendus sans leur piste audio.
-Le montage occupe toute l’image, sans texte incrusté, et utilise des fondus enchaînés courts.
+Le montage occupe toute l’image, sans texte incrusté, et utilise des fondus enchaînés courts. Les plans portrait remplissent le cadre 4:3 avec un cadrage ajusté à chaque scène. Le mouvement de caméra reste discret.
 
 ## Médias
 

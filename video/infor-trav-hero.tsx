@@ -52,14 +52,16 @@ function FullBleedVideo({
   name,
   durationInFrames,
   trimBefore = 0,
+  focus = "center",
 }: {
   readonly source: string;
   readonly name: string;
   readonly durationInFrames: number;
   readonly trimBefore?: number;
+  readonly focus?: string;
 }) {
   const frame = useCurrentFrame();
-  const scale = interpolate(frame, [0, durationInFrames - 1], [1.035, 1.065], {
+  const scale = interpolate(frame, [0, durationInFrames - 1], [1, 1.02], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: Easing.bezier(0.45, 0, 0.55, 1),
@@ -73,7 +75,14 @@ function FullBleedVideo({
         trimBefore={trimBefore}
         muted
         objectFit="cover"
-        style={{ width: "100%", height: "100%", scale }}
+        style={{
+          position: "absolute",
+          inset: 0,
+          width: "100%",
+          height: "100%",
+          objectPosition: focus,
+          scale,
+        }}
       />
     </AbsoluteFill>
   );
@@ -101,6 +110,7 @@ export function InforTravHero() {
           name="Façade en chantier"
           durationInFrames={80}
           trimBefore={fps}
+          focus="center 25%"
         />
       </TransitionSeries.Sequence>
       <TransitionSeries.Transition presentation={fade()} timing={transition} />
@@ -121,6 +131,7 @@ export function InforTravHero() {
           name="Travaux de finition"
           durationInFrames={80}
           trimBefore={fps}
+          focus="center top"
         />
       </TransitionSeries.Sequence>
       <TransitionSeries.Transition presentation={fade()} timing={transition} />
@@ -131,6 +142,7 @@ export function InforTravHero() {
           name="Installation électrique"
           durationInFrames={80}
           trimBefore={31 * fps}
+          focus="center 35%"
         />
       </TransitionSeries.Sequence>
       <TransitionSeries.Transition presentation={fade()} timing={transition} />
