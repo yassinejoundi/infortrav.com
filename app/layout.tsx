@@ -1,11 +1,9 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import Script from "next/script";
 import { MotionConfig } from "motion/react";
 import { preconnect } from "react-dom";
-import { SiteFooter } from "@/components/site/site-footer";
-import { SiteHeader } from "@/components/site/site-header";
-import { StickyWhatsApp } from "@/components/site/sticky-whatsapp";
+import type { ReactNode } from "react";
 import { siteName, siteUrl } from "@/lib/site";
 import { cloudinaryImageUrl } from "@/lib/cloudinary";
 import "./globals.css";
@@ -24,7 +22,13 @@ export const metadata: Metadata = {
   icons: { icon: cloudinaryImageUrl("/app/icon.png", 64, "png") },
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
+
+export default function RootLayout({ children }: { children: ReactNode }) {
   preconnect("https://res.cloudinary.com", { crossOrigin: "anonymous" });
 
   return (
@@ -34,11 +38,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {`document.documentElement.classList.add("motion-ready");`}
         </Script>
         <MotionConfig reducedMotion="user">
-          <a className="skip-link" href="#contenu">Aller au contenu</a>
-          <SiteHeader />
-          <main id="contenu" tabIndex={-1}>{children}</main>
-          <SiteFooter />
-          <StickyWhatsApp />
+          {children}
         </MotionConfig>
       </body>
     </html>
