@@ -1,6 +1,7 @@
 import { Composition, registerRoot } from "remotion";
 import { InforTravHero } from "./infor-trav-hero";
 import { InforTravAbout } from "./infor-trav-about";
+import { InforTravTechnical } from "./infor-trav-technical";
 
 function RemotionRoot() {
   return (
@@ -17,6 +18,14 @@ function RemotionRoot() {
         id="InforTravAbout"
         component={InforTravAbout}
         durationInFrames={288}
+        fps={24}
+        width={720}
+        height={960}
+      />
+      <Composition
+        id="InforTravTechnical"
+        component={InforTravTechnical}
+        durationInFrames={364}
         fps={24}
         width={720}
         height={960}

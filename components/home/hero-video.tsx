@@ -20,6 +20,7 @@ export function HeroVideo({
 }) {
   const video = useRef<HTMLVideoElement>(null);
   const descriptionId = useId();
+  const manuallyPaused = useRef(false);
   const [reducedMotion, setReducedMotion] = useState<boolean | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
 
@@ -37,12 +38,23 @@ export function HeroVideo({
     const element = video.current;
     if (!element || reducedMotion === null) return;
 
-    if (reducedMotion) {
-      element.pause();
-      return;
-    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) {
+        element.pause();
+        return;
+      }
 
-    void element.play().catch(() => setIsPlaying(false));
+      if (reducedMotion) {
+        element.pause();
+        return;
+      }
+
+      if (manuallyPaused.current) return;
+      void element.play().catch(() => setIsPlaying(false));
+    }, { threshold: 0.25 });
+
+    observer.observe(element);
+    return () => observer.disconnect();
   }, [reducedMotion]);
 
   function togglePlayback() {
@@ -50,8 +62,10 @@ export function HeroVideo({
     if (!element) return;
 
     if (element.paused) {
+      manuallyPaused.current = false;
       void element.play().catch(() => setIsPlaying(false));
     } else {
+      manuallyPaused.current = true;
       element.pause();
     }
   }
@@ -65,7 +79,6 @@ export function HeroVideo({
         poster={poster}
         width={width}
         height={height}
-        autoPlay={reducedMotion === false}
         muted
         loop
         playsInline

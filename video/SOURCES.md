@@ -35,3 +35,21 @@ npx remotion still video/index.tsx InforTravAbout public/medias/equipe.webp --fr
 ```
 
 Confirmer l’autorisation de diffusion des images et des personnes reconnaissables avant publication.
+
+## Film « Du tableau au confort thermique »
+
+Composition Remotion 4, 720 × 960 (format 3:4), 24 i/s, environ 15 secondes. Film muet, sans texte incrusté, alternant des images de chantier et deux plans d’illustration Pexels.
+
+- `technical-electrical.mp4` reprend `WhatsApp Video 2026-12-17 at 8.10.29 PM.mp4` du dossier `.docs/infortrav assets/`.
+- `technical-indoor-ac.jpeg` reprend `WhatsApp Image 2026-12-17 at 8.10.29 PM (4).jpeg` du dossier `.docs/infortrav assets/`.
+- `technical-outdoor-ac.jpeg` reprend `WhatsApp Image 2026-12-18 at 8.35.50 PM (4).jpeg` du dossier `.docs/infortrav assets/`.
+- `pexels-electrical-panel.mp4` reprend la vidéo « Technician Operating Electrical Control Panel » de Ranjeet, Pexels 28886877. Page : <https://www.pexels.com/video/technician-operating-electrical-control-panel-28886877/>.
+- `pexels-air-conditioning-unit.mp4` reprend la vidéo « Outdoor Air Conditioning Unit in Operation » d’Erik Mclean, Pexels 41269610. Page : <https://www.pexels.com/video/outdoor-air-conditioning-unit-in-operation-41269610/>.
+- Les deux vidéos Pexels sont sous licence Pexels : <https://www.pexels.com/license/>.
+
+```powershell
+npx remotion render video/index.tsx InforTravTechnical public/medias/installations-techniques.mp4 --public-dir .docs/remotion-inputs --license-key=free-license --crf=22
+npx remotion still video/index.tsx InforTravTechnical public/medias/installations-techniques-poster.webp --frame=300 --image-format=webp --public-dir .docs/remotion-inputs --license-key=free-license
+```
+
+Confirmer l’autorisation de diffusion des images et des personnes reconnaissables avant publication. Les plans Pexels illustrent les équipements et ne sont pas présentés comme des réalisations INFOR TRAV.

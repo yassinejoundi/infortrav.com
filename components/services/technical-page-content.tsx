@@ -3,6 +3,7 @@
 import { ArrowUpRightIcon } from "@phosphor-icons/react/ssr";
 import Link from "next/link";
 import { motion } from "motion/react";
+import { HeroVideo } from "@/components/home/hero-video";
 import { FaqDisclosure } from "@/components/site/faq-disclosure";
 import { ProjectPhoto } from "@/components/site/project-photo";
 import { QuoteLink } from "@/components/site/quote-link";
@@ -94,24 +95,32 @@ export function TechnicalPageContent() {
         ))}
       </section>
 
-      <section className="tech-section awning-study" aria-labelledby="awning-title">
-        <div className="shell tech-split">
-          <motion.video
-            width="540"
-            height="962"
-            controls
-            playsInline
-            preload="none"
-            poster="/medias/store-terrasse.webp"
-            src="/medias/store-terrasse.mp4"
-            aria-label="La toile du store se replie le long des rails au-dessus de la terrasse. Vidéo sans son."
-            {...scrollReveal("left", "media")}
-          />
+      <section className="tech-section technical-film" aria-labelledby="technical-film-title">
+        <div className="shell technical-film-layout">
           <div className="tech-copy">
-            <motion.h2 id="awning-title" {...scrollReveal("right")}>Un store en mouvement</motion.h2>
-            <motion.p {...scrollReveal("right", "text", 0.1)}>Sur cette terrasse, la toile se replie le long des rails pour laisser entrer la lumière.</motion.p>
-            <motion.p {...scrollReveal("right", "text", 0.2)}>Vous prévoyez un store ou un volet motorisé ? Indiquez où vous souhaitez placer la commande et si une alimentation électrique existe déjà à proximité.</motion.p>
+            <motion.h2 id="technical-film-title" {...scrollReveal("left")}>Du tableau au confort thermique</motion.h2>
+            <motion.p {...scrollReveal("left", "text", 0.1)}>L’emplacement des unités, les liaisons et les circuits électriques se prévoient selon les pièces et les équipements à alimenter.</motion.p>
+            <div className="service-actions">
+              <motion.div {...scrollReveal("left", "text", 0.2)}><QuoteLink /></motion.div>
+              <motion.div {...scrollReveal("right", "text", 0.25)}>
+                <Link href={routes.work} className="text-action">
+                  Voir les réalisations <ArrowUpRightIcon size={18} aria-hidden />
+                </Link>
+              </motion.div>
+            </div>
           </div>
+          <motion.figure className="technical-film-figure" {...scrollReveal("right", "media")}>
+            <div className="technical-film-player">
+              <HeroVideo
+                src="/medias/installations-techniques.mp4"
+                poster="/medias/installations-techniques-poster.webp"
+                label="Film muet sur les installations électriques et de climatisation"
+                description="Le film montre des interventions électriques et des équipements de climatisation."
+                width={720}
+                height={960}
+              />
+            </div>
+          </motion.figure>
         </div>
       </section>
 
