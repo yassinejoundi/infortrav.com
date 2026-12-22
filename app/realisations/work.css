@@ -84,6 +84,7 @@
   font-size: 1.0625rem;
   max-width: 54ch;
 }
+.work-notes .action { margin-top: 1.5rem; }
 @media (min-width: 40rem) {
   .work-pair { grid-template-columns: 2fr 1fr; }
   .work-pair .project-photo { aspect-ratio: 1.6; }
@@ -92,7 +93,6 @@
 @media (min-width: 48rem) {
   .work-copy { grid-template-columns: 7fr 5fr; gap: 1.5rem; }
 }
-.work-notes .film-trigger { margin-top: 1.5rem; --focus: var(--orange-ink); }
 .work-entry#fondations { background: var(--surface); }
 @media (min-width: 40rem) {
   #fondations .work-pair { grid-template-columns: 1.7fr 1fr; }
@@ -104,10 +104,6 @@
   --focus: var(--accent);
 }
 .work-entry.dark-section .work-notes p { color: var(--on-dark); }
-.work-entry.dark-section .film-trigger {
-  --focus: var(--accent);
-  border: 1px solid var(--on-dark);
-}
 #armoire-electrique .work-pair { grid-template-columns: repeat(2, 1fr); }
 #armoire-electrique .project-photo { aspect-ratio: 3 / 4; }
 @media (min-width: 60rem) {

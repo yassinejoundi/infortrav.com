@@ -261,7 +261,7 @@
 }
 .contact-guide p:not(.trade-label), .contact-guide figcaption { color: var(--muted); max-width: 54ch; }
 .contact-guide strong { display: block; font-size: 1.125rem; color: var(--ink); margin-top: 1rem; }
-.contact-guide .film-trigger { --focus: var(--orange-ink); margin-top: 1.5rem; }
+.contact-guide .action { margin-top: 1.5rem; }
 @media (min-width: 34rem) {
   .contact-guide .shell { grid-template-columns: 3fr 2fr; }
   .contact-guide .shell > div { grid-column: 1 / -1; }
@@ -273,6 +273,3 @@
 }
 .contact-questions { padding-block: var(--section-space); }
 .contact-questions summary { text-wrap: pretty; }
-@media (scripting: none) {
-  .contact-guide .film-trigger { display: none; }
-}

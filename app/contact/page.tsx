@@ -55,9 +55,11 @@ export default function ContactPage({ searchParams }: PageProps<"/contact">) {
       <div className="shell contact-grid">
         <div>
           <ContactLead />
-          <Suspense fallback={<p role="status">Préparation du formulaire…</p>}>
-            <ServiceRequest searchParams={searchParams} />
-          </Suspense>
+          <div id="quote-request">
+            <Suspense fallback={<p role="status">Préparation du formulaire…</p>}>
+              <ServiceRequest searchParams={searchParams} />
+            </Suspense>
+          </div>
           <noscript>Pour demander un devis, appelez-nous ou écrivez-nous par e-mail.</noscript>
         </div>
         <aside className="contact-direct" aria-label="Coordonnées">

@@ -4,7 +4,6 @@ import { ArrowDownIcon } from "@phosphor-icons/react/ssr";
 import { motion } from "motion/react";
 import { QuoteBand } from "@/components/site/quote-band";
 import { QuoteLink } from "@/components/site/quote-link";
-import { SiteFilm } from "@/components/site/site-film";
 import { scrollReveal } from "@/lib/scroll-motion";
 import { cabinetWork, coolingWork, facadeWork, foundationsWork, photos } from "@/lib/work";
 import { PhotoPair } from "./photo-pair";
@@ -19,13 +18,13 @@ const portfolio = [
     ...foundationsWork,
     detail: photos.building,
     text: "Dans la tranchée, les armatures sont en place avant le coulage du béton. Sur l’immeuble en construction, les murs de brique prennent forme entre les dalles.",
-    film: "chantiers" as const,
+    service: "construction" as const,
   },
   {
     ...cabinetWork,
     detail: photos.cables,
     text: "Les câbles arrivent par le haut de l’armoire. À l’intérieur, on distingue les cosses qui relient chaque câble aux barres de cuivre.",
-    film: "installations" as const,
+    service: "electricite" as const,
   },
   {
     ...coolingWork,
@@ -76,8 +75,8 @@ export function WorkContent() {
               </div>
               <div className="work-notes">
                 <motion.p {...scrollReveal("right")}>{entry.text}</motion.p>
-                {"film" in entry && (
-                  <motion.div {...scrollReveal("right", "text", 0.1)}><SiteFilm name={entry.film} /></motion.div>
+                {"service" in entry && (
+                  <motion.div {...scrollReveal("right", "text", 0.1)}><QuoteLink service={entry.service} /></motion.div>
                 )}
               </div>
             </div>

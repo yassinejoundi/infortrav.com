@@ -1,13 +1,13 @@
 "use client";
 
-import { MapPinIcon, PhoneIcon } from "@phosphor-icons/react/ssr";
+import { ArrowUpRightIcon, MapPinIcon, PhoneIcon } from "@phosphor-icons/react/ssr";
 import type { ReactNode } from "react";
 import { motion } from "motion/react";
+import Link from "next/link";
 import { FaqDisclosure } from "@/components/site/faq-disclosure";
 import { ProjectPhoto } from "@/components/site/project-photo";
-import { SiteFilm } from "@/components/site/site-film";
 import { scrollReveal } from "@/lib/scroll-motion";
-import { contact, quoteLabel } from "@/lib/site";
+import { contact, quoteLabel, routes } from "@/lib/site";
 import { photos } from "@/lib/work";
 
 export function ContactLead() {
@@ -44,7 +44,11 @@ export function ContactGuide() {
           <motion.p className="trade-label" {...scrollReveal("left")}>Photos du chantier</motion.p>
           <motion.h2 {...scrollReveal("left", "text", 0.1)}>Quelles photos joindre ?</motion.h2>
           <motion.p {...scrollReveal("left", "text", 0.2)}>Si vous avez des photos, ajoutez-les dans WhatsApp ou à votre e-mail avant l’envoi. Voici deux exemples tirés de nos chantiers.</motion.p>
-          <motion.div {...scrollReveal("left", "text", 0.3)}><SiteFilm /></motion.div>
+          <motion.div {...scrollReveal("left", "text", 0.3)}>
+            <Link className="action" href={routes.contact + "#quote-request"}>
+              Décrire mon projet <ArrowUpRightIcon size={18} aria-hidden />
+            </Link>
+          </motion.div>
         </div>
         <motion.figure {...scrollReveal("right", "media")}>
           <ProjectPhoto photo={photos.facade} sizes="(min-width: 60rem) 34vw, (min-width: 34rem) 55vw, 100vw" />

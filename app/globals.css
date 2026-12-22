@@ -296,30 +296,6 @@ figcaption {
   transform: skew(-25deg);
   background: repeating-linear-gradient(90deg, var(--accent) 0 6px, transparent 6px 10px);
 }
-.film-trigger, .site-film button {
-  display: flex;
-  gap: 0.75rem;
-  align-items: center;
-  padding-inline: 1rem;
-  min-height: 3rem;
-  font-weight: 600;
-  cursor: pointer;
-  background: var(--ink);
-  color: var(--surface);
-  border-radius: var(--radius-control);
-  --focus: var(--surface);
-}
-.film-trigger svg { color: var(--accent); }
-.film-trigger span { font-size: 0.875rem; color: var(--on-dark); }
-.site-film { margin: auto; background: var(--ink); overscroll-behavior: contain; }
-.site-film button { margin-inline-start: auto; outline-offset: -4px; }
-.site-film video { height: min(80dvh, 150vw); max-width: 100%; }
-.site-film::backdrop { background: var(--backdrop); }
-body:has(.site-film[open]) { overflow: hidden; }
-@media (hover: hover) {
-  .film-trigger:hover, .site-film button:hover { color: var(--accent); }
-}
-
 .quote-faq { display: grid; gap: 2rem; }
 .quote-faq .faq-disclosure { border-block-end: 1px solid var(--divider); }
 .quote-faq .faq-trigger {

@@ -5,7 +5,7 @@ import { facadeWork } from "@/lib/work";
 import "./work.css";
 
 const title = "Réalisations";
-const description = "Découvrez les chantiers d’INFOR TRAV en photos et en vidéo, du ferraillage des fondations à la pose des unités de climatisation.";
+const description = "Découvrez les chantiers d’INFOR TRAV en photos, du ferraillage des fondations aux unités de climatisation en toiture.";
 
 export const metadata: Metadata = {
   title,
