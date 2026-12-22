@@ -112,6 +112,9 @@
   align-items: center;
   padding-block: var(--section-space);
 }
+.home-about .brand-inline { font-weight: 650; }
+.home-about .brand-inline span:first-child { color: var(--ink); }
+.home-about .brand-inline span:last-child { color: var(--orange-ink); }
 .home-about .project-photo { aspect-ratio: 16 / 10; }
 .home-about .project-photo img { object-position: center 43%; }
 
