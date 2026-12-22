@@ -1,7 +1,17 @@
-import { saveQuoteRequest } from "@/lib/quote-request-store";
+import { listQuoteRequests, saveQuoteRequest } from "@/lib/quote-request-store";
+import { getAdminSession } from "@/lib/admin-auth";
 import { validateQuoteRequest } from "@/lib/quote-request";
 
 const maxRequestBytes = 8_192;
+
+export async function GET() {
+  if (!await getAdminSession()) return Response.json({ message: "Connexion requise." }, { status: 401 });
+  try {
+    return Response.json({ requests: await listQuoteRequests() }, { headers: { "Cache-Control": "no-store" } });
+  } catch {
+    return Response.json({ message: "Les demandes ne sont pas disponibles." }, { status: 503 });
+  }
+}
 
 async function readJson(request: Request) {
   const reader = request.body?.getReader();
