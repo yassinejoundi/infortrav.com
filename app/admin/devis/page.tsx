@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { ArrowUpRightIcon, EnvelopeSimpleIcon, PhoneCallIcon } from "@phosphor-icons/react/ssr";
+import { EnvelopeSimpleIcon, PhoneCallIcon } from "@phosphor-icons/react/ssr";
 import { redirect } from "next/navigation";
 import { isGoogleSheetsConfigured, listQuoteRequests } from "@/lib/quote-request-store";
 import { getAdminSession } from "@/lib/admin-auth";
@@ -27,10 +27,6 @@ async function QuoteRequestsContent() {
 
   const connectedToSheets = isGoogleSheetsConfigured();
   const requests = await listQuoteRequests().catch(() => null);
-  const sheetUrl = process.env.GOOGLE_SHEETS_ID
-    ? `https://docs.google.com/spreadsheets/d/${process.env.GOOGLE_SHEETS_ID}/edit`
-    : null;
-
   return (
     <section className="shell admin-page" aria-labelledby="requests-title">
       <div className="admin-page-heading">
@@ -44,9 +40,6 @@ async function QuoteRequestsContent() {
           </p>
         </div>
         <div className="admin-page-actions">
-          {sheetUrl && <a className="admin-sheet-link" href={sheetUrl} target="_blank" rel="noopener noreferrer">
-            Ouvrir la feuille <ArrowUpRightIcon size={18} aria-hidden />
-          </a>}
           <AdminLogout />
         </div>
       </div>

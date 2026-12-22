@@ -32,7 +32,6 @@
   padding-block-start: 1.75rem;
 }
 
-.admin-sheet-link,
 .admin-logout,
 .admin-contact-action {
   display: inline-flex;
@@ -52,11 +51,9 @@
   cursor: pointer;
 }
 
-.admin-sheet-link svg,
 .admin-contact-action svg { flex: none; }
 .admin-logout:disabled { cursor: progress; opacity: 0.72; }
 
-.admin-sheet-link:focus-visible,
 .admin-logout:focus-visible,
 .admin-contact-action:focus-visible {
   outline: 3px solid var(--orange-ink);
@@ -175,7 +172,6 @@
 
 @media (hover: hover) {
   .admin-logout:hover,
-  .admin-sheet-link:hover,
   .admin-email-action:hover { border-color: var(--orange-ink); color: var(--orange-ink); }
   .admin-call-action:hover { background: var(--orange-pressed); color: var(--ink); }
 }
