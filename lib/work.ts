@@ -5,10 +5,6 @@ export const photos = {
     src: media + "electricite-climatisation-hero.webp",
     alt: "Illustration d’unités extérieures de climatisation fixées sur une façade",
   },
-  rooftop: {
-    src: media + "illustration-climatisation.webp",
-    alt: "Illustration de trois unités de climatisation sur un toit au soleil couchant",
-  },
   villa: {
     src: media + "illustration-villa.webp",
     alt: "Illustration d’une villa en construction avec murs en brique et dalles en béton",
