@@ -53,6 +53,9 @@ export async function saveQuoteRequest(quote: QuoteRequest) {
     await callGoogleSheet("append", request);
     return;
   }
+  if (process.env.NODE_ENV === "production") {
+    throw new Error("Google Sheets is not configured for production.");
+  }
 
   const directory = path.join(process.cwd(), ".local-data");
   await mkdir(directory, { recursive: true });
@@ -67,6 +70,9 @@ export async function listQuoteRequests(): Promise<StoredQuoteRequest[]> {
   if (isGoogleSheetsConfigured()) {
     const result = await callGoogleSheet("list");
     return (result.data ?? []).sort((a, b) => b.submittedAt.localeCompare(a.submittedAt));
+  }
+  if (process.env.NODE_ENV === "production") {
+    throw new Error("Google Sheets is not configured for production.");
   }
 
   try {
