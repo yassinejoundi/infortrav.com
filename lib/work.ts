@@ -1,6 +1,10 @@
 const media = "/medias/";
 
 export const photos = {
+  technicalHero: {
+    src: media + "electricite-climatisation-hero.webp",
+    alt: "Illustration d’unités extérieures de climatisation fixées sur une façade",
+  },
   rooftop: {
     src: media + "illustration-climatisation.webp",
     alt: "Illustration de trois unités de climatisation sur un toit au soleil couchant",

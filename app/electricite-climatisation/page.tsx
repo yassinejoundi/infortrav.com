@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     locale: "fr_MA",
     type: "website",
     url: routes.technical,
-    images: [{ url: photos.rooftop.src, alt: photos.rooftop.alt }],
+    images: [{ url: photos.technicalHero.src, alt: photos.technicalHero.alt }],
   },
 };
 
