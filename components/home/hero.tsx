@@ -10,7 +10,7 @@ export function Hero() {
       <div>
         <p className="trade-label">Entreprise du bâtiment</p>
         <h1 id="hero-title">Construction <span>et rénovation</span></h1>
-        <p className="hero-summary">INFOR TRAV construit et rénove vos maisons et locaux professionnels, des fondations aux finitions.</p>
+        <p className="hero-summary">INFOR TRAV intervient sur vos chantiers de construction et de rénovation, des fondations aux travaux de finition.</p>
         <div className="hero-actions">
           <QuoteLink />
           <Link className="text-action" href={routes.work}>

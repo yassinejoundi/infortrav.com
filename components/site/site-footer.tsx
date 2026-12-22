@@ -12,7 +12,7 @@ export function SiteFooter() {
       <div className="shell footer-grid">
         <div className="footer-brand">
           <BrandLink />
-          <p>Construction, rénovation et installations techniques pour votre maison ou votre local professionnel.</p>
+          <p>Construction, rénovation, finitions et installations techniques pour les bâtiments d’habitation et les locaux professionnels.</p>
         </div>
         <nav aria-labelledby="footer-trades">
           <h2 id="footer-trades">Nos métiers</h2>

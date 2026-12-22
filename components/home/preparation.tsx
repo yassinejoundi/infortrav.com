@@ -11,11 +11,11 @@ const questions = [
   },
   {
     question: "Comment décrire une rénovation ?",
-    answer: "Pour chaque pièce, indiquez ce que vous gardez et ce qui doit changer. Par exemple, dans une cuisine, vous pouvez conserver le sol et déplacer les prises.",
+    answer: "Pour un plateau de bureaux, indiquez les zones à conserver, les surfaces à reprendre et les cloisons à déplacer.",
   },
   {
     question: "Et si mon projet concerne plusieurs métiers ?",
-    answer: "Réunissez les travaux dans un même message. Pour un bureau, précisez par exemple où vous souhaitez des prises et quelles pièces sont à climatiser.",
+    answer: "Réunissez les travaux dans un même message. Pour un plateau de bureaux, indiquez où prévoir les prises et quelles zones climatiser.",
   },
 ];
 

@@ -27,7 +27,7 @@ export function AboutContent() {
         <div>
           <motion.p className="trade-label" {...scrollReveal("left")}>Entreprise du bâtiment</motion.p>
           <motion.h1 {...scrollReveal("left", "text", 0.1)}>À propos <span>d’INFOR TRAV</span></motion.h1>
-          <motion.p className="about-lead" {...scrollReveal("left", "text", 0.2)}>Basés à {contact.city}, nous construisons, rénovons et équipons vos maisons et vos locaux professionnels.</motion.p>
+          <motion.p className="about-lead" {...scrollReveal("left", "text", 0.2)}>Basée à {contact.city}, INFOR TRAV intervient sur des chantiers de construction, de rénovation et d’installation, pour l’habitat comme pour les locaux professionnels.</motion.p>
           <div className="about-actions">
             <motion.div {...scrollReveal("left", "text", 0.3)}><QuoteLink /></motion.div>
             <motion.div {...scrollReveal("right", "text", 0.35)}>
@@ -68,7 +68,7 @@ export function AboutContent() {
         <div className="about-copy">
           <motion.h2 id="team-title" {...scrollReveal("left")}>Notre équipe sur le terrain</motion.h2>
           <motion.p {...scrollReveal("left", "text", 0.1)}>Sur un chantier, une partie de notre travail disparaît sous les finitions. Avant la dernière couche de peinture, il y a les murs à préparer et les câbles à raccorder.</motion.p>
-          <motion.p {...scrollReveal("left", "text", 0.2)}>Ce film de 12 secondes suit l’équipe pendant une intervention sur une façade, la préparation des murs et un raccordement électrique.</motion.p>
+          <motion.p {...scrollReveal("left", "text", 0.2)}>En 12 secondes, le film présente trois scènes de chantier : une intervention en façade, la préparation des murs et un raccordement électrique.</motion.p>
         </div>
         <motion.div className="about-team-player" {...scrollReveal("right", "media")}>
           <HeroVideo
@@ -87,7 +87,7 @@ export function AboutContent() {
           <div className="about-copy">
             <motion.h2 id="trades-title" {...scrollReveal("left")}>Cinq métiers du bâtiment</motion.h2>
             <motion.p {...scrollReveal("left", "text", 0.1)}>Vous pouvez nous confier une seule intervention ou réunir plusieurs travaux dans la même demande.</motion.p>
-            <motion.p {...scrollReveal("left", "text", 0.2)}>Pour transformer un local en bureau, par exemple, le plan des cloisons aide à prévoir les prises et les pièces à climatiser.</motion.p>
+            <motion.p {...scrollReveal("left", "text", 0.2)}>Pour aménager un plateau de bureaux, le plan des cloisons aide à positionner les prises et à prévoir la climatisation.</motion.p>
           </div>
           <ul>
             {serviceGroups.flatMap(({ href, services }) =>

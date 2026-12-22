@@ -52,7 +52,7 @@ export function ContactGuide() {
         </div>
         <motion.figure {...scrollReveal("right", "media")}>
           <ProjectPhoto photo={photos.facade} sizes="(min-width: 60rem) 34vw, (min-width: 34rem) 55vw, 100vw" />
-          <figcaption><strong>Vue d’ensemble</strong>Montrez la pièce ou la façade entière.</figcaption>
+          <figcaption><strong>Vue d’ensemble</strong>Montrez le bâtiment ou la zone concernée.</figcaption>
         </motion.figure>
         <motion.figure {...scrollReveal("left", "media", 0.1)}>
           <ProjectPhoto photo={photos.corner} sizes="(min-width: 60rem) 23vw, (min-width: 34rem) 40vw, 100vw" />
@@ -70,11 +70,11 @@ export function ContactQuestions() {
       <div>
         <FaqDisclosure
           question="Comment regrouper plusieurs travaux ?"
-          answer="Choisissez le type de travaux principal, puis listez les autres interventions dans « Votre projet ». Par exemple, pour rénover une cuisine, précisez si vous souhaitez aussi déplacer des prises."
+          answer="Choisissez le type de travaux principal, puis listez les autres interventions dans « Votre projet ». Pour un plateau de bureaux, indiquez par exemple les cloisons à déplacer et les prises à prévoir."
         />
         <FaqDisclosure
           question="Faut-il connaître les dimensions exactes ?"
-          answer="Une estimation suffit pour décrire votre projet. Si vous ne connaissez pas la surface, indiquez les pièces concernées et ce que vous voulez y changer."
+          answer="Une estimation suffit pour décrire votre projet. Si vous ne connaissez pas la surface, indiquez les zones concernées et les changements prévus."
         />
         <FaqDisclosure
           question="Quand ma demande est-elle envoyée ?"

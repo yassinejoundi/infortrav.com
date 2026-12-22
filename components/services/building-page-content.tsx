@@ -51,7 +51,7 @@ export function BuildingPageContent({ title }: { title: string }) {
       <ServiceHero
         title={title}
         label="Travaux du bâtiment"
-        summary="INFOR TRAV construit votre maison, rénove vos locaux et réalise vos finitions intérieures et extérieures."
+        summary="INFOR TRAV intervient de la construction aux finitions, sur des bâtiments d’habitation et des locaux professionnels."
         photo={photos.villa}
       />
 
@@ -80,7 +80,7 @@ export function BuildingPageContent({ title }: { title: string }) {
               <ServiceCopy service={renovation} />
               <div className="renovation-note">
                 <motion.h3 {...scrollReveal("right")}>Un exemple de demande</motion.h3>
-                <motion.p {...scrollReveal("right", "text", 0.1)}>« Je souhaite transformer deux chambres en bureau, garder le sol et refaire les murs. »</motion.p>
+                <motion.p {...scrollReveal("right", "text", 0.1)}>« Je souhaite réaménager un plateau de bureaux, déplacer des cloisons et reprendre les sols. »</motion.p>
               </div>
             </div>
           </div>
@@ -122,7 +122,7 @@ export function BuildingPageContent({ title }: { title: string }) {
       <section className="shell building-service room-plan" aria-labelledby="room-title">
         <div className="building-service-copy">
           <motion.h2 id="room-title" {...scrollReveal("left")}>Prises et climatisation</motion.h2>
-          <motion.p {...scrollReveal("left", "text", 0.1)}>Un bureau change de place ? Une pièce se divise en deux ? Pensez à l’emplacement des prises et des unités de climatisation avant les finitions.</motion.p>
+          <motion.p {...scrollReveal("left", "text", 0.1)}>Le plan du bâtiment évolue ? Anticipez l’emplacement des prises et des unités de climatisation avant les finitions.</motion.p>
         </div>
         <div>
           {technicalServices.map(({ id, name }) => (
@@ -141,7 +141,7 @@ export function BuildingPageContent({ title }: { title: string }) {
           <div>
             <FaqDisclosure
               question="Je n’ai pas encore de plan. Que préciser ?"
-              answer="Décrivez les pièces souhaitées et leur usage. Une surface approximative suffit pour présenter votre idée. Signalez les dimensions qui restent à vérifier."
+              answer="Décrivez les espaces souhaités et leur usage. Une surface approximative suffit pour présenter votre idée. Signalez les dimensions qui restent à vérifier."
             />
             <FaqDisclosure
               question="Le local restera occupé. Faut-il le signaler ?"
@@ -149,7 +149,7 @@ export function BuildingPageContent({ title }: { title: string }) {
             />
             <FaqDisclosure
               question="Quelles photos préparer pour une rénovation ?"
-              answer="Prévoyez une vue d’ensemble de chaque pièce et une photo de près des surfaces à reprendre. Évitez les visages et les documents personnels."
+              answer="Prévoyez une vue d’ensemble du bâtiment ou de la zone concernée, puis une photo rapprochée des surfaces à reprendre. Évitez les visages et les documents personnels."
             />
           </div>
         </div>

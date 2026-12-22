@@ -4,12 +4,12 @@ export const buildingServices = [
   {
     id: "construction",
     name: "Construction",
-    description: "Vous préparez une construction neuve ou le chantier a déjà commencé ? Indiquez la surface prévue, le nombre de niveaux et les travaux qu’il reste à réaliser.",
+    description: "Pour une construction neuve, précisez la surface, le nombre de niveaux et l’avancement du chantier. Indiquez aussi les travaux prévus.",
   },
   {
     id: "renovation",
     name: "Rénovation",
-    description: "Pour remettre une pièce en état ou changer son usage, commencez par décrire ce que vous voulez garder. Précisez ensuite les surfaces à reprendre et les aménagements à modifier.",
+    description: "Pour rénover un bâtiment ou réaménager des locaux, indiquez ce qui reste en place, les surfaces à reprendre et les aménagements à modifier.",
   },
   {
     id: "finitions",
@@ -27,7 +27,7 @@ export const technicalServices = [
   {
     id: "climatisation",
     name: "Climatisation",
-    description: "Vous souhaitez climatiser une chambre, un séjour ou plusieurs bureaux ? Indiquez la surface de chaque pièce, son exposition au soleil et les équipements déjà en place.",
+    description: "Vous souhaitez climatiser un logement ou plusieurs bureaux ? Indiquez la surface de chaque espace, son exposition au soleil et les équipements déjà en place.",
   },
 ] as const;
 

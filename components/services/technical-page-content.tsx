@@ -22,7 +22,7 @@ export function TechnicalPageContent() {
       <ServiceHero
         title={serviceGroups[1].title}
         label="Installations techniques"
-        summary="INFOR TRAV équipe votre maison ou votre local professionnel, en neuf comme en rénovation."
+        summary="INFOR TRAV réalise les installations électriques et la climatisation, en construction neuve comme en rénovation."
         photo={photos.technicalHero}
       />
       <ServiceIndex services={technicalServices} />
@@ -125,8 +125,8 @@ export function TechnicalPageContent() {
 
       <section className="shell tech-section tech-split tech-renovation" aria-labelledby="renovation-plan-title">
         <div className="tech-copy">
-          <motion.h2 id="renovation-plan-title" {...scrollReveal("left")}>Vous rénovez votre maison ?</motion.h2>
-          <motion.p {...scrollReveal("left", "text", 0.1)}>Si vos travaux s’étendent du séjour à la terrasse, précisez où vous voulez des prises et des éclairages. Indiquez aussi les murs et les plafonds à reprendre.</motion.p>
+          <motion.h2 id="renovation-plan-title" {...scrollReveal("left")}>Coordonnez les installations et les finitions</motion.h2>
+          <motion.p {...scrollReveal("left", "text", 0.1)}>Sur un chantier de rénovation, précisez où prévoir les prises et les éclairages. Indiquez aussi les murs et les plafonds à reprendre.</motion.p>
           <motion.div {...scrollReveal("left", "text", 0.2)}>
             <Link className="text-action" href={routes.building + "#renovation"}>
               Voir les travaux de rénovation <ArrowUpRightIcon size={18} aria-hidden />
@@ -144,11 +144,11 @@ export function TechnicalPageContent() {
           <div>
             <FaqDisclosure
               question="Que préciser pour une installation électrique ?"
-              answer="Indiquez les pièces concernées et les appareils que vous allez y utiliser. Pour un atelier, précisez aussi où se trouveront les machines."
+              answer="Indiquez les zones concernées et les appareils à alimenter. Pour un atelier, précisez aussi où se trouveront les machines."
             />
             <FaqDisclosure
-              question="Comment décrire les pièces à climatiser ?"
-              answer="Pour chaque pièce, donnez sa surface approximative, sa hauteur sous plafond et les heures où le soleil entre par les fenêtres."
+              question="Comment décrire les zones à climatiser ?"
+              answer="Pour chaque zone, indiquez la surface approximative, la hauteur sous plafond et les heures d’ensoleillement."
             />
             <FaqDisclosure
               question="Puis-je regrouper les deux types de travaux ?"
@@ -160,7 +160,7 @@ export function TechnicalPageContent() {
 
       <QuoteBand
         title="Décrivez votre installation"
-        summary="Indiquez les pièces à équiper et les travaux d’électricité ou de climatisation prévus."
+        summary="Indiquez les zones à équiper et les travaux d’électricité ou de climatisation prévus."
         image={photos.workshop.src}
       />
     </article>

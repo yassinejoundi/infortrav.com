@@ -44,7 +44,7 @@ export function WorkContent() {
           <motion.h1 {...scrollReveal("left", "text", 0.1)}>{title}</motion.h1>
         </div>
         <div>
-          <motion.p {...scrollReveal("right")}>Découvrez nos travaux en images, des fondations aux équipements de toiture.</motion.p>
+          <motion.p {...scrollReveal("right")}>Parcourez les réalisations par métier, des fondations aux installations en toiture.</motion.p>
           <motion.div {...scrollReveal("right", "text", 0.1)}><QuoteLink /></motion.div>
         </div>
       </header>
@@ -85,7 +85,7 @@ export function WorkContent() {
       ))}
       <QuoteBand
         title="Décrivez le résultat souhaité"
-        summary="Si une réalisation vous intéresse, indiquez laquelle et ce que vous aimeriez reprendre pour votre chantier."
+        summary="Si l’un de ces chantiers se rapproche de votre projet, indiquez le type de bâtiment, les travaux prévus et la ville."
         image={photos.facade.src}
       />
     </article>

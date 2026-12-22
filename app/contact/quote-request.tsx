@@ -18,11 +18,11 @@ const serviceOptions: { id: ServiceId | "other"; name: string }[] = [
 ];
 const examples = {
   construction: "Je souhaite construire une maison de plain-pied de 100 m².",
-  renovation: "Je voudrais refaire le sol de ma cuisine en gardant les meubles.",
+  renovation: "Je souhaite réaménager un plateau de bureaux et déplacer plusieurs cloisons.",
   finitions: "Je souhaite repeindre les murs et le plafond du séjour.",
   electricite: "Je voudrais ajouter quatre prises dans mon bureau.",
   climatisation: "Je souhaite climatiser deux chambres de 12 m² chacune.",
-  other: "Je voudrais rénover une cuisine de 15 m² et déplacer deux prises.",
+  other: "Je souhaite rénover un bâtiment professionnel et déplacer plusieurs prises.",
 };
 
 function focusAfterRender(id: string) {

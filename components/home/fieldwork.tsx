@@ -53,7 +53,7 @@ export function Fieldwork() {
       <section className="installations" aria-labelledby="installation-title">
         <div className="section-intro">
           <motion.h2 id="installation-title" {...scrollReveal("left")}>Électricité et climatisation</motion.h2>
-          <motion.p {...scrollReveal("left", "text", 0.1)}>Vous rénovez une pièce ? Indiquez où vous prévoyez de placer vos appareils et quelles pièces vous souhaitez climatiser.</motion.p>
+          <motion.p {...scrollReveal("left", "text", 0.1)}>Sur un chantier de rénovation, précisez où prévoir les prises et les espaces à climatiser.</motion.p>
           <motion.div {...scrollReveal("left", "text", 0.2)}>
             <Link className="text-action" href={routes.technical}>
               Voir les installations techniques <ArrowUpRightIcon size={17} aria-hidden />
