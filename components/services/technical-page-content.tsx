@@ -24,7 +24,6 @@ export function TechnicalPageContent() {
         label="Installations techniques"
         summary="INFOR TRAV équipe votre maison ou votre local professionnel, en neuf comme en rénovation."
         photo={photos.technicalHero}
-        film="installations"
       />
       <ServiceIndex services={technicalServices} />
 

@@ -8,12 +8,12 @@ import {
   PaintRollerIcon,
   SnowflakeIcon,
 } from "@phosphor-icons/react/ssr";
+import Link from "next/link";
 import { motion } from "motion/react";
 import type { serviceGroups } from "@/lib/services";
 import { scrollReveal } from "@/lib/scroll-motion";
 import { ProjectPhoto } from "./project-photo";
 import { QuoteLink } from "./quote-link";
-import { SiteFilm } from "./site-film";
 import "../services/service.css";
 
 const icons = {
@@ -24,12 +24,11 @@ const icons = {
   climatisation: SnowflakeIcon,
 };
 
-export function ServiceHero({ title, label, summary, photo, film }: {
+export function ServiceHero({ title, label, summary, photo }: {
   title: string;
   label: string;
   summary: string;
   photo: { src: string; alt: string };
-  film?: "chantiers" | "installations";
 }) {
   return (
     <section className="service-hero" aria-labelledby="service-title">
@@ -42,7 +41,9 @@ export function ServiceHero({ title, label, summary, photo, film }: {
         <p>{summary}</p>
         <div className="service-actions">
           <QuoteLink />
-          <SiteFilm name={film} />
+          <Link href="#service-index" className="text-action">
+            Explorer les services <ArrowDownIcon size={18} aria-hidden="true" />
+          </Link>
         </div>
       </div>
     </section>
@@ -53,7 +54,7 @@ export function ServiceIndex({ services }: {
   services: (typeof serviceGroups)[number]["services"];
 }) {
   return (
-    <nav className="service-index" aria-label="Dans cette page">
+    <nav className="service-index" id="service-index" aria-label="Dans cette page">
       <ul className="shell">
         {services.map(({ id, name }, index) => {
           const Icon = icons[id];
