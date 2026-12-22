@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { AboutContent } from "./about-content";
 import { routes, siteName, contact } from "@/lib/site";
 import { photos } from "@/lib/work";
+import { cloudinaryImageUrl } from "@/lib/cloudinary";
 import "./about.css";
 
 const title = "À propos";
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
     locale: "fr_MA",
     type: "website",
     url: routes.about,
-    images: [{ url: photos.storefront.src, alt: photos.storefront.alt }],
+    images: [{ url: cloudinaryImageUrl(photos.storefront.src, 1200, "jpg"), alt: photos.storefront.alt }],
   },
 };
 

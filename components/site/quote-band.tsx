@@ -1,9 +1,10 @@
 "use client";
 
 import { PhoneIcon } from "@phosphor-icons/react/ssr";
-import Image from "next/image";
+import { CldImage } from "next-cloudinary";
 import type { ReactNode } from "react";
 import { motion } from "motion/react";
+import { cloudinaryConfig, cloudinaryPublicId } from "@/lib/cloudinary";
 import { scrollReveal } from "@/lib/scroll-motion";
 import { contact } from "@/lib/site";
 import { QuoteLink } from "./quote-link";
@@ -18,7 +19,7 @@ export function QuoteBand({ title, summary, image, children = <QuoteLink /> }: {
   return (
     <section className="quote-band" aria-labelledby="closing-quote-title">
       <motion.div className="quote-band-photo" aria-hidden="true" {...scrollReveal("left", "media")}>
-        <Image src={image} alt="" fill sizes="(min-width: 56rem) 72vw, 100vw" />
+        <CldImage config={cloudinaryConfig} src={cloudinaryPublicId(image)} alt="" fill sizes="(min-width: 56rem) 72vw, 100vw" />
       </motion.div>
       <div className="shell">
         <div className="quote-band-copy">

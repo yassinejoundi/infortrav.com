@@ -1,5 +1,6 @@
-import Image from "next/image";
+import { CldImage } from "next-cloudinary";
 import Link from "next/link";
+import { cloudinaryConfig, cloudinaryPublicId } from "@/lib/cloudinary";
 import { routes, siteName } from "@/lib/site";
 
 export function BrandLink({ current = false }: { current?: boolean }) {
@@ -10,7 +11,7 @@ export function BrandLink({ current = false }: { current?: boolean }) {
       aria-label={siteName + " – Accueil"}
       aria-current={current ? "page" : undefined}
     >
-      <Image src="/marque/infor-trav.png" alt="" width={859} height={234} unoptimized />
+      <CldImage config={cloudinaryConfig} src={cloudinaryPublicId("/marque/infor-trav.png")} alt="" width={859} height={234} />
     </Link>
   );
 }

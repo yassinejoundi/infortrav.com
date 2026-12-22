@@ -1,5 +1,5 @@
 import { ArrowUpRightIcon, EnvelopeSimpleIcon } from "@phosphor-icons/react/ssr";
-import Image from "next/image";
+import { CldImage } from "next-cloudinary";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { buildingServices, technicalServices } from "@/lib/services";
@@ -8,6 +8,7 @@ import { ProjectPhoto } from "@/components/site/project-photo";
 import { QuoteBand } from "@/components/site/quote-band";
 import { ContactDetails, ContactGuide, ContactLead, ContactQuestions } from "./contact-content";
 import { photos } from "@/lib/work";
+import { cloudinaryConfig, cloudinaryImageUrl, cloudinaryPublicId } from "@/lib/cloudinary";
 import { QuoteRequest } from "./quote-request";
 import "./contact-brand.css";
 import "./contact.css";
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
     locale: "fr_MA",
     type: "website",
     url: routes.contact,
-    images: [{ url: photos.contactHero.src, alt: photos.contactHero.alt }],
+    images: [{ url: cloudinaryImageUrl(photos.contactHero.src, 1200, "jpg"), alt: photos.contactHero.alt }],
   },
 };
 
@@ -73,8 +74,9 @@ export default function ContactPage({ searchParams }: PageProps<"/contact">) {
           <div className="contact-hero">
             <ProjectPhoto photo={photos.contactHero} sizes="(min-width: 60rem) 38vw, 100vw" eager />
             <div className="contact-brand-mark">
-              <Image
-                src="/marque/infor-trav.png"
+              <CldImage
+                config={cloudinaryConfig}
+                src={cloudinaryPublicId("/marque/infor-trav.png")}
                 alt="INFOR TRAV"
                 fill
                 sizes="(min-width: 60rem) 24vw, 60vw"

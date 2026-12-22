@@ -1,9 +1,10 @@
 "use client";
 
 import { ArrowLeftIcon, ArrowRightIcon, ArrowsOutIcon, XIcon } from "@phosphor-icons/react/ssr";
-import Image from "next/image";
+import { CldImage } from "next-cloudinary";
 import { motion } from "motion/react";
 import { useRef, useState } from "react";
+import { cloudinaryConfig, cloudinaryImageUrl, cloudinaryPublicId } from "@/lib/cloudinary";
 import { ProjectPhoto } from "@/components/site/project-photo";
 import { scrollReveal } from "@/lib/scroll-motion";
 
@@ -28,7 +29,7 @@ export function PhotoPair({ photos, trade, lead }: {
         {photos.map((photo, i) => (
           <motion.a
             key={photo.src}
-            href={photo.src}
+            href={cloudinaryImageUrl(photo.src)}
             {...scrollReveal(i ? "right" : "left", "media", i * 0.1)}
             aria-label={"Agrandir la photo — " + photo.alt}
             aria-haspopup="dialog"
@@ -66,7 +67,7 @@ export function PhotoPair({ photos, trade, lead }: {
         </div>
         {current && (
           <div className="work-full">
-            <Image src={current.src} alt={current.alt} fill sizes="100vw" loading="eager" />
+            <CldImage config={cloudinaryConfig} src={cloudinaryPublicId(current.src)} alt={current.alt} fill sizes="100vw" loading="eager" />
           </div>
         )}
         <div>

@@ -1,4 +1,5 @@
-import Image from "next/image";
+import { CldImage } from "next-cloudinary";
+import { cloudinaryConfig, cloudinaryPublicId } from "@/lib/cloudinary";
 
 export function ProjectPhoto({
   photo,
@@ -13,12 +14,14 @@ export function ProjectPhoto({
 }) {
   return (
     <div className={"project-photo " + className}>
-      <Image
-        src={photo.src}
+      <CldImage
+        config={cloudinaryConfig}
+        src={cloudinaryPublicId(photo.src)}
         alt={photo.alt}
         fill
         sizes={sizes}
-        loading={eager ? "eager" : "lazy"}
+        preload={eager}
+        loading={eager ? undefined : "lazy"}
         fetchPriority={eager ? "high" : undefined}
       />
     </div>

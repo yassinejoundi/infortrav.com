@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { WorkContent } from "./work-content";
 import { routes, siteName } from "@/lib/site";
 import { facadeWork } from "@/lib/work";
+import { cloudinaryImageUrl } from "@/lib/cloudinary";
 import "./work.css";
 
 const title = "Réalisations";
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
     locale: "fr_MA",
     type: "website",
     url: routes.work,
-    images: [{ url: facadeWork.photo.src, alt: facadeWork.photo.alt }],
+    images: [{ url: cloudinaryImageUrl(facadeWork.photo.src, 1200, "jpg"), alt: facadeWork.photo.alt }],
   },
 };
 

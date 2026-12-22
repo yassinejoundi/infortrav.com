@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { preload } from "react-dom";
 import { About } from "@/components/home/about";
 import { Fieldwork } from "@/components/home/fieldwork";
 import { Hero } from "@/components/home/hero";
@@ -7,6 +8,7 @@ import { Services } from "@/components/home/services";
 import { Work } from "@/components/home/work";
 import { QuoteBand } from "@/components/site/quote-band";
 import { siteName } from "@/lib/site";
+import { cloudinaryImageUrl } from "@/lib/cloudinary";
 import { photos } from "@/lib/work";
 import "./home.css";
 
@@ -23,11 +25,13 @@ export const metadata: Metadata = {
     locale: "fr_MA",
     type: "website",
     url: "/",
-    images: [{ url: photos.illustration.src, alt: photos.illustration.alt }],
+    images: [{ url: cloudinaryImageUrl(photos.illustration.src, 1200, "jpg"), alt: photos.illustration.alt }],
   },
 };
 
 export default function Home() {
+  preload(cloudinaryImageUrl("/medias/infortrav-hero-poster.jpg", 960), { as: "image", fetchPriority: "high" });
+
   return (
     <>
       <Hero />

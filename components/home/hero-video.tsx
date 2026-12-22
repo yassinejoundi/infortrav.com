@@ -2,6 +2,7 @@
 
 import { PauseIcon, PlayIcon } from "@phosphor-icons/react/ssr";
 import { useEffect, useId, useRef, useState } from "react";
+import { cloudinaryImageUrl, cloudinaryVideoUrl } from "@/lib/cloudinary";
 
 export function HeroVideo({
   src = "/medias/infortrav-hero.mp4",
@@ -23,6 +24,8 @@ export function HeroVideo({
   const manuallyPaused = useRef(false);
   const [reducedMotion, setReducedMotion] = useState<boolean | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
+  const videoSrc = cloudinaryVideoUrl(src);
+  const posterSrc = cloudinaryImageUrl(poster, width);
 
   useEffect(() => {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -75,8 +78,8 @@ export function HeroVideo({
       <video
         ref={video}
         className="hero-video"
-        src={src}
-        poster={poster}
+        src={videoSrc}
+        poster={posterSrc}
         width={width}
         height={height}
         muted

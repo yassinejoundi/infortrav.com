@@ -3,6 +3,7 @@ import { TechnicalPageContent } from "@/components/services/technical-page-conte
 import { serviceGroups } from "@/lib/services";
 import { routes, siteName } from "@/lib/site";
 import { photos } from "@/lib/work";
+import { cloudinaryImageUrl } from "@/lib/cloudinary";
 import "./technical.css";
 
 const title = serviceGroups[1].title;
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
     locale: "fr_MA",
     type: "website",
     url: routes.technical,
-    images: [{ url: photos.technicalHero.src, alt: photos.technicalHero.alt }],
+    images: [{ url: cloudinaryImageUrl(photos.technicalHero.src, 1200, "jpg"), alt: photos.technicalHero.alt }],
   },
 };
 

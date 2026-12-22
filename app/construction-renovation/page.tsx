@@ -3,6 +3,7 @@ import { BuildingPageContent } from "@/components/services/building-page-content
 import { serviceGroups } from "@/lib/services";
 import { routes, siteName } from "@/lib/site";
 import { photos } from "@/lib/work";
+import { cloudinaryImageUrl } from "@/lib/cloudinary";
 import "./building.css";
 
 const title = serviceGroups[0].title;
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
     locale: "fr_MA",
     type: "website",
     url: routes.building,
-    images: [{ url: photos.villa.src, alt: photos.villa.alt }],
+    images: [{ url: cloudinaryImageUrl(photos.villa.src, 1200, "jpg"), alt: photos.villa.alt }],
   },
 };
 
