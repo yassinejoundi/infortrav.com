@@ -1,0 +1,23 @@
+import { RenovationHero, heroPhoto, heroTitle } from "@/components/services/renovation/hero";
+import { RenovationQuote } from "@/components/services/renovation/quote";
+import { RenovationScope } from "@/components/services/renovation/scope";
+import { ServiceReveal } from "@/components/services/reveal";
+import { serviceMetadata } from "@/lib/service-metadata";
+import { serviceHref } from "@/lib/services";
+
+export const metadata = serviceMetadata(
+  heroTitle,
+  "Rénovez un logement ou réaménagez un local professionnel. Identifiez les pièces à reprendre et préparez votre devis de rénovation avec INFOR TRAV.",
+  serviceHref("renovation"),
+  heroPhoto,
+);
+
+export default function RenovationPage() {
+  return (
+    <ServiceReveal>
+      <RenovationHero />
+      <RenovationScope />
+      <RenovationQuote />
+    </ServiceReveal>
+  );
+}

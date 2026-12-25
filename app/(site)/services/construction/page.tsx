@@ -1,0 +1,23 @@
+import { ConstructionHero, heroPhoto, heroTitle } from "@/components/services/construction/hero";
+import { ConstructionQuote } from "@/components/services/construction/quote";
+import { ConstructionScope } from "@/components/services/construction/scope";
+import { ServiceReveal } from "@/components/services/reveal";
+import { serviceMetadata } from "@/lib/service-metadata";
+import { serviceHref } from "@/lib/services";
+
+export const metadata = serviceMetadata(
+  heroTitle,
+  "Construction neuve pour un logement ou un local professionnel. Découvrez les éléments à préciser pour demander un devis de construction à INFOR TRAV.",
+  serviceHref("construction"),
+  heroPhoto,
+);
+
+export default function ConstructionPage() {
+  return (
+    <ServiceReveal>
+      <ConstructionHero />
+      <ConstructionScope />
+      <ConstructionQuote />
+    </ServiceReveal>
+  );
+}

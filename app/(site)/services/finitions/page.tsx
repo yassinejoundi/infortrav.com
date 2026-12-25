@@ -1,0 +1,23 @@
+import { FinishesHero, heroPhoto, heroTitle } from "@/components/services/finitions/hero";
+import { FinishesQuote } from "@/components/services/finitions/quote";
+import { FinishesScope } from "@/components/services/finitions/scope";
+import { ServiceReveal } from "@/components/services/reveal";
+import { serviceMetadata } from "@/lib/service-metadata";
+import { serviceHref } from "@/lib/services";
+
+export const metadata = serviceMetadata(
+  heroTitle,
+  "Travaux de finition à l’intérieur et en façade. Décrivez les surfaces, le support et le rendu souhaité pour demander un devis à INFOR TRAV.",
+  serviceHref("finitions"),
+  heroPhoto,
+);
+
+export default function FinishesPage() {
+  return (
+    <ServiceReveal>
+      <FinishesHero />
+      <FinishesScope />
+      <FinishesQuote />
+    </ServiceReveal>
+  );
+}
