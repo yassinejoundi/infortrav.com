@@ -24,7 +24,7 @@ export function SiteHeader() {
   }, [pathname]);
 
   useEffect(() => {
-    const desktop = window.matchMedia("(min-width: 74rem)");
+    const desktop = window.matchMedia("(min-width: 80rem)");
     function onResize() {
       if (desktop.matches && menu.current?.open) {
         menu.current.close();
@@ -39,7 +39,11 @@ export function SiteHeader() {
     <ul>
       {navigation.map(({ href, title }) => (
         <li key={href}>
-          <Link href={href} aria-current={pathname === href ? "page" : undefined}>
+          <Link
+            href={href}
+            aria-current={pathname === href ? "page" : undefined}
+            data-section-current={href === routes.services && pathname.startsWith(`${href}/`) ? true : undefined}
+          >
             {title} <ArrowUpRightIcon size={22} aria-hidden />
           </Link>
         </li>

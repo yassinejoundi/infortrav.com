@@ -13,6 +13,7 @@ export const routes = {
 } as const;
 
 export const navigation = [
+  { href: routes.services, title: "Services" },
   { href: routes.building, title: "Construction et rénovation" },
   { href: routes.technical, title: "Électricité et climatisation" },
   { href: routes.work, title: "Réalisations" },

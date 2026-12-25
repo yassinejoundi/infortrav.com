@@ -1,6 +1,6 @@
 import { ArrowUpRightIcon, EnvelopeSimpleIcon, PhoneIcon } from "@phosphor-icons/react/ssr";
 import Link from "next/link";
-import { serviceGroups } from "@/lib/services";
+import { services, serviceHref } from "@/lib/services";
 import { contact, navigation, quoteLabel, routes, siteName } from "@/lib/site";
 import { BackToTop } from "./back-to-top";
 import { BrandLink } from "./brand-link";
@@ -17,11 +17,9 @@ export function SiteFooter() {
         <nav aria-labelledby="footer-trades">
           <h2 id="footer-trades">Nos métiers</h2>
           <ul>
-            {serviceGroups.map(({ href, services }) =>
-              services.map(({ id, name }) => (
-                <li key={id}><Link href={href + "#" + id}>{name}</Link></li>
-              )),
-            )}
+            {services.map(({ id, name }) => (
+              <li key={id}><Link href={serviceHref(id)}>{name}</Link></li>
+            ))}
           </ul>
         </nav>
         <nav aria-labelledby="footer-pages">

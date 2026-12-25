@@ -11,7 +11,7 @@ import {
 import Link from "next/link";
 import { motion } from "motion/react";
 import { scrollReveal } from "@/lib/scroll-motion";
-import { serviceGroups } from "@/lib/services";
+import { services, serviceHref } from "@/lib/services";
 
 const tradeIcons = {
   construction: BuildingsIcon,
@@ -26,20 +26,18 @@ export function Services() {
     <section className="home-services" id="metiers" aria-labelledby="services-title">
       <h2 className="sr-only" id="services-title">Nos métiers</h2>
       <ul className="shell trade-list">
-        {serviceGroups.map(({ href, services }) =>
-          services.map(({ id, name }, index) => {
-            const Icon = tradeIcons[id];
-            return (
-              <motion.li key={id} {...scrollReveal(index % 2 ? "right" : "left", "text", index * 0.08)}>
-                <Link href={href + "#" + id}>
-                  <Icon size={36} weight="regular" aria-hidden />
-                  <span>{name}</span>
-                  <ArrowUpRightIcon size={18} aria-hidden />
-                </Link>
-              </motion.li>
-            );
-          }),
-        )}
+        {services.map(({ id, name }, index) => {
+          const Icon = tradeIcons[id];
+          return (
+            <motion.li key={id} {...scrollReveal(index % 2 ? "right" : "left", "text", index * 0.08)}>
+              <Link href={serviceHref(id)}>
+                <Icon size={36} weight="regular" aria-hidden />
+                <span>{name}</span>
+                <ArrowUpRightIcon size={18} aria-hidden />
+              </Link>
+            </motion.li>
+          );
+        })}
       </ul>
     </section>
   );
