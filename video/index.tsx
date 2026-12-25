@@ -3,6 +3,7 @@ import { InforTravHero } from "./infor-trav-hero";
 import { InforTravAbout } from "./infor-trav-about";
 import { InforTravTechnical } from "./infor-trav-technical";
 import { InforTravServices, servicesFilmFps, servicesFilmFrames } from "./infor-trav-services";
+import { InforTravConstruction, constructionFilmFrames } from "./infor-trav-construction";
 
 function RemotionRoot() {
   return (
@@ -11,6 +12,14 @@ function RemotionRoot() {
         id="InforTravHero"
         component={InforTravHero}
         durationInFrames={360}
+        fps={24}
+        width={960}
+        height={720}
+      />
+      <Composition
+        id="InforTravConstruction"
+        component={InforTravConstruction}
+        durationInFrames={constructionFilmFrames}
         fps={24}
         width={960}
         height={720}

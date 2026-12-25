@@ -74,3 +74,22 @@ npx remotion still video/index.tsx InforTravServices public/medias/services-chan
 ```
 
 Confirmer l’autorisation de diffusion des plans avant la mise en ligne.
+
+## Film de la page Construction
+
+`InforTravConstruction` dure 10,5 secondes à 24 i/s en 960 × 720. Les trois plans sont montés sans texte incrusté ni piste audio.
+
+Copier les vidéos ci-dessous du dossier `.docs/infortrav assets/` vers un dossier local de rendu sous les noms indiqués.
+
+| Nom de travail | Fichier d’origine |
+| --- | --- |
+| `services-fondations.mp4` | `WhatsApp Video 2026-12-17 at 8.10.28 PM (1).mp4` |
+| `construction-mur.mp4` | `WhatsApp Video 2026-12-17 at 8.10.27 PM.mp4` |
+| `facade.mp4` | `WhatsApp Video 2026-12-17 at 8.10.28 PM.mp4` |
+
+```powershell
+npx remotion render video/index.tsx InforTravConstruction public/medias/construction-chantier.mp4 --public-dir .docs/remotion-inputs --codec h264 --muted --crf 29
+npx remotion still video/index.tsx InforTravConstruction public/medias/construction-chantier.webp --public-dir .docs/remotion-inputs --image-format webp --frame 0
+```
+
+Confirmer l’autorisation de diffusion avant la mise en ligne.
