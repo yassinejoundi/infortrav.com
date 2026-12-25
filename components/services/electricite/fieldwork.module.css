@@ -1,0 +1,6 @@
+.photo:global(.project-photo) { aspect-ratio: 5 / 6; }
+.photo img { object-position: 50% 35%; }
+
+@media (min-width: 48rem) {
+  .photo:global(.project-photo) { aspect-ratio: 5 / 4; }
+}
