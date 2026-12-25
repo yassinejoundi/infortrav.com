@@ -1,3 +1,4 @@
+import { ElectricityCoordination } from "@/components/services/electricite/coordination";
 import { ElectricityFieldwork } from "@/components/services/electricite/fieldwork";
 import { ElectricityFilm } from "@/components/services/electricite/film";
 import { ElectricityHero, heroPhoto, heroTitle } from "@/components/services/electricite/hero";
@@ -21,6 +22,7 @@ export default function ElectricityPage() {
       <ElectricityScope />
       <ElectricityFieldwork />
       <ElectricityFilm />
+      <ElectricityCoordination />
       <ElectricityQuote />
     </ServiceReveal>
   );
