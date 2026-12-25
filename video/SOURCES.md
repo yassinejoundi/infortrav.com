@@ -144,3 +144,21 @@ npx remotion still video/index.tsx InforTravElectricity public/medias/electricit
 ```
 
 Confirmer l’autorisation de diffusion des plans et des personnes reconnaissables avant la mise en ligne.
+
+## Film de la page Climatisation
+
+`InforTravCooling` assemble trois plans en 960 × 720 à 24 i/s. Le film dure 10 secondes et ne contient ni piste audio ni texte incrusté.
+
+Copier les vidéos du dossier `.docs/infortrav assets 2/` vers `.docs/remotion-inputs/` sous les noms de travail suivants.
+
+| Nom de travail | Fichier d’origine |
+| --- | --- |
+| `climatisation-groupe.mp4` | `WhatsApp Video 2026-12-25 at 2.25.49 PM.mp4` |
+| `climatisation-plafond.mp4` | `WhatsApp Video 2026-12-25 at 2.43.06 PM.mp4` |
+
+```powershell
+npx remotion render video/index.tsx InforTravCooling public/medias/climatisation-chantier.mp4 --public-dir .docs/remotion-inputs --codec h264 --muted --crf 29
+npx remotion still video/index.tsx InforTravCooling public/medias/climatisation-chantier.webp --public-dir .docs/remotion-inputs --image-format webp --frame 21
+```
+
+Confirmer l’autorisation de diffusion des plans avant leur mise en ligne.
