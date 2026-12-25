@@ -4,6 +4,7 @@ import { FinishesScope } from "@/components/services/finitions/scope";
 import { ServiceReveal } from "@/components/services/reveal";
 import { serviceMetadata } from "@/lib/service-metadata";
 import { serviceHref } from "@/lib/services";
+import "@/components/services/finitions/finitions.css";
 
 export const metadata = serviceMetadata(
   heroTitle,
@@ -15,9 +16,11 @@ export const metadata = serviceMetadata(
 export default function FinishesPage() {
   return (
     <ServiceReveal>
-      <FinishesHero />
-      <FinishesScope />
-      <FinishesQuote />
+      <div className="finishes-page">
+        <FinishesHero />
+        <FinishesScope />
+        <FinishesQuote />
+      </div>
     </ServiceReveal>
   );
 }

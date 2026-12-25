@@ -1,6 +1,6 @@
 import { buildingServices } from "@/lib/services";
 import { photos } from "@/lib/work";
-import { DetailHero } from "../detail-hero";
+import { FeaturedServiceHero } from "../featured-service-hero";
 
 const service = buildingServices[2];
 
@@ -9,12 +9,13 @@ export const heroPhoto = photos.corner;
 
 export function FinishesHero() {
   return (
-    <DetailHero
+    <FeaturedServiceHero
+      id="detail-title"
       service={service.id}
       title={heroTitle}
-      summary="Sur une façade ou à l’intérieur, précisez les surfaces à finir, leur état et l’aspect que vous souhaitez."
+      summary="Des murs intérieurs à la façade, faites réaliser les finitions de votre bâtiment avec INFOR TRAV."
       photo={heroPhoto}
-      caption={"Habillage de façade au-dessus des vitrines et à l’angle du bâtiment"}
+      sectionLink={{ href: "#intervention", label: "Préparer les finitions" }}
     />
   );
 }

@@ -60,7 +60,6 @@
 .detail-return svg { flex: none; }
 .detail-hero { padding-block: clamp(1.5rem, 4vw, 3.5rem) clamp(2rem, 5vw, 4rem); }
 .detail-hero h1 { max-inline-size: 12ch; }
-.detail-opening--finitions .project-photo img { object-position: 50% 34%; }
 .detail-opening--electricite { background: var(--ink); color: var(--canvas); --focus: var(--accent); }
 .detail-opening--electricite .project-photo img { object-position: 50% 36%; }
 .detail-opening--climatisation .project-photo img { object-position: 50% 63%; }
