@@ -2,6 +2,7 @@ import { FinishesCoordination } from "@/components/services/finitions/coordinati
 import { FinishesFieldwork } from "@/components/services/finitions/fieldwork";
 import { FinishesFilm } from "@/components/services/finitions/film";
 import { FinishesHero, heroPhoto, heroTitle } from "@/components/services/finitions/hero";
+import { FinishesPreparation } from "@/components/services/finitions/preparation";
 import { FinishesQuote } from "@/components/services/finitions/quote";
 import { FinishesScope } from "@/components/services/finitions/scope";
 import { ServiceReveal } from "@/components/services/reveal";
@@ -25,6 +26,7 @@ export default function FinishesPage() {
         <FinishesFieldwork />
         <FinishesFilm />
         <FinishesCoordination />
+        <FinishesPreparation />
         <FinishesQuote />
       </div>
     </ServiceReveal>
