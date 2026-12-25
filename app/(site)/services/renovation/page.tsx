@@ -2,6 +2,7 @@ import { RenovationAccess } from "@/components/services/renovation/access";
 import { RenovationFieldwork } from "@/components/services/renovation/fieldwork";
 import { RenovationFilm } from "@/components/services/renovation/film";
 import { RenovationHero, heroPhoto, heroTitle } from "@/components/services/renovation/hero";
+import { RenovationPreparation } from "@/components/services/renovation/preparation";
 import { RenovationQuote } from "@/components/services/renovation/quote";
 import { RenovationScope } from "@/components/services/renovation/scope";
 import { ServiceReveal } from "@/components/services/reveal";
@@ -25,6 +26,7 @@ export default function RenovationPage() {
         <RenovationFieldwork />
         <RenovationFilm />
         <RenovationAccess />
+        <RenovationPreparation />
         <RenovationQuote />
       </div>
     </ServiceReveal>
