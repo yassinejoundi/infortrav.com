@@ -4,6 +4,7 @@ import { RenovationScope } from "@/components/services/renovation/scope";
 import { ServiceReveal } from "@/components/services/reveal";
 import { serviceMetadata } from "@/lib/service-metadata";
 import { serviceHref } from "@/lib/services";
+import "@/components/services/renovation/renovation.css";
 
 export const metadata = serviceMetadata(
   heroTitle,
@@ -15,9 +16,11 @@ export const metadata = serviceMetadata(
 export default function RenovationPage() {
   return (
     <ServiceReveal>
-      <RenovationHero />
-      <RenovationScope />
-      <RenovationQuote />
+      <div className="renovation-page">
+        <RenovationHero />
+        <RenovationScope />
+        <RenovationQuote />
+      </div>
     </ServiceReveal>
   );
 }

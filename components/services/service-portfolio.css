@@ -60,8 +60,6 @@
 .detail-return svg { flex: none; }
 .detail-hero { padding-block: clamp(1.5rem, 4vw, 3.5rem) clamp(2rem, 5vw, 4rem); }
 .detail-hero h1 { max-inline-size: 12ch; }
-.detail-opening--renovation { background: var(--surface); }
-.detail-opening--renovation .project-photo img { object-position: 50% 16%; }
 .detail-opening--finitions .project-photo img { object-position: 50% 34%; }
 .detail-opening--electricite { background: var(--ink); color: var(--canvas); --focus: var(--accent); }
 .detail-opening--electricite .project-photo img { object-position: 50% 36%; }
@@ -88,8 +86,6 @@
   .portfolio-close .portfolio-actions { justify-self: end; align-self: center; }
   .detail-hero .portfolio-hero-copy { padding-block-end: 2rem; }
   .detail-scope-inner:has(.detail-scope-media) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
-  .detail-opening--renovation .portfolio-hero { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
-  .detail-opening--renovation .project-photo { aspect-ratio: 1; }
   .detail-opening--electricite .project-photo { aspect-ratio: 1.55; }
   .detail-opening--climatisation .portfolio-hero { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); }
   .detail-opening--climatisation .project-photo { aspect-ratio: 1.5; }

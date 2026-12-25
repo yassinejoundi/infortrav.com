@@ -1,6 +1,6 @@
 import { buildingServices } from "@/lib/services";
 import { photos } from "@/lib/work";
-import { DetailHero } from "../detail-hero";
+import { FeaturedServiceHero } from "../featured-service-hero";
 
 const service = buildingServices[1];
 
@@ -9,12 +9,13 @@ export const heroPhoto = photos.staircase;
 
 export function RenovationHero() {
   return (
-    <DetailHero
+    <FeaturedServiceHero
+      id="detail-title"
       service={service.id}
       title={heroTitle}
-      summary="Vous souhaitez rénover un logement ou réaménager un local ? Décrivez les espaces à modifier et ce que vous voulez conserver."
+      summary="Rénovez votre logement ou réaménagez votre local professionnel avec INFOR TRAV."
       photo={heroPhoto}
-      caption={heroPhoto.caption}
+      sectionLink={{ href: "#intervention", label: "Préparer la rénovation" }}
     />
   );
 }
