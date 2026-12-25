@@ -1,3 +1,4 @@
+import { RenovationFieldwork } from "@/components/services/renovation/fieldwork";
 import { RenovationHero, heroPhoto, heroTitle } from "@/components/services/renovation/hero";
 import { RenovationQuote } from "@/components/services/renovation/quote";
 import { RenovationScope } from "@/components/services/renovation/scope";
@@ -19,6 +20,7 @@ export default function RenovationPage() {
       <div className="renovation-page">
         <RenovationHero />
         <RenovationScope />
+        <RenovationFieldwork />
         <RenovationQuote />
       </div>
     </ServiceReveal>
