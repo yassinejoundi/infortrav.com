@@ -1,6 +1,7 @@
 import { ConstructionFieldwork } from "@/components/services/construction/fieldwork";
 import { ConstructionFilm } from "@/components/services/construction/film";
 import { ConstructionHero, heroPhoto, heroTitle } from "@/components/services/construction/hero";
+import { ConstructionPreparation } from "@/components/services/construction/preparation";
 import { ConstructionQuote } from "@/components/services/construction/quote";
 import { ConstructionScope } from "@/components/services/construction/scope";
 import { ServiceReveal } from "@/components/services/reveal";
@@ -23,6 +24,7 @@ export default function ConstructionPage() {
         <ConstructionScope />
         <ConstructionFieldwork />
         <ConstructionFilm />
+        <ConstructionPreparation />
         <ConstructionQuote />
       </div>
     </ServiceReveal>
