@@ -1,0 +1,33 @@
+import { Video } from "@remotion/media";
+import { TransitionSeries, linearTiming } from "@remotion/transitions";
+import { fade } from "@remotion/transitions/fade";
+import { staticFile } from "remotion";
+
+const shots = [
+  { name: "Préparation sous un escalier", file: "services-renovation.mp4", start: 216, length: 96, focus: "50% 24%" },
+  { name: "Joints apparents au plafond", file: "renovation-joints.mp4", start: 70, length: 84, focus: "50% 35%" },
+  { name: "Plafond à dalles", file: "services-plafond.mp4", start: 181, length: 84, focus: "50% 29%" },
+];
+
+const overlap = 6;
+const timing = linearTiming({ durationInFrames: overlap });
+export const renovationFilmFrames = shots.reduce((frames, shot) => frames + shot.length, 0) - (shots.length - 1) * overlap;
+
+export function InforTravRenovation() {
+  return (
+    <TransitionSeries>
+      {shots.flatMap(({ name, file, start, length, focus }, index) => [
+        ...(index ? [<TransitionSeries.Transition key={`${file}-fade`} presentation={fade()} timing={timing} />] : []),
+        <TransitionSeries.Sequence key={file} name={name} durationInFrames={length}>
+          <Video
+            src={staticFile(file)}
+            trimBefore={start}
+            muted
+            objectFit="cover"
+            style={{ width: "100%", height: "100%", objectPosition: focus }}
+          />
+        </TransitionSeries.Sequence>,
+      ])}
+    </TransitionSeries>
+  );
+}

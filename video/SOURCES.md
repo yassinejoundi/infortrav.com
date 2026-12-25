@@ -93,3 +93,22 @@ npx remotion still video/index.tsx InforTravConstruction public/medias/construct
 ```
 
 Confirmer l’autorisation de diffusion avant la mise en ligne.
+
+## Film de la page Rénovation
+
+`InforTravRenovation` dure 10,5 secondes à 24 i/s en 960 × 720. Les trois plans montrent des surfaces à différents stades de travail. Le montage est muet et sans texte incrusté.
+
+Copier les fichiers sous les noms de travail indiqués dans un dossier local de rendu.
+
+| Nom de travail | Dossier sous `.docs/` | Fichier d’origine |
+| --- | --- | --- |
+| `services-renovation.mp4` | `infortrav assets` | `WhatsApp Video 2026-12-17 at 8.10.27 PM (2).mp4` |
+| `renovation-joints.mp4` | `infortrav assets` | `WhatsApp Video 2026-12-18 at 8.24.24 PM.mp4` |
+| `services-plafond.mp4` | `infortrav assets 2` | `WhatsApp Video 2026-12-25 at 11.09.14 AM.mp4` |
+
+```powershell
+npx remotion render video/index.tsx InforTravRenovation public/medias/renovation-chantier.mp4 --public-dir .docs/remotion-inputs --codec h264 --muted --crf 29
+npx remotion still video/index.tsx InforTravRenovation public/medias/renovation-chantier.webp --public-dir .docs/remotion-inputs --image-format webp --frame 0
+```
+
+Confirmer l’autorisation de diffusion avant la mise en ligne.
