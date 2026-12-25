@@ -1,37 +1,3 @@
-.services-hero {
-  position: relative;
-  isolation: isolate;
-  background: var(--ink);
-  color: var(--canvas);
-  --focus: var(--accent);
-}
-
-.services-hero-copy {
-  display: grid;
-  justify-items: start;
-  align-content: center;
-  gap: 1.25rem;
-  padding-block: clamp(2.25rem, 6vw, 6rem);
-}
-
-.service-portfolio .services-hero-title {
-  max-inline-size: 13ch;
-  font-size: clamp(2.5rem, 6.5vw, 5.5rem);
-  line-height: 1.02;
-}
-.services-hero-title::after {
-  content: "";
-  display: inline-block;
-  inline-size: 0.13em;
-  block-size: 0.13em;
-  margin-inline-start: 0.08em;
-  background: var(--accent);
-}
-.service-portfolio .services-hero-summary { max-inline-size: 37ch; font-size: clamp(1.0625rem, 1.5vw, 1.25rem); }
-.services-hero-copy .portfolio-actions { margin-block-start: 0.5rem; }
-.services-hero .services-hero-image { aspect-ratio: 16 / 9; border-radius: 0; }
-.services-hero-image img { object-position: 50% 40%; }
-
 .services-index { background: var(--surface); border-block-end: 1px solid var(--divider); }
 .services-index ul { display: grid; padding-block: 0.5rem; }
 .services-index li + li { border-block-start: 1px solid var(--divider); }
@@ -107,19 +73,10 @@
 }
 
 @media (min-width: 56rem) {
-  .services-hero { display: grid; }
-  .services-hero-copy { min-block-size: clamp(30rem, 47vw, 42rem); }
-  .services-hero .services-hero-image { position: absolute; inset: 0; z-index: -1; aspect-ratio: auto; }
-  .services-hero-image img { object-position: 50% 39%; }
-  .services-hero-image::after {
-    background: linear-gradient(var(--services-hero-direction, to right), var(--ink), var(--backdrop) 39%, var(--photo-shade) 50%, transparent 85%);
-  }
   .services-building { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
   .services-trade--renovation { padding-block-start: clamp(3rem, 7vw, 6rem); }
   .services-film-inner { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); align-items: center; }
 }
-
-[dir="rtl"] .services-hero { --services-hero-direction: to left; }
 
 @media (prefers-reduced-motion: no-preference) {
   html:has(.services-index) { scroll-behavior: smooth; }
