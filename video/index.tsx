@@ -5,6 +5,7 @@ import { InforTravTechnical } from "./infor-trav-technical";
 import { InforTravServices, servicesFilmFps, servicesFilmFrames } from "./infor-trav-services";
 import { InforTravConstruction, constructionFilmFrames } from "./infor-trav-construction";
 import { InforTravRenovation, renovationFilmFrames } from "./infor-trav-renovation";
+import { InforTravFinishes, finishesFilmFrames } from "./infor-trav-finishes";
 
 function RemotionRoot() {
   return (
@@ -29,6 +30,14 @@ function RemotionRoot() {
         id="InforTravRenovation"
         component={InforTravRenovation}
         durationInFrames={renovationFilmFrames}
+        fps={24}
+        width={960}
+        height={720}
+      />
+      <Composition
+        id="InforTravFinishes"
+        component={InforTravFinishes}
+        durationInFrames={finishesFilmFrames}
         fps={24}
         width={960}
         height={720}

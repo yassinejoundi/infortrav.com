@@ -112,3 +112,22 @@ npx remotion still video/index.tsx InforTravRenovation public/medias/renovation-
 ```
 
 Confirmer l’autorisation de diffusion avant la mise en ligne.
+
+## Film de la page Travaux de finition
+
+`InforTravFinishes` assemble trois plans à 24 i/s en 960 × 720. L’export dure 10,5 secondes, sans texte incrusté ni piste audio.
+
+| Nom de travail | Dossier sous `.docs/` | Fichier d’origine |
+| --- | --- | --- |
+| `finitions.mp4` | `infortrav assets` | `WhatsApp Video 2026-12-19 at 12.18.13 PM.mp4` |
+| `finitions-dalles.mp4` | `infortrav assets 2` | `WhatsApp Video 2026-12-25 at 2.43.06 PM.mp4` |
+| `finitions-terrasse.mp4` | `infortrav assets` | `WhatsApp Video 2026-12-18 at 8.35.50 PM.mp4` |
+
+Copier les sources sous leur nom de travail dans le dossier local de rendu.
+
+```powershell
+npx remotion render video/index.tsx InforTravFinishes public/medias/finitions-chantier.mp4 --public-dir .docs/remotion-inputs --codec h264 --muted --crf 29
+npx remotion still video/index.tsx InforTravFinishes public/medias/finitions-chantier.webp --public-dir .docs/remotion-inputs --image-format webp --frame 0
+```
+
+Confirmer l’autorisation de diffusion avant la mise en ligne.
