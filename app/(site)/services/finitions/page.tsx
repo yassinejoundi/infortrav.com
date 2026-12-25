@@ -1,3 +1,4 @@
+import { FinishesCoordination } from "@/components/services/finitions/coordination";
 import { FinishesFieldwork } from "@/components/services/finitions/fieldwork";
 import { FinishesFilm } from "@/components/services/finitions/film";
 import { FinishesHero, heroPhoto, heroTitle } from "@/components/services/finitions/hero";
@@ -23,6 +24,7 @@ export default function FinishesPage() {
         <FinishesScope />
         <FinishesFieldwork />
         <FinishesFilm />
+        <FinishesCoordination />
         <FinishesQuote />
       </div>
     </ServiceReveal>
