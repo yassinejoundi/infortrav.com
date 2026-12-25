@@ -37,3 +37,9 @@ export const serviceGroups = [
 ] as const;
 
 export type ServiceId = (typeof serviceGroups)[number]["services"][number]["id"];
+
+export const services = [...buildingServices, ...technicalServices];
+
+export function serviceHref(id: ServiceId) {
+  return `${routes.services}/${id}`;
+}

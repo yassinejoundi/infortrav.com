@@ -4,6 +4,7 @@ export const quoteLabel = "Demander un devis";
 
 export const routes = {
   home: "/",
+  services: "/services",
   building: "/construction-renovation",
   technical: "/electricite-climatisation",
   work: "/realisations",
