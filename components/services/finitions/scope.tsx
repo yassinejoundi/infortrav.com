@@ -1,17 +1,26 @@
-import { facadeWork, photos } from "@/lib/work";
-import { DetailScope } from "../detail-scope";
+import { ArrowLeftIcon } from "@phosphor-icons/react/ssr";
+import Link from "next/link";
+import { routes } from "@/lib/site";
 
 export function FinishesScope() {
   return (
-    <DetailScope
-      title="Du support au rendu souhaité"
-      items={[
-        { label: "Les surfaces concernées", text: "Précisez si les travaux touchent les murs intérieurs, la façade ou une autre surface." },
-        { label: "L’état du support", text: "Décrivez la surface actuelle et les zones qui demandent une reprise." },
-        { label: "L’aspect recherché", text: "Indiquez le rendu attendu. Préparez une photo de référence si vous en avez une." },
-      ]}
-      photo={photos.facade}
-      example={{ id: facadeWork.id, label: "Voir la pose des panneaux de façade" }}
-    />
+    <section className="shell finishes-scope" id="intervention" aria-labelledby="finishes-scope-title" tabIndex={-1}>
+      <div>
+        <h2 id="finishes-scope-title">Murs, plafonds et façades</h2>
+        <Link className="text-action finishes-back" href={`${routes.services}#finitions`}>
+          <ArrowLeftIcon size={18} aria-hidden /> Tous les services
+        </Link>
+      </div>
+      <dl data-service-reveal>
+        <div>
+          <dt>À l’intérieur</dt>
+          <dd>Reprise des murs et des plafonds selon leur état et le rendu souhaité dans chaque pièce.</dd>
+        </div>
+        <div>
+          <dt>En façade</dt>
+          <dd>Habillage des surfaces visibles et soin des raccords autour des portes, vitrines et fenêtres.</dd>
+        </div>
+      </dl>
+    </section>
   );
 }
