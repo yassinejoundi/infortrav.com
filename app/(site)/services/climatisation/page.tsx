@@ -2,6 +2,7 @@ import { CoolingFieldwork } from "@/components/services/climatisation/fieldwork"
 import { CoolingFilm } from "@/components/services/climatisation/film";
 import { CoolingHero, heroPhoto, heroTitle } from "@/components/services/climatisation/hero";
 import { CoolingPlacement } from "@/components/services/climatisation/placement";
+import { CoolingPreparation } from "@/components/services/climatisation/preparation";
 import { CoolingQuote } from "@/components/services/climatisation/quote";
 import { CoolingScope } from "@/components/services/climatisation/scope";
 import { ServiceReveal } from "@/components/services/reveal";
@@ -23,6 +24,7 @@ export default function CoolingPage() {
       <CoolingFieldwork />
       <CoolingFilm />
       <CoolingPlacement />
+      <CoolingPreparation />
       <CoolingQuote />
     </ServiceReveal>
   );
