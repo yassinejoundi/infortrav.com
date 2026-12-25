@@ -7,7 +7,7 @@ import { serviceHref } from "@/lib/services";
 
 export const metadata = serviceMetadata(
   heroTitle,
-  "Installation de climatisation pour logements et locaux professionnels. Décrivez les pièces à équiper pour demander un devis à INFOR TRAV.",
+  "INFOR TRAV installe la climatisation en neuf et en rénovation. Découvrez les installations et demandez un devis pour votre logement ou local professionnel.",
   serviceHref("climatisation"),
   heroPhoto,
 );

@@ -1,0 +1,42 @@
+.hero {
+  --focus: var(--accent);
+  --cooling-shade-direction: to right;
+}
+
+:global([dir="rtl"]) .hero { --cooling-shade-direction: to left; }
+
+.hero :global(.service-intro) {
+  display: grid;
+  justify-items: start;
+  align-content: center;
+  padding-block: clamp(2rem, 6.5vw, 6rem);
+}
+
+.hero :global(.service-intro) h1 {
+  max-inline-size: 100%;
+  font-size: clamp(2rem, 1.125rem + 5vw, 5.25rem);
+  letter-spacing: -0.045em;
+  text-wrap: wrap;
+  margin-block: 1.25rem;
+}
+
+.hero :global(.trade-label) { color: var(--surface); }
+.hero :global(.trade-label)::before { flex: none; }
+.hero :global(.service-image) { background: var(--ink); }
+.media img { object-position: 55% 57%; }
+
+@media (min-width: 50rem) {
+  .hero :global(.service-intro) { min-block-size: clamp(28rem, 38vw, 36rem); }
+
+  .media {
+    position: absolute;
+    z-index: -1;
+    inset-block: 0;
+    inset-inline: 27% 0;
+  }
+
+  .hero .media :global(.service-image)::after {
+    background: linear-gradient(var(--cooling-shade-direction), var(--ink), var(--backdrop) 22%, transparent 68%);
+    box-shadow: none;
+  }
+}
