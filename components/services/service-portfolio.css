@@ -30,7 +30,7 @@
   gap: 0.5rem 1.5rem;
 }
 
-.portfolio-actions svg, .catalogue-index svg { flex: none; }
+.portfolio-actions svg { flex: none; }
 .service-portfolio .text-action { text-decoration-color: currentColor; }
 
 .portfolio-hero {
@@ -44,55 +44,12 @@
 .portfolio-hero-copy { display: grid; justify-items: start; gap: 1.25rem; }
 .portfolio-hero-copy p { max-inline-size: 40ch; font-size: clamp(1.0625rem, 1.4vw, 1.25rem); }
 .portfolio-hero .project-photo { aspect-ratio: 4 / 3; }
-.catalogue-hero img { object-position: 50% 40%; }
 .portfolio-hero-photo figcaption { margin-block-start: 0.75rem; }
 
-.catalogue-index { scroll-margin-block-start: 0.75rem; }
-.catalogue-index ul { border-block: 1px solid var(--divider); }
-.catalogue-index a {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-block-size: 3rem;
-  padding-block: 0.5rem;
-  font-weight: 600;
-  transition: color 160ms ease-out;
-}
-.catalogue-index li + li { border-block-start: 1px solid var(--divider); }
-.catalogue-index svg { color: var(--orange-ink); }
-
-.catalogue-trade {
-  padding-block: var(--section-space);
-  scroll-margin-block-start: 0.75rem;
-}
-.catalogue-trade-inner, .detail-scope-inner { display: grid; gap: var(--portfolio-gap); }
-.catalogue-trade-copy { display: grid; align-content: center; justify-items: start; gap: 1rem; }
-.catalogue-trade-copy p { max-inline-size: 43ch; font-size: 1.0625rem; }
-.catalogue-trade .text-action { margin-block-start: 0.25rem; }
-.catalogue-trade--construction .project-photo img { object-position: 50% 56%; }
-.catalogue-trade--renovation, .portfolio-close { background: var(--ink); color: var(--canvas); --focus: var(--accent); }
-.catalogue-trade--renovation .project-photo img { object-position: 50% 16%; }
+.detail-scope-inner { display: grid; gap: var(--portfolio-gap); }
+.portfolio-close { background: var(--ink); color: var(--canvas); --focus: var(--accent); }
 .service-portfolio .dark-section :is(p, figcaption) { color: var(--on-dark); }
 .service-portfolio .dark-section .text-action { color: var(--canvas); }
-.catalogue-trade--finitions .project-photo { aspect-ratio: 16 / 9; }
-.catalogue-technical {
-  display: grid;
-  padding-block-end: var(--section-space);
-  gap: 2.5rem;
-}
-.catalogue-technical .catalogue-trade { padding-block: 1.5rem 0; border-block-start: 1px solid var(--divider); }
-.catalogue-technical .project-photo { aspect-ratio: 16 / 9; }
-.catalogue-trade--electricite .project-photo img { object-position: 50% 38%; }
-.catalogue-trade--climatisation .project-photo img { object-position: 50% 62%; }
-
-.portfolio-coordination {
-  border-block-start: 1px solid var(--divider);
-  padding-block: var(--section-space);
-  display: grid;
-  gap: 1.5rem var(--portfolio-gap);
-}
-.portfolio-coordination ul { display: grid; gap: 1rem; }
-.portfolio-coordination li { display: grid; justify-items: start; gap: 0.25rem; }
 
 .portfolio-close .shell { padding-block: var(--section-space); display: grid; gap: 1.5rem var(--portfolio-gap); }
 .portfolio-close-copy { display: grid; justify-items: start; gap: 1rem; }
@@ -120,30 +77,15 @@
 
 @media (min-width: 48rem) {
   .detail-scope-copy:only-child dl { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+  .portfolio-close .shell { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
 }
 
 @media (hover: hover) {
-  .catalogue-index a:hover { color: var(--orange-ink); }
   .service-portfolio .dark-section .text-action:hover { color: var(--accent); }
-}
-
-@media (min-width: 48rem) {
-  .catalogue-index ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  .catalogue-index li + li { border-block-start: 0; border-inline-start: 1px solid var(--divider); }
-  .catalogue-index a { justify-content: space-between; min-block-size: 3.75rem; padding-inline: clamp(0.5rem, 1.5vw, 1.5rem); }
-  .catalogue-technical { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--portfolio-gap); }
-  .portfolio-coordination, .portfolio-close .shell { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
-  .catalogue-trade--finitions .catalogue-trade-copy { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--portfolio-gap); }
-  .catalogue-trade--finitions .catalogue-trade-copy .text-action { grid-column: 2; }
-  .catalogue-trade--finitions .project-photo { aspect-ratio: 2.6; }
 }
 
 @media (min-width: 56rem) {
   .portfolio-hero { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
-  .catalogue-hero .portfolio-hero-copy { padding-block-end: 2rem; }
-  .catalogue-trade--construction .catalogue-trade-inner { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
-  .catalogue-trade--renovation .catalogue-trade-inner { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
-  .catalogue-trade--renovation .project-photo { aspect-ratio: 1.3; }
   .portfolio-close .portfolio-actions { justify-self: end; align-self: center; }
   .detail-hero .portfolio-hero-copy { padding-block-end: 2rem; }
   .detail-scope-inner:has(.detail-scope-media) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
