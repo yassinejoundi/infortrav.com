@@ -1,20 +1,18 @@
-import { buildingServices } from "@/lib/services";
 import { photos } from "@/lib/work";
-import { DetailHero } from "../detail-hero";
-
-const service = buildingServices[0];
+import { FeaturedServiceHero } from "../featured-service-hero";
 
 export const heroTitle = "Construction neuve";
 export const heroPhoto = photos.building;
 
 export function ConstructionHero() {
   return (
-    <DetailHero
-      service={service.id}
+    <FeaturedServiceHero
+      id="detail-title"
+      service="construction"
       title={heroTitle}
-      summary="Pour un logement ou un local professionnel, décrivez le bâtiment à construire et les travaux à engager."
+      summary="Construisez votre logement ou votre local professionnel avec INFOR TRAV, des fondations aux murs du bâtiment."
       photo={heroPhoto}
-      caption={heroPhoto.caption}
+      sectionLink={{ href: "#intervention", label: "Préparer la construction" }}
     />
   );
 }

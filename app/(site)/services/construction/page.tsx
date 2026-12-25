@@ -4,6 +4,7 @@ import { ConstructionScope } from "@/components/services/construction/scope";
 import { ServiceReveal } from "@/components/services/reveal";
 import { serviceMetadata } from "@/lib/service-metadata";
 import { serviceHref } from "@/lib/services";
+import "@/components/services/construction/construction.css";
 
 export const metadata = serviceMetadata(
   heroTitle,
@@ -15,9 +16,11 @@ export const metadata = serviceMetadata(
 export default function ConstructionPage() {
   return (
     <ServiceReveal>
-      <ConstructionHero />
-      <ConstructionScope />
-      <ConstructionQuote />
+      <div className="construction-page">
+        <ConstructionHero />
+        <ConstructionScope />
+        <ConstructionQuote />
+      </div>
     </ServiceReveal>
   );
 }

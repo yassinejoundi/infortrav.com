@@ -60,7 +60,6 @@
 .detail-return svg { flex: none; }
 .detail-hero { padding-block: clamp(1.5rem, 4vw, 3.5rem) clamp(2rem, 5vw, 4rem); }
 .detail-hero h1 { max-inline-size: 12ch; }
-.detail-opening--construction .project-photo img { object-position: 50% 38%; }
 .detail-opening--renovation { background: var(--surface); }
 .detail-opening--renovation .project-photo img { object-position: 50% 16%; }
 .detail-opening--finitions .project-photo img { object-position: 50% 34%; }

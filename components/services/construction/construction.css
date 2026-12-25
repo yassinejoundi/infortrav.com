@@ -1,0 +1,79 @@
+.construction-page { --services-hero-position: 50% 47%; }
+.construction-scope { scroll-margin-block-start: 0.75rem; }
+
+.construction-scope, .construction-fieldwork, .construction-film, .construction-preparation,
+.construction-questions { padding-block: var(--section-space); }
+
+.construction-scope, .construction-film-inner, .construction-questions-inner {
+  display: grid;
+  gap: var(--portfolio-gap);
+}
+
+.construction-scope h2, .construction-questions h2 { max-inline-size: 18ch; }
+.construction-back { margin-block-start: 1rem; }
+.construction-back svg, .construction-questions svg { flex: none; }
+
+.construction-scope dl, .construction-preparation dl { display: grid; gap: 1.5rem; }
+.construction-scope dt, .construction-preparation dt { font-size: 1.25rem; font-weight: 650; }
+.construction-scope dd, .construction-preparation dd { margin-block-start: 0.375rem; max-inline-size: 62ch; color: var(--muted); }
+
+.construction-fieldwork { background: var(--surface); }
+.construction-fieldwork header { display: grid; gap: 0.75rem; margin-block-end: 1.75rem; }
+.construction-fieldwork header p { max-inline-size: 60ch; }
+.construction-views { display: grid; gap: var(--portfolio-gap); }
+.construction-views .project-photo { aspect-ratio: 4 / 3; }
+.construction-views figure:first-child img { object-position: 50% 55%; }
+.construction-fieldwork .text-action { margin-block-start: 1rem; }
+
+.construction-film { background: var(--ink); color: var(--canvas); --focus: var(--accent); }
+.construction-film-copy { display: grid; align-content: center; gap: 1rem; }
+.construction-film-copy p { max-inline-size: 40ch; }
+.construction-film video {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-image);
+  background: var(--ink);
+}
+
+.construction-preparation h2 { max-inline-size: 22ch; margin-block-end: 1.75rem; }
+.construction-preparation dl > div { border-block-start: 1px solid var(--divider); padding-block-start: 0.875rem; }
+
+.construction-questions { background: var(--surface); }
+.construction-questions details { border-block-end: 1px solid var(--divider); }
+.construction-questions summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-block-size: 3.5rem;
+  padding-block: 0.75rem;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 650;
+}
+.construction-questions summary::-webkit-details-marker { display: none; }
+.construction-questions details > p { padding-block: 0.25rem 1rem; }
+.construction-questions details[open] summary svg { rotate: 45deg; }
+
+@media (hover: hover) {
+  .construction-questions summary:hover { color: var(--orange-ink); }
+}
+
+@media (min-width: 48rem) {
+  .construction-scope, .construction-questions-inner { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .construction-views { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; }
+  .construction-preparation dl { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--portfolio-gap); }
+}
+
+@media (min-width: 56rem) {
+  .construction-film-inner { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); align-items: center; }
+}
+
+[dir="rtl"] .construction-back svg { scale: -1 1; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.construction-page) { scroll-behavior: smooth; }
+  .construction-questions summary svg { transition: rotate 150ms ease-out; }
+}
