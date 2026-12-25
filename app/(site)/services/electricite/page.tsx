@@ -7,7 +7,7 @@ import { serviceHref } from "@/lib/services";
 
 export const metadata = serviceMetadata(
   heroTitle,
-  "Installations électriques pour logements et locaux professionnels. Préparez vos besoins en prises, éclairages et alimentation avant de demander un devis.",
+  "INFOR TRAV réalise vos installations électriques en neuf et en rénovation. Découvrez les travaux et demandez un devis pour votre logement ou local professionnel.",
   serviceHref("electricite"),
   heroPhoto,
 );
