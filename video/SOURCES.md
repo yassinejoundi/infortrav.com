@@ -131,3 +131,16 @@ npx remotion still video/index.tsx InforTravFinishes public/medias/finitions-cha
 ```
 
 Confirmer l’autorisation de diffusion avant la mise en ligne.
+
+## Film de la page Électricité
+
+`InforTravElectricity` monte trois extraits du même chantier en 960 × 720, à 24 i/s, pour une durée de 10,5 secondes. Le film est muet et sans texte incrusté.
+
+Copier `WhatsApp Video 2026-12-17 at 8.10.29 PM.mp4` du dossier `.docs/infortrav assets/` sous le nom `.docs/remotion-inputs/electricite.mp4`.
+
+```powershell
+npx remotion render video/index.tsx InforTravElectricity public/medias/electricite-chantier.mp4 --public-dir .docs/remotion-inputs --codec h264 --muted --crf 29
+npx remotion still video/index.tsx InforTravElectricity public/medias/electricite-chantier.webp --public-dir .docs/remotion-inputs --image-format webp --frame 175
+```
+
+Confirmer l’autorisation de diffusion des plans et des personnes reconnaissables avant la mise en ligne.
