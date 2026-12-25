@@ -1,10 +1,9 @@
-import { buildingServices } from "@/lib/services";
 import { PortfolioClose } from "../portfolio-close";
 
 export function ConstructionQuote() {
   return (
-    <PortfolioClose service={buildingServices[0].id} title="Demandez un devis de construction">
-      Indiquez la ville du chantier, la surface prévue et les travaux à chiffrer. Une estimation de la surface suffit pour décrire le projet.
+    <PortfolioClose service="construction" title="Demandez un devis de construction">
+      Décrivez le bâtiment, le lieu du chantier et les travaux à chiffrer. Le formulaire s’ouvre avec « Construction » déjà sélectionné.
     </PortfolioClose>
   );
 }
