@@ -32,7 +32,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   preconnect("https://res.cloudinary.com", { crossOrigin: "anonymous" });
 
   return (
-    <html lang="fr" className={instrumentSans.variable} suppressHydrationWarning>
+    <html lang="fr" className={instrumentSans.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
       <body>
         <Script id="motion-ready" strategy="beforeInteractive">
           {`document.documentElement.classList.add("motion-ready");`}

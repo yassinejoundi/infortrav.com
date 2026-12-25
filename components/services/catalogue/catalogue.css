@@ -1,0 +1,126 @@
+.services-hero {
+  position: relative;
+  isolation: isolate;
+  background: var(--ink);
+  color: var(--canvas);
+  --focus: var(--accent);
+}
+
+.services-hero-copy {
+  display: grid;
+  justify-items: start;
+  align-content: center;
+  gap: 1.25rem;
+  padding-block: clamp(2.25rem, 6vw, 6rem);
+}
+
+.service-portfolio .services-hero-title {
+  max-inline-size: 13ch;
+  font-size: clamp(2.5rem, 6.5vw, 5.5rem);
+  line-height: 1.02;
+}
+.services-hero-title::after {
+  content: "";
+  display: inline-block;
+  inline-size: 0.13em;
+  block-size: 0.13em;
+  margin-inline-start: 0.08em;
+  background: var(--accent);
+}
+.service-portfolio .services-hero-summary { max-inline-size: 37ch; font-size: clamp(1.0625rem, 1.5vw, 1.25rem); }
+.services-hero-copy .portfolio-actions { margin-block-start: 0.5rem; }
+.services-hero .services-hero-image { aspect-ratio: 16 / 9; border-radius: 0; }
+.services-hero-image img { object-position: 50% 40%; }
+
+.services-index { background: var(--surface); border-block-end: 1px solid var(--divider); }
+.services-index ul { display: grid; padding-block: 0.5rem; }
+.services-index li + li { border-block-start: 1px solid var(--divider); }
+.services-index a {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-block-size: 3rem;
+  padding-block: 0.5rem;
+  font-weight: 650;
+  transition: color 160ms ease-out;
+}
+.services-index svg { flex: none; color: var(--orange-ink); }
+
+.services-building, .services-installations {
+  display: grid;
+  gap: clamp(2.75rem, 6vw, 6rem);
+  padding-block: var(--section-space);
+}
+
+.services-trade { min-inline-size: 0; scroll-margin-block-start: 0.75rem; }
+.services-trade-inner { display: grid; gap: clamp(1.25rem, 3vw, 2rem); }
+.services-trade-heading, .services-trade-description { display: grid; justify-items: start; gap: 0.625rem; }
+.services-trade-description p { max-inline-size: 48ch; font-size: 1.0625rem; }
+.services-trade--construction .project-photo { aspect-ratio: 4 / 3; }
+.services-trade--renovation .project-photo { aspect-ratio: 6 / 5; }
+.services-trade--renovation .project-photo img { object-position: 50% 16%; }
+.services-trade--finitions {
+  padding-block: var(--section-space);
+  background: var(--ink);
+  color: var(--canvas);
+  --focus: var(--accent);
+}
+.services-trade--finitions .project-photo { aspect-ratio: 16 / 10; }
+.services-trade--electricite .project-photo img { object-position: 50% 40%; }
+.services-trade--climatisation .project-photo img { object-position: 50% 63%; }
+
+.services-film { background: var(--surface); }
+.services-film-inner, .services-coordination, .services-preparation-inner { display: grid; gap: var(--portfolio-gap); padding-block: var(--section-space); }
+.services-film-copy { display: grid; align-content: center; justify-items: start; gap: 1rem; }
+.services-film-copy p { max-inline-size: 40ch; }
+.services-film-video {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-image);
+  background: var(--ink);
+}
+
+.services-coordination h2 { max-inline-size: 19ch; }
+.services-coordination p { margin-block-end: 0.875rem; font-size: 1.125rem; }
+.services-preparation { border-block-start: 1px solid var(--divider); }
+.services-preparation dl { display: grid; gap: 1.5rem; }
+.services-preparation dt { font-size: 1.25rem; font-weight: 650; }
+.services-preparation dd { margin-block-start: 0.375rem; color: var(--muted); }
+
+@media (hover: hover) {
+  .services-index a:hover { color: var(--orange-ink); }
+}
+
+@media (min-width: 48rem) {
+  .services-index ul { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.5rem; }
+  .services-index li + li { border-block-start: 0; }
+  .services-index a { min-block-size: 3.75rem; }
+  .services-installations { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .services-installations .services-trade-inner { block-size: 100%; grid-template-rows: 1fr auto; }
+  .services-installations .services-trade-description { align-content: start; }
+  .services-trade--finitions .services-trade-heading,
+  .services-coordination { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--portfolio-gap); }
+  .services-trade--finitions .project-photo { aspect-ratio: 2.6; }
+  .services-preparation dl { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--portfolio-gap); }
+}
+
+@media (min-width: 56rem) {
+  .services-hero { display: grid; }
+  .services-hero-copy { min-block-size: clamp(30rem, 47vw, 42rem); }
+  .services-hero .services-hero-image { position: absolute; inset: 0; z-index: -1; aspect-ratio: auto; }
+  .services-hero-image img { object-position: 50% 39%; }
+  .services-hero-image::after {
+    background: linear-gradient(var(--services-hero-direction, to right), var(--ink), var(--backdrop) 39%, var(--photo-shade) 50%, transparent 85%);
+  }
+  .services-building { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .services-trade--renovation { padding-block-start: clamp(3rem, 7vw, 6rem); }
+  .services-film-inner { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); align-items: center; }
+}
+
+[dir="rtl"] .services-hero { --services-hero-direction: to left; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.services-index) { scroll-behavior: smooth; }
+}
