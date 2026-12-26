@@ -5,7 +5,6 @@ import { ConstructionPreparation } from "@/components/services/construction/prep
 import { ConstructionQuestions } from "@/components/services/construction/questions";
 import { ConstructionQuote } from "@/components/services/construction/quote";
 import { ConstructionScope } from "@/components/services/construction/scope";
-import { ServiceReveal } from "@/components/services/reveal";
 import { serviceMetadata } from "@/lib/service-metadata";
 import { serviceHref } from "@/lib/services";
 import "@/components/services/construction/construction.css";
@@ -19,16 +18,14 @@ export const metadata = serviceMetadata(
 
 export default function ConstructionPage() {
   return (
-    <ServiceReveal>
-      <div className="construction-page">
-        <ConstructionHero />
-        <ConstructionScope />
-        <ConstructionFieldwork />
-        <ConstructionFilm />
-        <ConstructionPreparation />
-        <ConstructionQuestions />
-        <ConstructionQuote />
-      </div>
-    </ServiceReveal>
+    <article className="service-portfolio construction-page">
+      <ConstructionHero />
+      <ConstructionScope />
+      <ConstructionFieldwork />
+      <ConstructionFilm />
+      <ConstructionPreparation />
+      <ConstructionQuestions />
+      <ConstructionQuote />
+    </article>
   );
 }
