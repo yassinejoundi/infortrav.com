@@ -1,19 +1,30 @@
 import { FaqDisclosure } from "@/components/site/faq-disclosure";
+import styles from "./preparation.module.css";
 
 const questions = [
-  { question: "Et si je ne connais pas la surface exacte ?", answer: "Indiquez les dimensions approximatives ou joignez un plan, si vous en avez un. Précisez la hauteur sous plafond si elle varie d’une pièce à l’autre." },
-  { question: "Que faut-il signaler pour un local professionnel ?", answer: "Indiquez les horaires d’occupation, le nombre habituel de personnes et les zones qui doivent rester accessibles pendant les travaux." },
-  { question: "Quelles photos peuvent aider ?", answer: "Prenez une vue d’ensemble de chaque pièce concernée, puis du mur ou du plafond envisagé et de l’espace extérieur disponible." },
+  {
+    question: "Faut-il connaître les surfaces exactes ?",
+    answer: "Non. Une estimation aide à présenter les pièces. Vous pouvez préciser que les dimensions restent à confirmer.",
+  },
+  {
+    question: "Que préciser pour plusieurs pièces ?",
+    answer: "Listez chaque espace, son usage et les moments où il est occupé. Mentionnez les pièces utilisées en même temps.",
+  },
+  {
+    question: "Et si l’emplacement extérieur reste à définir ?",
+    answer: "Indiquez les possibilités, comme une terrasse, une cour ou une toiture, ainsi que les contraintes d’accès.",
+  },
 ];
 
 export function CoolingPreparation() {
   return (
-    <section className="bg-(--surface) py-(--section-space)" aria-labelledby="cooling-preparation-title">
-      <div className="shell quote-faq">
-        <div data-service-reveal>
-          <h2 id="cooling-preparation-title" className="max-w-[15ch]">Préparer votre devis</h2>
+    <section className={styles.section} aria-labelledby="cooling-preparation-title">
+      <div className={`shell ${styles.inner}`}>
+        <div className={styles.intro}>
+          <h2 id="cooling-preparation-title">Préparer votre demande</h2>
+          <p>Quelques repères sur les pièces et les accès aident à décrire votre projet, même sans plan détaillé.</p>
         </div>
-        <div>
+        <div className={styles.questions}>
           {questions.map(({ question, answer }) => (
             <FaqDisclosure key={question} question={question} answer={answer} />
           ))}
