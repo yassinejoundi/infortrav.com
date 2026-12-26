@@ -1,5 +1,10 @@
 .renovation-page { --services-hero-position: 50% 50%; }
-.renovation-scope { scroll-margin-block-start: 0.75rem; }
+.renovation-scope {
+  display: grid;
+  align-items: start;
+  gap: var(--portfolio-gap);
+  scroll-margin-block-start: 0.75rem;
+}
 
 .renovation-scope, .renovation-fieldwork, .renovation-film, .renovation-access,
 .renovation-preparation { padding-block: var(--section-space); }
@@ -14,10 +19,16 @@
 }
 .renovation-back svg, .renovation-fieldwork svg { flex: none; }
 
-.renovation-choices, .renovation-preparation dl { display: grid; gap: 1.5rem var(--portfolio-gap); }
-.renovation-choices > div { border-block-start: 1px solid var(--divider); padding-block-start: 1rem; }
-.renovation-choices dt { font-size: clamp(1.25rem, 2vw, 1.75rem); font-weight: 650; }
-.renovation-choices dd, .renovation-preparation dd { max-inline-size: 53ch; margin-block-start: 0.375rem; color: var(--muted); }
+.renovation-scope-intro { display: grid; align-content: start; justify-items: start; gap: 1rem; }
+.renovation-scope-intro h2 { max-inline-size: 15ch; }
+.renovation-scope-intro > p:not(.trade-label) { max-inline-size: 42ch; color: var(--muted); }
+.renovation-back svg, .renovation-fieldwork svg { flex: none; }
+.renovation-choices { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.renovation-choice { border-block-start: 1px solid var(--divider); }
+.renovation-choice-content { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: 0.75rem; padding-block: 1.125rem; }
+.renovation-choice-number { padding-block-start: 0.2rem; color: var(--orange-ink); font-size: 0.8125rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+.renovation-choice h3 { font-size: clamp(1.25rem, 2vw, 1.75rem); font-weight: 600; letter-spacing: -0.025em; }
+.renovation-choice p { max-inline-size: 48ch; margin-block-start: 0.375rem; color: var(--muted); }
 
 .renovation-fieldwork { background: var(--surface); }
 .renovation-fieldwork-inner, .renovation-access { display: grid; align-items: start; gap: var(--portfolio-gap); }
@@ -49,7 +60,7 @@
 .renovation-preparation dt { font-size: 1.25rem; font-weight: 650; }
 
 @media (min-width: 48rem) {
-  .renovation-choices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .renovation-scope { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
   .renovation-access, .renovation-film-header { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
   .renovation-preparation dl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
