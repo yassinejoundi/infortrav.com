@@ -4,7 +4,6 @@ import { FinishesHero, heroPhoto, heroTitle } from "@/components/services/finiti
 import { FinishesPlanning } from "@/components/services/finitions/planning";
 import { FinishesQuote } from "@/components/services/finitions/quote";
 import { FinishesScope } from "@/components/services/finitions/scope";
-import { ServiceReveal } from "@/components/services/reveal";
 import { serviceMetadata } from "@/lib/service-metadata";
 import { serviceHref } from "@/lib/services";
 import "@/components/services/finitions/finitions.css";
@@ -18,15 +17,13 @@ export const metadata = serviceMetadata(
 
 export default function FinishesPage() {
   return (
-    <ServiceReveal>
-      <div className="finishes-page">
-        <FinishesHero />
-        <FinishesScope />
-        <FinishesFieldwork />
-        <FinishesFilm />
-        <FinishesPlanning />
-        <FinishesQuote />
-      </div>
-    </ServiceReveal>
+    <article className="service-portfolio finishes-page">
+      <FinishesHero />
+      <FinishesScope />
+      <FinishesFieldwork />
+      <FinishesFilm />
+      <FinishesPlanning />
+      <FinishesQuote />
+    </article>
   );
 }
