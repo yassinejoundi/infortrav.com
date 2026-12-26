@@ -12,6 +12,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .motion-ready [data-scroll-reveal] {
-    opacity: 0;
+    opacity: 1;
+    transform: none;
   }
 }
