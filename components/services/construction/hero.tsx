@@ -1,18 +1,27 @@
 import { photos } from "@/lib/work";
 import { FeaturedServiceHero } from "../featured-service-hero";
+import { SectionReveal } from "../catalogue/section-reveal";
 
 export const heroTitle = "Construction neuve";
 export const heroPhoto = photos.building;
+const heroIllustration = {
+  src: "/medias/construction-hero-generated.webp",
+  alt: "Illustration d’un chantier de construction avec fondations en béton et armatures métalliques",
+};
 
 export function ConstructionHero() {
   return (
-    <FeaturedServiceHero
-      id="detail-title"
-      service="construction"
-      title={heroTitle}
-      summary="Construisez votre logement ou votre local professionnel avec INFOR TRAV, des fondations aux murs du bâtiment."
-      photo={heroPhoto}
-      sectionLink={{ href: "#intervention", label: "Préparer la construction" }}
-    />
+    <SectionReveal direction="left" kind="media" className="construction-hero-reveal">
+      <FeaturedServiceHero
+        id="detail-title"
+        tradeLabel="Construction"
+        service="construction"
+        title={heroTitle}
+        summary="Vous préparez un logement ou un local professionnel ? Décrivez le bâtiment, le terrain et l’avancement du projet."
+        photo={heroIllustration}
+        sectionLink={{ href: "#intervention", label: "Préparer la construction" }}
+        localImage
+      />
+    </SectionReveal>
   );
 }
