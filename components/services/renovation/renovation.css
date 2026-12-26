@@ -6,7 +6,7 @@
   scroll-margin-block-start: 0.75rem;
 }
 
-.renovation-scope, .renovation-fieldwork, .renovation-film, .renovation-access,
+.renovation-scope, .renovation-fieldwork, .renovation-film,
 .renovation-preparation { padding-block: var(--section-space); }
 
 .renovation-scope-intro { display: grid; align-content: start; justify-items: start; gap: 1rem; }
@@ -21,9 +21,9 @@
 .renovation-choice p { max-inline-size: 48ch; margin-block-start: 0.375rem; color: var(--muted); }
 
 .renovation-fieldwork { background: var(--surface); }
-.renovation-fieldwork-inner, .renovation-access { display: grid; align-items: start; gap: var(--portfolio-gap); }
+.renovation-fieldwork-inner { display: grid; align-items: start; gap: var(--portfolio-gap); }
 .renovation-fieldwork-copy { display: grid; align-content: center; justify-items: start; gap: 1rem; }
-.renovation-fieldwork-copy p, .renovation-access-copy p { max-inline-size: 50ch; }
+.renovation-fieldwork-copy p { max-inline-size: 50ch; }
 .renovation-fieldwork .project-photo { aspect-ratio: 4 / 3; }
 .renovation-fieldwork .project-photo img { object-position: 50% 43%; }
 
@@ -43,19 +43,21 @@
 }
 .renovation-film figcaption { margin-block-start: 0.75rem; color: var(--on-dark); font-size: 0.875rem; }
 
-.renovation-access h2 { max-inline-size: 18ch; }
-.renovation-access-copy ul { margin-block-start: 1rem; padding-inline-start: 1.3rem; list-style: disc; }
-.renovation-access-copy li + li { margin-block-start: 0.5rem; }
-.renovation-access-copy li::marker { color: var(--orange-ink); }
-
 .renovation-preparation { background: var(--surface); }
-.renovation-preparation h2 { margin-block-end: clamp(1.5rem, 4vw, 3rem); }
-.renovation-preparation dt { font-size: 1.25rem; font-weight: 650; }
+.renovation-preparation-inner { display: grid; align-items: start; gap: var(--portfolio-gap); }
+.renovation-preparation-copy { display: grid; align-content: start; gap: 1rem; }
+.renovation-preparation-copy h2 { max-inline-size: 14ch; }
+.renovation-preparation-copy > p:last-child { max-inline-size: 42ch; color: var(--muted); }
+.renovation-preparation-list { display: grid; min-inline-size: 0; margin: 0; padding: 0; list-style: none; }
+.renovation-preparation-item { border-block-start: 1px solid var(--divider); }
+.renovation-preparation-item > div { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: 0.75rem; padding-block: 1.125rem; }
+.renovation-preparation-number { padding-block-start: 0.2rem; color: var(--orange-ink); font-size: 0.8125rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+.renovation-preparation-item h3 { font-size: 1.25rem; font-weight: 600; }
+.renovation-preparation-item p { max-inline-size: 48ch; margin-block-start: 0.375rem; color: var(--muted); }
 
 @media (min-width: 48rem) {
   .renovation-scope { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
-  .renovation-access { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
-  .renovation-preparation dl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .renovation-preparation-inner { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
 }
 
 @media (min-width: 56rem) {
