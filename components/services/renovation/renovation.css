@@ -9,16 +9,6 @@
 .renovation-scope, .renovation-fieldwork, .renovation-film, .renovation-access,
 .renovation-preparation { padding-block: var(--section-space); }
 
-.renovation-scope-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.5rem 2rem;
-  margin-block-end: clamp(1.5rem, 4vw, 3.5rem);
-}
-.renovation-back svg, .renovation-fieldwork svg { flex: none; }
-
 .renovation-scope-intro { display: grid; align-content: start; justify-items: start; gap: 1rem; }
 .renovation-scope-intro h2 { max-inline-size: 15ch; }
 .renovation-scope-intro > p:not(.trade-label) { max-inline-size: 42ch; color: var(--muted); }
@@ -38,8 +28,10 @@
 .renovation-fieldwork .project-photo img { object-position: 50% 43%; }
 
 .renovation-film { background: var(--ink); color: var(--canvas); --focus: var(--accent); }
-.renovation-film-header { display: grid; align-items: end; gap: 1rem var(--portfolio-gap); margin-block-end: 1.75rem; }
-.renovation-film-header p { max-inline-size: 49ch; }
+.renovation-film-inner { display: grid; align-items: center; gap: var(--portfolio-gap); }
+.renovation-film-copy { display: grid; align-content: center; gap: 1rem; }
+.renovation-film-copy > p:last-child { max-inline-size: 42ch; color: var(--on-dark); }
+.renovation-film figure { margin: 0; }
 .renovation-film video {
   display: block;
   inline-size: 100%;
@@ -49,6 +41,7 @@
   border-radius: var(--radius-image);
   background: var(--ink);
 }
+.renovation-film figcaption { margin-block-start: 0.75rem; color: var(--on-dark); font-size: 0.875rem; }
 
 .renovation-access h2 { max-inline-size: 18ch; }
 .renovation-access-copy ul { margin-block-start: 1rem; padding-inline-start: 1.3rem; list-style: disc; }
@@ -61,7 +54,7 @@
 
 @media (min-width: 48rem) {
   .renovation-scope { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
-  .renovation-access, .renovation-film-header { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .renovation-access { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
   .renovation-preparation dl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
@@ -72,7 +65,8 @@
     box-shadow: none;
   }
   .renovation-fieldwork-inner { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); align-items: center; }
-  .renovation-film video { margin-inline: auto; }
+  .renovation-film-inner { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+  .renovation-film video { max-inline-size: none; }
 }
 
 [dir="rtl"] .renovation-back svg { scale: -1 1; }
