@@ -1,23 +1,28 @@
 import { PlusIcon } from "@phosphor-icons/react/ssr";
-import Link from "next/link";
-import { routes } from "@/lib/site";
+import { SectionReveal } from "../catalogue/section-reveal";
 
 export function ConstructionQuestions() {
   return (
     <section className="construction-questions" aria-labelledby="construction-questions-title">
-      <div className="shell construction-questions-inner" data-service-reveal>
-        <h2 id="construction-questions-title">Questions sur votre chantier</h2>
-        <div>
+      <div className="shell construction-questions-inner">
+        <SectionReveal className="construction-questions-copy" direction="left">
+          <p className="trade-label">Avant de demander un devis</p>
+          <h2 id="construction-questions-title">Questions sur votre chantier</h2>
+        </SectionReveal>
+        <SectionReveal className="construction-questions-list" direction="right">
           <details>
-            <summary>Le chantier a déjà commencé. Que faut-il préciser&nbsp;? <PlusIcon size={20} aria-hidden /></summary>
-            <p>Indiquez les travaux déjà réalisés, ceux qui restent à faire et les documents dont vous disposez.</p>
+            <summary><span>Les plans sont-ils indispensables&nbsp;?</span><PlusIcon size={20} aria-hidden="true" /></summary>
+            <p>Si vous n’en avez pas, indiquez une surface approximative, le nombre de niveaux et l’usage prévu.</p>
           </details>
           <details>
-            <summary>Comment signaler les finitions et les installations&nbsp;? <PlusIcon size={20} aria-hidden /></summary>
-            <p>Listez-les dans la même demande que la construction.</p>
-            <Link className="text-action" href={routes.services}>Voir les autres métiers</Link>
+            <summary><span>Que préciser si le chantier a déjà commencé&nbsp;?</span><PlusIcon size={20} aria-hidden="true" /></summary>
+            <p>Situez l’avancement, puis listez les travaux déjà réalisés et ceux qui restent à prévoir.</p>
           </details>
-        </div>
+          <details>
+            <summary><span>Puis-je réunir plusieurs travaux dans la même demande&nbsp;?</span><PlusIcon size={20} aria-hidden="true" /></summary>
+            <p>Oui. Mentionnez les métiers concernés, comme la finition, l’électricité ou la climatisation, et l’ordre envisagé.</p>
+          </details>
+        </SectionReveal>
       </div>
     </section>
   );
