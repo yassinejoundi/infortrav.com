@@ -5,9 +5,9 @@ import { ElectricityHero, heroPhoto, heroTitle } from "@/components/services/ele
 import { ElectricityPreparation } from "@/components/services/electricite/preparation";
 import { ElectricityQuote } from "@/components/services/electricite/quote";
 import { ElectricityScope } from "@/components/services/electricite/scope";
-import { ServiceReveal } from "@/components/services/reveal";
 import { serviceMetadata } from "@/lib/service-metadata";
 import { serviceHref } from "@/lib/services";
+import "@/components/services/electricite/electricite.css";
 
 export const metadata = serviceMetadata(
   heroTitle,
@@ -18,7 +18,7 @@ export const metadata = serviceMetadata(
 
 export default function ElectricityPage() {
   return (
-    <ServiceReveal>
+    <article className="service-portfolio electricity-page">
       <ElectricityHero />
       <ElectricityScope />
       <ElectricityFieldwork />
@@ -26,6 +26,6 @@ export default function ElectricityPage() {
       <ElectricityCoordination />
       <ElectricityPreparation />
       <ElectricityQuote />
-    </ServiceReveal>
+    </article>
   );
 }

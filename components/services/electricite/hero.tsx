@@ -2,7 +2,6 @@ import { SectionReveal } from "@/components/services/section-reveal";
 import { technicalServices } from "@/lib/services";
 import { photos } from "@/lib/work";
 import { FeaturedServiceHero } from "../featured-service-hero";
-import "./electricite.css";
 
 const service = technicalServices[0];
 const heroIllustration = {
