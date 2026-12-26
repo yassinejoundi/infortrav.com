@@ -5,8 +5,8 @@ import { FeaturedServiceHero } from "../featured-service-hero";
 
 const service = technicalServices[0];
 const heroIllustration = {
-  src: "/medias/electricite-hero-generated.webp",
-  alt: "Illustration d’une armoire électrique ouverte avec des câbles et des barres de cuivre",
+  src: "/medias/electricite-hero-electrician.webp",
+  alt: "Illustration d’un électricien ajustant un disjoncteur dans un tableau électrique ouvert",
 };
 
 export const heroTitle = "Installations électriques";
