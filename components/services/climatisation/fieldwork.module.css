@@ -1,1 +1,7 @@
-.indoor img { object-position: center 38%; }
+.cassette img { object-position: center 50%; }
+.roof :global(.project-photo) { aspect-ratio: 3 / 2; }
+.roof img { object-position: center 55%; }
+
+@media (min-width: 48rem) {
+  .roof :global(.project-photo) { aspect-ratio: 4 / 5; }
+}

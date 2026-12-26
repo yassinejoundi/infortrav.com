@@ -28,8 +28,8 @@ const portfolio = [
   },
   {
     ...coolingWork,
-    detail: photos.indoor,
-    text: "En toiture, les groupes extérieurs sont alignés derrière le muret. La vue intérieure montre une unité fixée au plafond, avec ses raccordements encore apparents.",
+    detail: photos.coolingInterior,
+    text: "En toiture, les unités extérieures sont alignées le long du bâtiment. À l’intérieur, une cassette s’intègre au plafond, près d’une grille linéaire.",
   },
 ];
 
