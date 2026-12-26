@@ -1,18 +1,17 @@
-import { FaqDisclosure } from "@/components/site/faq-disclosure";
 import styles from "./preparation.module.css";
 
-const questions = [
+const details = [
   {
-    question: "Faut-il connaître les surfaces exactes ?",
-    answer: "Non. Une estimation aide à présenter les pièces. Vous pouvez préciser que les dimensions restent à confirmer.",
+    title: "La ville",
+    description: "Indiquez la commune et, si possible, un repère du chantier.",
   },
   {
-    question: "Que préciser pour plusieurs pièces ?",
-    answer: "Listez chaque espace, son usage et les moments où il est occupé. Mentionnez les pièces utilisées en même temps.",
+    title: "Les pièces",
+    description: "Notez l’usage et la surface approximative de chaque espace.",
   },
   {
-    question: "Et si l’emplacement extérieur reste à définir ?",
-    answer: "Indiquez les possibilités, comme une terrasse, une cour ou une toiture, ainsi que les contraintes d’accès.",
+    title: "Les accès",
+    description: "Signalez les équipements en place, les accès pour leur installation et une zone possible pour l’unité extérieure.",
   },
 ];
 
@@ -21,14 +20,18 @@ export function CoolingPreparation() {
     <section className={styles.section} aria-labelledby="cooling-preparation-title">
       <div className={`shell ${styles.inner}`}>
         <div className={styles.intro}>
+          <p className="trade-label">Avant le devis</p>
           <h2 id="cooling-preparation-title">Préparer votre demande</h2>
-          <p>Quelques repères sur les pièces et les accès aident à décrire votre projet, même sans plan détaillé.</p>
+          <p>Quelques repères suffisent pour décrire le projet, même sans plan détaillé.</p>
         </div>
-        <div className={styles.questions}>
-          {questions.map(({ question, answer }) => (
-            <FaqDisclosure key={question} question={question} answer={answer} />
+        <dl className={styles.details}>
+          {details.map(({ title, description }) => (
+            <div className={styles.row} key={title}>
+              <dt>{title}</dt>
+              <dd>{description}</dd>
+            </div>
           ))}
-        </div>
+        </dl>
       </div>
     </section>
   );
