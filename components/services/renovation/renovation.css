@@ -24,6 +24,7 @@
 .renovation-fieldwork-inner { display: grid; align-items: start; gap: var(--portfolio-gap); }
 .renovation-fieldwork-copy { display: grid; align-content: center; justify-items: start; gap: 1rem; }
 .renovation-fieldwork-copy p { max-inline-size: 50ch; }
+.renovation-fieldwork figure { margin: 0; }
 .renovation-fieldwork .project-photo { aspect-ratio: 4 / 3; }
 .renovation-fieldwork .project-photo img { object-position: 50% 43%; }
 
