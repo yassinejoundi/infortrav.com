@@ -24,8 +24,9 @@
 .construction-fieldwork header { display: grid; gap: 0.75rem; margin-block-end: 1.75rem; }
 .construction-fieldwork header p { max-inline-size: 60ch; }
 .construction-views { display: grid; gap: var(--portfolio-gap); }
+.construction-view figure { margin: 0; }
 .construction-views .project-photo { aspect-ratio: 4 / 3; }
-.construction-views figure:first-child img { object-position: 50% 55%; }
+.construction-views > .construction-view:first-child img { object-position: 50% 55%; }
 .construction-fieldwork .text-action { margin-block-start: 1rem; }
 
 .construction-film { background: var(--ink); color: var(--canvas); --focus: var(--accent); }
