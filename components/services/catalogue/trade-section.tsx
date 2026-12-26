@@ -2,7 +2,7 @@ import { ArrowUpRightIcon } from "@phosphor-icons/react/ssr";
 import Link from "next/link";
 import { ProjectPhoto } from "@/components/site/project-photo";
 import { serviceHref, type ServiceId } from "@/lib/services";
-import { SectionReveal } from "./section-reveal";
+import { SectionReveal } from "@/components/services/section-reveal";
 
 export function TradeSection({ service, summary, action, photo, sizes }: {
   service: { id: ServiceId; name: string };

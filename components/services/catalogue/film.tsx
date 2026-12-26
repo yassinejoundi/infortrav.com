@@ -1,7 +1,7 @@
 import { ArrowUpRightIcon } from "@phosphor-icons/react/ssr";
 import Link from "next/link";
 import { routes } from "@/lib/site";
-import { SectionReveal } from "./section-reveal";
+import { SectionReveal } from "@/components/services/section-reveal";
 
 export function ServicesFilm() {
   return (

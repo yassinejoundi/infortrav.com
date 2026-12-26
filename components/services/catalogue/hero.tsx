@@ -1,4 +1,4 @@
-import { SectionReveal } from "./section-reveal";
+import { SectionReveal } from "@/components/services/section-reveal";
 import { FeaturedServiceHero } from "../featured-service-hero";
 
 export function ServicesHero() {

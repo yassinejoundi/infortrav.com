@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ProjectPhoto } from "@/components/site/project-photo";
 import { routes } from "@/lib/site";
 import { foundationsWork, photos } from "@/lib/work";
-import { SectionReveal } from "../catalogue/section-reveal";
+import { SectionReveal } from "@/components/services/section-reveal";
 
 export function ConstructionFieldwork() {
   return (

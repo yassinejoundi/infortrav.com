@@ -1,4 +1,4 @@
-import { SectionReveal } from "../catalogue/section-reveal";
+import { SectionReveal } from "@/components/services/section-reveal";
 
 const filmUrl = "/medias/construction-chantier.mp4";
 

@@ -2,7 +2,7 @@ import { PhoneIcon } from "@phosphor-icons/react/ssr";
 import Image from "next/image";
 import { QuoteLink } from "@/components/site/quote-link";
 import { contact } from "@/lib/site";
-import { SectionReveal } from "./section-reveal";
+import { SectionReveal } from "@/components/services/section-reveal";
 
 export function ServicesQuote() {
   return (

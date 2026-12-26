@@ -1,6 +1,6 @@
 import { photos } from "@/lib/work";
 import { FeaturedServiceHero } from "../featured-service-hero";
-import { SectionReveal } from "../catalogue/section-reveal";
+import { SectionReveal } from "@/components/services/section-reveal";
 
 export const heroTitle = "Construction neuve";
 export const heroPhoto = photos.building;

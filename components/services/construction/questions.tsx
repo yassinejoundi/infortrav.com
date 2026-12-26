@@ -1,5 +1,5 @@
 import { PlusIcon } from "@phosphor-icons/react/ssr";
-import { SectionReveal } from "../catalogue/section-reveal";
+import { SectionReveal } from "@/components/services/section-reveal";
 
 export function ConstructionQuestions() {
   return (

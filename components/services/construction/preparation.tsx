@@ -1,4 +1,4 @@
-import { SectionReveal } from "../catalogue/section-reveal";
+import { SectionReveal } from "@/components/services/section-reveal";
 
 export function ConstructionPreparation() {
   return (

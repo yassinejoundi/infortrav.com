@@ -8,7 +8,7 @@ import {
 } from "@phosphor-icons/react/ssr";
 import { services } from "@/lib/services";
 import type { ServiceId } from "@/lib/services";
-import { SectionReveal } from "./section-reveal";
+import { SectionReveal } from "@/components/services/section-reveal";
 
 const tradeIcons: Record<ServiceId, typeof HammerIcon> = {
   construction: HammerIcon,
