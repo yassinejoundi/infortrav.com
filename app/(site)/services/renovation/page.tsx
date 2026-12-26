@@ -4,7 +4,6 @@ import { RenovationHero, heroPhoto, heroTitle } from "@/components/services/reno
 import { RenovationPreparation } from "@/components/services/renovation/preparation";
 import { RenovationQuote } from "@/components/services/renovation/quote";
 import { RenovationScope } from "@/components/services/renovation/scope";
-import { ServiceReveal } from "@/components/services/reveal";
 import { serviceMetadata } from "@/lib/service-metadata";
 import { serviceHref } from "@/lib/services";
 import "@/components/services/renovation/renovation.css";
@@ -18,15 +17,13 @@ export const metadata = serviceMetadata(
 
 export default function RenovationPage() {
   return (
-    <ServiceReveal>
-      <div className="renovation-page">
-        <RenovationHero />
-        <RenovationScope />
-        <RenovationFieldwork />
-        <RenovationFilm />
-        <RenovationPreparation />
-        <RenovationQuote />
-      </div>
-    </ServiceReveal>
+    <article className="service-portfolio renovation-page">
+      <RenovationHero />
+      <RenovationScope />
+      <RenovationFieldwork />
+      <RenovationFilm />
+      <RenovationPreparation />
+      <RenovationQuote />
+    </article>
   );
 }
