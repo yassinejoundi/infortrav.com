@@ -6,7 +6,7 @@ export function serviceMetadata(
   title: string,
   description: string,
   path: string,
-  photo: { src: string; alt: string },
+  photo: { src: string; alt: string; local?: boolean },
 ): Metadata {
   return {
     title,
@@ -18,7 +18,7 @@ export function serviceMetadata(
       locale: "fr_MA",
       type: "website",
       url: path,
-      images: [{ url: cloudinaryImageUrl(photo.src, 1200, "jpg"), alt: photo.alt }],
+      images: [{ url: photo.local ? photo.src : cloudinaryImageUrl(photo.src, 1200, "jpg"), alt: photo.alt }],
     },
   };
 }

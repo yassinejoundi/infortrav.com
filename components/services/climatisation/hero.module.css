@@ -24,6 +24,18 @@
 .hero :global(.trade-label)::before { flex: none; }
 .hero :global(.service-image) { background: var(--ink); }
 .media img { object-position: 55% 57%; }
+.figure { margin: 0; }
+.caption {
+  position: absolute;
+  z-index: 1;
+  inset-block-end: 0.75rem;
+  inset-inline-end: 0.75rem;
+  padding: 0.35rem 0.55rem;
+  border-radius: 3px;
+  background: oklch(0 0 0 / 0.72);
+  color: var(--canvas);
+  font-size: 0.8125rem;
+}
 
 @media (min-width: 50rem) {
   .hero :global(.service-intro) { min-block-size: clamp(28rem, 38vw, 36rem); }
