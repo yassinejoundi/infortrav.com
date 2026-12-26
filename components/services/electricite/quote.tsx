@@ -1,10 +1,35 @@
+import { PhoneIcon } from "@phosphor-icons/react/ssr";
+import Image from "next/image";
+import { QuoteLink } from "@/components/site/quote-link";
+import { SectionReveal } from "@/components/services/section-reveal";
 import { technicalServices } from "@/lib/services";
-import { PortfolioClose } from "../portfolio-close";
+import { contact } from "@/lib/site";
+import styles from "./quote.module.css";
 
 export function ElectricityQuote() {
   return (
-    <PortfolioClose service={technicalServices[0].id} title="Parlons de votre installation">
-      Indiquez la ville du chantier et les travaux électriques que vous souhaitez réaliser.
-    </PortfolioClose>
+    <section className={styles.section} aria-labelledby="electricity-quote-title">
+      <Image
+        className={styles.image}
+        src="/medias/electricite-quote-generated.webp"
+        alt=""
+        fill
+        sizes="100vw"
+      />
+      <span className={styles.caption}>Image d’illustration</span>
+      <div className={`shell ${styles.inner}`}>
+        <SectionReveal className={styles.copy} direction="left">
+          <p className="trade-label">Demander un devis</p>
+          <h2 id="electricity-quote-title">Parlons de votre installation.</h2>
+          <p>Indiquez la ville, les pièces concernées et les travaux électriques à prévoir.</p>
+        </SectionReveal>
+        <SectionReveal className={`${styles.actions} portfolio-actions`} direction="right" delay={0.08}>
+          <QuoteLink service={technicalServices[0].id} />
+          <a className="text-action" href={contact.phoneHref}>
+            <PhoneIcon size={18} aria-hidden="true" /> Appeler le {contact.phone}
+          </a>
+        </SectionReveal>
+      </div>
+    </section>
   );
 }

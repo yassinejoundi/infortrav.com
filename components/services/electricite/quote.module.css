@@ -1,0 +1,44 @@
+.section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--canvas);
+  --focus: var(--accent);
+}
+.section::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(100deg, color-mix(in oklab, var(--ink) 94%, transparent), color-mix(in oklab, var(--ink) 80%, transparent) 58%, color-mix(in oklab, var(--ink) 46%, transparent));
+  content: "";
+}
+.image { z-index: -2; object-fit: cover; object-position: 68% 50%; }
+.caption {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 1rem;
+  inset-inline-end: var(--gutter);
+  padding: 0.375rem 0.625rem;
+  border-radius: var(--radius-control);
+  background: var(--backdrop);
+  color: var(--canvas);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+.inner { position: relative; display: grid; gap: var(--portfolio-gap); padding-block: clamp(4rem, 8vw, 7rem); }
+.copy { display: grid; align-content: center; gap: 1rem; }
+.copy :global(.trade-label) { color: var(--accent); }
+.copy h2 { max-inline-size: 16ch; }
+.copy > p:last-child { max-inline-size: 42ch; color: var(--on-dark); }
+.actions { align-self: center; }
+.section :global(.text-action) { color: var(--canvas); }
+.section :global(.text-action svg) { color: var(--accent); }
+
+@media (min-width: 48rem) {
+  .inner { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; }
+}
+
+@media (hover: hover) {
+  .section :global(.text-action:hover) { color: var(--accent); }
+}
