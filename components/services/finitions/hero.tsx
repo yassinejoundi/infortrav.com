@@ -5,7 +5,7 @@ import { FeaturedServiceHero } from "../featured-service-hero";
 
 const service = buildingServices[2];
 const heroIllustration = {
-  src: "/medias/finitions-hero-generated.webp",
+  src: "/medias/finitions-hero-v2.webp",
   alt: "Illustration d’un artisan appliquant une finition sur un mur sous une couverture de terrasse",
 };
 
