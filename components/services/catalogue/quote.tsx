@@ -1,9 +1,34 @@
-import { PortfolioClose } from "../portfolio-close";
+import { PhoneIcon } from "@phosphor-icons/react/ssr";
+import Image from "next/image";
+import { QuoteLink } from "@/components/site/quote-link";
+import { contact } from "@/lib/site";
+import { SectionReveal } from "./section-reveal";
 
 export function ServicesQuote() {
   return (
-    <PortfolioClose title="Parlons de votre chantier">
-      Décrivez votre projet en quelques mots. Si plusieurs métiers sont concernés, indiquez les travaux à prévoir dans la même demande.
-    </PortfolioClose>
+    <section className="services-quote dark-section" aria-labelledby="services-quote-title">
+      <Image
+        className="services-quote-image"
+        src="/medias/services-quote-generated.webp"
+        alt=""
+        fill
+        sizes="100vw"
+      />
+      <div className="shell services-quote-inner">
+        <SectionReveal direction="left" className="services-quote-copy">
+          <p className="trade-label">Demander un devis</p>
+          <h2 id="services-quote-title">Parlons de votre chantier.</h2>
+          <p>
+            Décrivez votre projet en quelques mots. Si plusieurs métiers sont concernés, indiquez les travaux à prévoir dans la même demande.
+          </p>
+        </SectionReveal>
+        <SectionReveal direction="right" className="services-quote-actions portfolio-actions">
+          <QuoteLink />
+          <a className="text-action" href={contact.phoneHref}>
+            <PhoneIcon size={18} aria-hidden /> Appeler le {contact.phone}
+          </a>
+        </SectionReveal>
+      </div>
+    </section>
   );
 }

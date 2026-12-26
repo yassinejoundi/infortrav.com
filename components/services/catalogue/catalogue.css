@@ -106,18 +106,6 @@
 .services-quote-actions { align-items: center; }
 .services-quote-actions .text-action { color: var(--canvas); }
 .services-quote-actions .text-action svg { color: var(--accent); }
-.services-quote-note {
-  position: absolute;
-  z-index: 1;
-  inset-inline-end: var(--gutter);
-  inset-block-end: 0.875rem;
-  padding: 0.375rem 0.625rem;
-  border-radius: var(--radius-control);
-  color: var(--canvas);
-  background: var(--backdrop);
-  font-size: 0.75rem;
-  line-height: 1.4;
-}
 
 @media (hover: hover) {
   .services-index a:hover { color: var(--orange-ink); background: var(--canvas); }
