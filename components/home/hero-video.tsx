@@ -11,6 +11,7 @@ export function HeroVideo({
   description = "Film muet en plein cadre montrant des travaux de construction, de finition, d’électricité et de climatisation.",
   width = 960,
   height = 720,
+  useCloudinary = true,
 }: {
   readonly src?: string;
   readonly poster?: string;
@@ -18,14 +19,15 @@ export function HeroVideo({
   readonly description?: string;
   readonly width?: number;
   readonly height?: number;
+  readonly useCloudinary?: boolean;
 }) {
   const video = useRef<HTMLVideoElement>(null);
   const descriptionId = useId();
   const manuallyPaused = useRef(false);
   const [reducedMotion, setReducedMotion] = useState<boolean | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
-  const videoSrc = cloudinaryVideoUrl(src);
-  const posterSrc = cloudinaryImageUrl(poster, width);
+  const videoSrc = useCloudinary ? cloudinaryVideoUrl(src) : src;
+  const posterSrc = useCloudinary ? cloudinaryImageUrl(poster, width) : poster;
 
   useEffect(() => {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");

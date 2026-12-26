@@ -1,4 +1,5 @@
 import { SectionReveal } from "@/components/services/section-reveal";
+import { HeroVideo } from "@/components/home/hero-video";
 
 const filmUrl = "/medias/construction-chantier.mp4";
 
@@ -13,19 +14,13 @@ export function ConstructionFilm() {
           </p>
         </SectionReveal>
         <SectionReveal className="construction-film-media" direction="right" kind="media">
-          <video
-            width={960}
-            height={720}
+          <HeroVideo
             src={filmUrl}
             poster="/medias/construction-chantier.webp"
-            preload="none"
-            controls
-            playsInline
-            aria-labelledby="construction-film-title"
-            aria-describedby="construction-film-description"
-          >
-            <a href={filmUrl}>Télécharger le film de construction</a>
-          </video>
+            label="Film muet sur un chantier de construction"
+            description="Trois plans muets montrent les fondations, le travail sur un mur extérieur et une façade."
+            useCloudinary={false}
+          />
         </SectionReveal>
       </div>
     </section>

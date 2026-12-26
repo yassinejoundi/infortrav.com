@@ -32,13 +32,39 @@
 .construction-film { background: var(--ink); color: var(--canvas); --focus: var(--accent); }
 .construction-film-copy { display: grid; align-content: center; gap: 1rem; }
 .construction-film-copy p { max-inline-size: 40ch; }
+.construction-film-media { position: relative; min-inline-size: 0; }
 .construction-film video {
   display: block;
   inline-size: 100%;
   block-size: auto;
   aspect-ratio: 4 / 3;
+  object-fit: cover;
   border-radius: var(--radius-image);
   background: var(--ink);
+  outline: 1px solid rgb(255 255 255 / 10%);
+  outline-offset: -1px;
+}
+.construction-film .hero-video-control {
+  position: absolute;
+  inset-inline-end: 4%;
+  inset-block-end: 6%;
+  z-index: 2;
+  display: grid;
+  inline-size: 3rem;
+  block-size: 3rem;
+  min-inline-size: 3rem;
+  min-block-size: 3rem;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 35%);
+  border-radius: var(--radius-control);
+  color: var(--surface);
+  background: var(--backdrop);
+  cursor: pointer;
+  --focus: var(--surface);
+}
+.construction-film .hero-video-control svg { color: var(--accent); }
+@media (hover: hover) {
+  .construction-film .hero-video-control:hover { color: var(--accent); }
 }
 
 .construction-preparation { background: var(--surface); }

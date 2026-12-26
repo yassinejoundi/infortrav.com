@@ -2,6 +2,7 @@ import { ArrowUpRightIcon } from "@phosphor-icons/react/ssr";
 import Link from "next/link";
 import { routes } from "@/lib/site";
 import { SectionReveal } from "@/components/services/section-reveal";
+import { HeroVideo } from "@/components/home/hero-video";
 
 export function ServicesFilm() {
   return (
@@ -10,27 +11,20 @@ export function ServicesFilm() {
         <SectionReveal direction="left" className="services-film-copy">
           <h2 id="services-film-title">Sur le chantier</h2>
           <p id="services-film-description">
-            Ce montage muet montre le ferraillage des fondations, la préparation d’une surface, un plafond en finition, une armoire électrique et un groupe de climatisation.
+            Ce montage muet associe des séquences de chantier à deux plans d’illustration pour les équipements électriques et de climatisation.
           </p>
           <Link className="text-action" href={routes.work}>
             Voir les réalisations <ArrowUpRightIcon size={18} aria-hidden />
           </Link>
         </SectionReveal>
-        <SectionReveal direction="right" kind="media">
-          <video
-            className="services-film-video"
-            width={960}
-            height={720}
-            poster="/medias/services-chantier.webp"
+        <SectionReveal className="services-film-player" direction="right" kind="media">
+          <HeroVideo
             src="/medias/services-chantier.mp4"
-            preload="none"
-            controls
-            playsInline
-            aria-labelledby="services-film-title"
-            aria-describedby="services-film-description"
-          >
-            <a href="/medias/services-chantier.mp4">Télécharger le film du chantier</a>
-          </video>
+            poster="/medias/services-chantier.webp"
+            label="Film muet de chantier et d’installations techniques"
+            description="Montage muet de séquences de chantier et de plans d’illustration stock. Les plans stock ne présentent pas des réalisations d’INFOR TRAV."
+            useCloudinary={false}
+          />
         </SectionReveal>
       </div>
     </section>
