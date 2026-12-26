@@ -12,11 +12,10 @@ export function TradeSection({ service, summary, action, photo, sizes }: {
   sizes: string;
 }) {
   const { id, name } = service;
-  const isFinishes = id === "finitions";
 
   return (
-    <section className={`services-trade services-trade--${id}${isFinishes ? " dark-section" : ""}`} id={id} aria-labelledby={`${id}-title`} tabIndex={-1}>
-      <div className={isFinishes ? "shell services-trade-inner" : "services-trade-inner"}>
+    <section className={`services-trade services-trade--${id}`} id={id} aria-labelledby={`${id}-title`} tabIndex={-1}>
+      <div className="services-trade-inner">
         <SectionReveal direction="left" className="services-trade-reveal">
           <div className="services-trade-heading">
             <h2 id={`${id}-title`}>{name}</h2>

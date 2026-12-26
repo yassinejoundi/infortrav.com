@@ -38,13 +38,6 @@
 .services-trade--construction .project-photo { aspect-ratio: 4 / 3; }
 .services-trade--renovation .project-photo { aspect-ratio: 6 / 5; }
 .services-trade--renovation .project-photo img { object-position: 50% 16%; }
-.services-trade--finitions {
-  padding-block: var(--section-space);
-  background: var(--ink);
-  color: var(--canvas);
-  --focus: var(--accent);
-}
-.services-trade--finitions .project-photo { aspect-ratio: 16 / 10; }
 .services-trade--electricite .project-photo img { object-position: 50% 40%; }
 .services-trade--climatisation .project-photo img { object-position: 50% 63%; }
 
@@ -52,13 +45,39 @@
 .services-film-inner, .services-project-brief-inner { display: grid; gap: var(--portfolio-gap); padding-block: var(--section-space); }
 .services-film-copy { display: grid; align-content: center; justify-items: start; gap: 1rem; }
 .services-film-copy p { max-inline-size: 40ch; }
-.services-film-video {
+.services-film-player { position: relative; min-inline-size: 0; }
+.services-film .hero-video {
   display: block;
   inline-size: 100%;
   block-size: auto;
   aspect-ratio: 4 / 3;
+  object-fit: cover;
   border-radius: var(--radius-image);
   background: var(--ink);
+  outline: 1px solid rgb(0 0 0 / 10%);
+  outline-offset: -1px;
+}
+.services-film .hero-video-control {
+  position: absolute;
+  inset-inline-end: 4%;
+  inset-block-end: 6%;
+  z-index: 2;
+  display: grid;
+  inline-size: 3rem;
+  block-size: 3rem;
+  min-inline-size: 3rem;
+  min-block-size: 3rem;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 35%);
+  border-radius: var(--radius-control);
+  color: var(--surface);
+  background: var(--backdrop);
+  cursor: pointer;
+  --focus: var(--surface);
+}
+.services-film .hero-video-control svg { color: var(--accent); }
+@media (hover: hover) {
+  .services-film .hero-video-control:hover { color: var(--accent); }
 }
 
 .services-trade-reveal { min-inline-size: 0; }
@@ -116,8 +135,6 @@
   .services-installations { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .services-installations .services-trade-inner { block-size: 100%; grid-template-rows: 1fr auto; }
   .services-installations .services-trade-description { align-content: start; }
-  .services-trade--finitions .services-trade-heading { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--portfolio-gap); }
-  .services-trade--finitions .project-photo { aspect-ratio: 2.6; }
   .services-project-brief-inner { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; }
 }
 
