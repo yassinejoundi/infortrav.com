@@ -1,21 +1,29 @@
+import { SectionReveal } from "../catalogue/section-reveal";
+
 export function ConstructionPreparation() {
   return (
-    <section className="shell construction-preparation" aria-labelledby="construction-preparation-title">
-      <h2 id="construction-preparation-title">Ce qu’il faut pour préparer un devis</h2>
-      <dl data-service-reveal>
-        <div>
-          <dt>Le terrain</dt>
-          <dd>Donnez la ville et signalez les contraintes d’accès au chantier que vous connaissez.</dd>
-        </div>
-        <div>
-          <dt>Les plans</dt>
-          <dd>Si vous en avez, gardez-les à portée de main. Sinon, indiquez une surface approximative et le nombre de niveaux.</dd>
-        </div>
-        <div>
-          <dt>Les étapes à chiffrer</dt>
-          <dd>Listez les travaux que vous souhaitez confier à INFOR TRAV et précisez où en est le chantier.</dd>
-        </div>
-      </dl>
+    <section className="construction-preparation" id="construction-preparation" aria-labelledby="construction-preparation-title">
+      <div className="shell construction-preparation-inner">
+        <SectionReveal className="construction-preparation-copy" direction="left">
+          <p className="trade-label">Préparer la demande</p>
+          <h2 id="construction-preparation-title">Rassemblez les premiers repères du chantier.</h2>
+          <p>Notez ce que vous connaissez déjà. Vous pouvez signaler les dimensions qui restent à confirmer.</p>
+        </SectionReveal>
+        <dl className="construction-preparation-list">
+          <SectionReveal className="construction-preparation-item" direction="right" delay={0.08}>
+            <dt>Le terrain</dt>
+            <dd>Indiquez la ville et les conditions d’accès au site que vous connaissez.</dd>
+          </SectionReveal>
+          <SectionReveal className="construction-preparation-item" direction="right" delay={0.16}>
+            <dt>Les plans</dt>
+            <dd>Joignez un plan ou un croquis si vous en avez. Sinon, notez la surface et le nombre de niveaux envisagés.</dd>
+          </SectionReveal>
+          <SectionReveal className="construction-preparation-item" direction="right" delay={0.24}>
+            <dt>L’avancement</dt>
+            <dd>Précisez si le chantier a commencé, ce qui est déjà réalisé et les travaux encore à prévoir.</dd>
+          </SectionReveal>
+        </dl>
+      </div>
     </section>
   );
 }
