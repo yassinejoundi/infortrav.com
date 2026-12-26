@@ -29,8 +29,19 @@
 }
 .service-portfolio .services-hero-summary { max-inline-size: 37ch; font-size: clamp(1.0625rem, 1.5vw, 1.25rem); }
 .services-hero-copy .portfolio-actions { margin-block-start: 0.5rem; }
-.services-hero .services-hero-image { aspect-ratio: 16 / 9; border-radius: 0; }
+.services-hero .services-hero-image { position: relative; aspect-ratio: 16 / 9; margin: 0; }
 .services-hero-image img { object-position: var(--services-hero-position, 50% 40%); }
+.services-hero-image figcaption {
+  position: absolute;
+  z-index: 1;
+  inset-inline-end: var(--gutter);
+  inset-block-end: 1rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-control);
+  color: var(--canvas);
+  background: rgb(23 23 23 / 82%);
+  font-size: 0.8125rem;
+}
 
 @media (min-width: 56rem) {
   .services-hero { display: grid; }
