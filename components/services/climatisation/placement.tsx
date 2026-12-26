@@ -1,27 +1,31 @@
 import { ArrowUpRightIcon } from "@phosphor-icons/react/ssr";
 import Link from "next/link";
 import { serviceHref } from "@/lib/services";
+import styles from "./placement.module.css";
 
 export function CoolingPlacement() {
   return (
-    <section className="shell grid gap-(--portfolio-gap) py-(--section-space) md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]" aria-labelledby="cooling-placement-title">
-      <div className="grid content-start gap-4">
-        <h2 id="cooling-placement-title" className="max-w-[14ch]">Où placer les unités&nbsp;?</h2>
-        <p>Si le chantier prévoit une nouvelle alimentation, signalez-la dans la même demande.</p>
-        <Link className="text-action" href={serviceHref("electricite")}>
-          Voir les travaux d’électricité <ArrowUpRightIcon size={18} aria-hidden />
-        </Link>
+    <section className={styles.section} aria-labelledby="cooling-placement-title">
+      <div className={`shell ${styles.inner}`}>
+        <div className={styles.intro}>
+          <p className="trade-label">Implantation</p>
+          <h2 id="cooling-placement-title">Anticiper les emplacements</h2>
+          <p>Repérez les zones possibles à l’intérieur et à l’extérieur, puis signalez les contraintes d’accès.</p>
+          <Link className="text-action" href={serviceHref("electricite")}>
+            Voir les travaux d’électricité <ArrowUpRightIcon size={18} aria-hidden />
+          </Link>
+        </div>
+        <div className={styles.places}>
+          <article className={styles.place}>
+            <h3>À l’intérieur</h3>
+            <p>Notez les pièces à équiper, les murs ou plafonds disponibles et les équipements déjà en place.</p>
+          </article>
+          <article className={styles.place}>
+            <h3>À l’extérieur</h3>
+            <p>Repérez une terrasse, une cour ou une toiture possible et les accès vers cet emplacement.</p>
+          </article>
+        </div>
       </div>
-      <dl className="grid content-start gap-6 border-s-2 border-(--orange) ps-4 sm:ps-6">
-        <div className="grid gap-1">
-          <dt className="text-xl leading-snug font-semibold">À l’intérieur</dt>
-          <dd>Repérez les zones où vous passez le plus de temps et les murs ou plafonds disponibles.</dd>
-        </div>
-        <div className="grid gap-1">
-          <dt className="text-xl leading-snug font-semibold">À l’extérieur</dt>
-          <dd>Indiquez les emplacements possibles, comme une terrasse ou une toiture, et les contraintes d’accès.</dd>
-        </div>
-      </dl>
     </section>
   );
 }

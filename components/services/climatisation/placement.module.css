@@ -1,0 +1,47 @@
+.section {
+  padding-block: var(--section-space);
+  background: var(--canvas);
+}
+
+.inner {
+  display: grid;
+  gap: var(--portfolio-gap);
+}
+
+.intro {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 1rem;
+}
+
+.intro :global(.trade-label) { color: var(--orange-ink); }
+.intro h2 { max-inline-size: 14ch; }
+.intro > p:last-of-type { max-inline-size: 42ch; color: var(--muted); }
+.intro .text-action { margin-block-start: 0.25rem; }
+
+.places {
+  display: grid;
+  gap: 1rem;
+}
+
+.place {
+  min-inline-size: 0;
+  padding: clamp(1.25rem, 2.4vw, 2rem);
+  border-block-start: 2px solid var(--orange);
+  background: var(--surface);
+}
+
+.place h3 {
+  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+
+.place p { max-inline-size: 36ch; margin-block-start: 0.75rem; color: var(--muted); }
+
+@media (min-width: 48rem) {
+  .inner { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; }
+  .places { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
