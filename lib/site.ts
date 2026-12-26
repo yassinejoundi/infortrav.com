@@ -5,8 +5,6 @@ export const quoteLabel = "Demander un devis";
 export const routes = {
   home: "/",
   services: "/services",
-  building: "/construction-renovation",
-  technical: "/electricite-climatisation",
   work: "/realisations",
   about: "/a-propos",
   contact: "/contact",
@@ -14,8 +12,6 @@ export const routes = {
 
 export const navigation = [
   { href: routes.services, title: "Services" },
-  { href: routes.building, title: "Construction et rénovation" },
-  { href: routes.technical, title: "Électricité et climatisation" },
   { href: routes.work, title: "Réalisations" },
   { href: routes.about, title: "À propos" },
 ] as const;

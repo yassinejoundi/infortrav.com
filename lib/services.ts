@@ -32,8 +32,8 @@ export const technicalServices = [
 ] as const;
 
 export const serviceGroups = [
-  { title: "Construction et rénovation", href: routes.building, services: buildingServices },
-  { title: "Électricité et climatisation", href: routes.technical, services: technicalServices },
+  { title: "Construction et rénovation", href: routes.services, services: buildingServices },
+  { title: "Électricité et climatisation", href: routes.services, services: technicalServices },
 ] as const;
 
 export type ServiceId = (typeof serviceGroups)[number]["services"][number]["id"];

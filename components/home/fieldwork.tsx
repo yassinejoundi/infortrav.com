@@ -17,7 +17,7 @@ export function Fieldwork() {
         <div className="section-heading">
           <motion.h2 id="foundation-title" {...scrollReveal("left")}>Des fondations aux étages</motion.h2>
           <motion.div {...scrollReveal("right", "text", 0.1)}>
-            <Link className="text-action" href={routes.building + "#construction"}>
+            <Link className="text-action" href={routes.services + "#construction"}>
             Découvrir la construction <ArrowUpRightIcon size={17} aria-hidden="true" />
             </Link>
           </motion.div>
@@ -40,7 +40,7 @@ export function Fieldwork() {
           <motion.h2 id="finish-title" {...scrollReveal("right")}>À l’ombre du store</motion.h2>
           <motion.p {...scrollReveal("right", "text", 0.1)}>Sur la terrasse, les bras articulés soutiennent la toile sans poteau devant les baies vitrées.</motion.p>
           <motion.div {...scrollReveal("right", "text", 0.2)}>
-            <Link className="text-action" href={routes.building + "#finitions"}>
+            <Link className="text-action" href={routes.services + "#finitions"}>
               Voir les travaux de finition <ArrowUpRightIcon size={17} aria-hidden />
             </Link>
           </motion.div>
@@ -55,7 +55,7 @@ export function Fieldwork() {
           <motion.h2 id="installation-title" {...scrollReveal("left")}>Électricité et climatisation</motion.h2>
           <motion.p {...scrollReveal("left", "text", 0.1)}>Sur un chantier de rénovation, précisez où prévoir les prises et les espaces à climatiser.</motion.p>
           <motion.div {...scrollReveal("left", "text", 0.2)}>
-            <Link className="text-action" href={routes.technical}>
+            <Link className="text-action" href={routes.services + "#electricite"}>
               Voir les installations techniques <ArrowUpRightIcon size={17} aria-hidden />
             </Link>
           </motion.div>

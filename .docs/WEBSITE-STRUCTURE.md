@@ -1,53 +1,46 @@
 # INFOR TRAV website structure
 
-Launch with six French-language pages. The main journey is to identify the right trade, inspect relevant work, then request a quote. Homeowners and project leads for professional premises are the initial audience assumption. The visual and interaction rules live in [DESIGN.md](DESIGN.md).
+Launch with four French-language pages. The main journey is to identify the right trade, inspect relevant work, then request a quote. Homeowners and project leads for professional premises are the initial audience assumption. The visual and interaction rules live in [DESIGN.md](DESIGN.md).
 
 ## Sitemap and navigation
 
 | Route | Page | Visitor goal | Main action |
 | --- | --- | --- | --- |
 | `/` | Accueil | Understand the offer and see evidence of the work | Demander un devis |
-| `/construction-renovation` | Construction et rénovation | Check fit for a new build, renovation or finishing work | Demander un devis |
-| `/electricite-climatisation` | Électricité et climatisation | Find the relevant building installation service | Demander un devis |
+| `/services` | Services | Find the relevant trade and prepare a clear project request | Demander un devis |
 | `/realisations` | Réalisations | Review documented work by trade | Demander un devis |
 | `/a-propos` | À propos | Verify who the company is and where it is based | Contacter INFOR TRAV |
 | `/contact` | Contact | Describe a project and open a verified contact channel | Ouvrir WhatsApp |
 
-The wordmark links to Accueil. Desktop navigation shows Construction et rénovation, Électricité et climatisation, Réalisations and À propos, followed by the **Demander un devis** button to `/contact`. Keep the same order in the mobile menu. Use `aria-current="page"` for the current route. The footer repeats the page links and confirmed business contact details.
+The wordmark links to Accueil. Desktop navigation shows Services, Réalisations and À propos, followed by the **Demander un devis** button to `/contact`. Keep the same order in the mobile menu. Use `aria-current="page"` for the current route. The footer repeats the page links and confirmed business contact details. The former `/construction-renovation` and `/electricite-climatisation` URLs permanently redirect to the corresponding trade anchors on `/services`.
 
 ## Page sequence
 
 ### Accueil
 
 1. **Offer and quote action.** One photograph and a literal headline. Draft H1: « Construction et rénovation ». Supporting line: « INFOR TRAV réalise aussi vos travaux de finition, d’électricité et de climatisation. » Primary action **Demander un devis** and secondary link **Voir les réalisations**.
-2. **Find your trade.** Link the two service groups and spell out all five trades on the first scroll.
+2. **Find your trade.** Link to `/services` and spell out all five trades on the first scroll.
 3. **Construction in context.** Pair a wide site photograph with a label describing the visible stage of work.
 4. **Finishing up close.** Use a tight crop and one verified caption to show a detail a wide shot cannot.
-5. **Technical installations.** Use a confirmed example of electrical or climate work and link to the technical services page.
+5. **Technical installations.** Use a confirmed example of electrical or climate work and link to that trade on `/services`.
 6. **Selected work.** Show a short selection from different trades and link to their entries in Réalisations.
 7. **Company and location.** Introduce INFOR TRAV and its confirmed base. Link to À propos.
 8. **Start a project.** Invite the visitor to describe the work and city. Link to Contact.
 
 The photography in sections 3–5 explains the work at different scales. Section 6 helps visitors find more documented examples. Each proof section needs a distinct approved asset or documented detail.
 
-### Construction et rénovation
+### Services
 
-1. Open with a clear trade summary and a construction image.
-2. Present **Construction**, **Rénovation** and **Travaux de finition** under `#construction`, `#renovation` and `#finitions`. Give each a plain-language description, a confirmed example and a trade-specific quote link. Verify exact scope before naming techniques or materials as services.
-3. Link to a relevant build or finishing entry in Réalisations. Close with a quote action.
-
-### Électricité et climatisation
-
-1. Open with the two technical trades and one equipment or installation image.
-2. Give **Électricité** and **Climatisation** separate sections under `#electricite` and `#climatisation`. Describe approved intervention types and show one verified example per trade. Confirm maintenance, diagnostics, ventilation and equipment categories before listing them.
-3. Link to the corresponding examples in Réalisations. Close with a quote action.
+1. Lead with a clear overview of construction, renovation, finishing, electrical and air-conditioning work.
+2. Present **Construction**, **Rénovation**, **Travaux de finition**, **Électricité** and **Climatisation** as separately anchored sections. Give each a plain-language description, a confirmed example and an easy path to a quote. Verify exact scope before naming techniques or materials as services.
+3. Show relevant chantier footage, explain what information helps scope work across trades and close with a shared quote action. Link to corresponding entries in Réalisations where proof is approved.
 
 ### Réalisations
 
 1. Introduce the selected work and use simple anchor links to jump to trade groups with approved entries.
 2. Lead with the strongest documented project. Follow with a short gallery grouped by trade, using stable anchors for direct links from service pages.
 3. Each entry needs an approved image, descriptive title, trade, visible work stage and confirmed INFOR TRAV role. Add a city, client, date or result when documented and cleared for publication. Label chantier photos as work in progress where appropriate. Use before-and-after pairs only when they depict the same project and the sequence is confirmed.
-4. Close with **Demander un devis**. Use in-page project entries for launch so all work fits within the six routes.
+4. Close with **Demander un devis**. Use in-page project entries for launch so all work fits within the four page routes.
 
 ### À propos
 
@@ -83,5 +76,5 @@ Approve captions, usage rights, identifiable people and client marks before rele
 ## Implementation sequence
 
 1. Build the shared layout, navigation, footer and Contact with verified channels. Give each route a unique French title, description and H1. Use readable routes and stable service anchors.
-2. Build the home page and both service pages. Link each service to relevant proof and Contact. Keep the five service names and identifiers consistent.
+2. Build the home page and service catalogue. Link each trade to relevant proof and Contact. Keep the five service names and identifiers consistent.
 3. Populate Réalisations and À propos with approved material. Confirm every link and remove placeholder material before launch. See [design verification](DESIGN.md#verification).
