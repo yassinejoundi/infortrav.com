@@ -56,7 +56,7 @@ Confirmer l’autorisation de diffusion des images et des personnes reconnaissab
 
 ## Film de la page Services
 
-`InforTravServices` dure 16,5 secondes à 24 i/s en 960 × 720. Le montage utilise cinq plans de chantier avec de courts fondus. L’export ne contient ni texte incrusté ni piste audio.
+`InforTravServices` dure 18,5 secondes à 24 i/s en 960 × 720. Le montage associe cinq séquences issues des dossiers de chantier à deux plans stock d’installations, avec de courts fondus. L’export ne contient ni texte incrusté ni piste audio.
 
 Copier les sources suivantes dans un dossier local de rendu, sous les noms indiqués. Garder les originaux hors de `public/`.
 
@@ -67,6 +67,8 @@ Copier les sources suivantes dans un dossier local de rendu, sous les noms indiq
 | `services-plafond.mp4` | `infortrav assets 2` | `WhatsApp Video 2026-12-25 at 11.09.14 AM.mp4` |
 | `services-electricite.mp4` | `infortrav assets` | `WhatsApp Video 2026-12-17 at 8.10.29 PM.mp4` |
 | `services-climatisation.mp4` | `infortrav assets 2` | `WhatsApp Video 2026-12-25 at 2.25.49 PM.mp4` |
+| `pexels-electrical-panel-detail.mp4` | stock Pexels, recadré dans le dossier de rendu | Pexels 28886877, `Technician Operating Electrical Control Panel` |
+| `pexels-air-conditioning-unit.mp4` | stock Pexels | Pexels 41269610, `Outdoor Air Conditioning Unit in Operation` |
 
 ```powershell
 npx remotion render video/index.tsx InforTravServices public/medias/services-chantier.mp4 --public-dir .docs/remotion-inputs --codec h264 --muted --crf 29
@@ -74,6 +76,7 @@ npx remotion still video/index.tsx InforTravServices public/medias/services-chan
 ```
 
 Confirmer l’autorisation de diffusion des plans avant la mise en ligne.
+Les deux plans Pexels sont des illustrations et ne représentent pas des réalisations INFOR TRAV. Le plan électrique est recadré sur le tableau et les mains, sans visage visible.
 
 ## Film de la page Construction
 
