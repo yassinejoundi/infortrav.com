@@ -27,7 +27,7 @@ export function FeaturedServiceHero({ id, tradeLabel, title, summary, photo, ser
         </div>
       </div>
       {localImage ? (
-        <figure className="services-hero-image">
+        <figure className="project-photo services-hero-image">
           <Image src={photo.src} alt={photo.alt} fill sizes="100vw" preload />
           <figcaption>Image d’illustration</figcaption>
         </figure>
