@@ -1,25 +1,29 @@
-import { ArrowLeftIcon } from "@phosphor-icons/react/ssr";
-import Link from "next/link";
-import { routes } from "@/lib/site";
+import { BuildingsIcon, HouseLineIcon } from "@phosphor-icons/react/ssr";
+import { SectionReveal } from "../catalogue/section-reveal";
 
 export function ConstructionScope() {
   return (
     <section className="shell construction-scope" id="intervention" aria-labelledby="construction-scope-title" tabIndex={-1}>
-      <div data-service-reveal>
-        <h2 id="construction-scope-title">Votre futur bâtiment</h2>
-        <Link className="text-action construction-back" href={`${routes.services}#construction`}>
-          <ArrowLeftIcon size={18} aria-hidden /> Tous les services
-        </Link>
-      </div>
-      <dl data-service-reveal>
-        <div>
-          <dt>Un logement</dt>
-          <dd>Indiquez la surface habitable envisagée, le nombre de niveaux et les accès que vous prévoyez.</dd>
-        </div>
-        <div>
-          <dt>Un local professionnel</dt>
-          <dd>Précisez l’activité prévue et les espaces dont vous aurez besoin, par exemple un atelier ou une zone d’accueil.</dd>
-        </div>
+      <SectionReveal className="construction-scope-intro" direction="left">
+        <p className="trade-label">Périmètre du projet</p>
+        <h2 id="construction-scope-title">Quel bâtiment souhaitez-vous construire&nbsp;?</h2>
+        <p>Le type de bâtiment, sa surface et son usage aident à préciser votre demande.</p>
+      </SectionReveal>
+      <dl className="construction-scope-types">
+        <SectionReveal className="construction-scope-type" direction="right" delay={0.08}>
+          <div className="construction-scope-type-heading">
+            <HouseLineIcon size={28} aria-hidden="true" />
+            <dt>Logement</dt>
+          </div>
+          <dd>Indiquez la surface envisagée, le nombre de niveaux et les pièces souhaitées.</dd>
+        </SectionReveal>
+        <SectionReveal className="construction-scope-type" direction="right" delay={0.16}>
+          <div className="construction-scope-type-heading">
+            <BuildingsIcon size={28} aria-hidden="true" />
+            <dt>Local professionnel</dt>
+          </div>
+          <dd>Décrivez l’activité prévue et les espaces à prévoir, comme un atelier ou un accueil.</dd>
+        </SectionReveal>
       </dl>
     </section>
   );
