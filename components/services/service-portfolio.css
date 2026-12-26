@@ -93,17 +93,6 @@
 [dir="rtl"] .detail-return svg { scale: -1 1; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .service-portfolio [data-service-entered] > * {
-    animation: portfolio-enter 300ms var(--portfolio-ease) both;
-  }
-  .service-portfolio [data-service-entered] > :nth-child(2) { animation-delay: 100ms; }
-  .service-portfolio [data-service-entered] > :nth-child(3) { animation-delay: 200ms; }
-  .service-portfolio [data-service-entered] > :focus-within { animation: none; }
   .service-portfolio .action { transition: background-color 160ms ease-out, scale 150ms ease-out; }
   .service-portfolio .action:active { scale: 0.96; }
-
-  @keyframes portfolio-enter {
-    from { opacity: 0; transform: translateY(12px); }
-    to { opacity: 1; transform: none; }
-  }
 }

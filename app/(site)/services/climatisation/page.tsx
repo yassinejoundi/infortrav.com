@@ -5,7 +5,7 @@ import { CoolingPlacement } from "@/components/services/climatisation/placement"
 import { CoolingPreparation } from "@/components/services/climatisation/preparation";
 import { CoolingQuote } from "@/components/services/climatisation/quote";
 import { CoolingScope } from "@/components/services/climatisation/scope";
-import { ServiceReveal } from "@/components/services/reveal";
+import { SectionReveal } from "@/components/services/section-reveal";
 import { serviceMetadata } from "@/lib/service-metadata";
 import { serviceHref } from "@/lib/services";
 
@@ -18,14 +18,14 @@ export const metadata = serviceMetadata(
 
 export default function CoolingPage() {
   return (
-    <ServiceReveal>
-      <CoolingHero />
-      <CoolingScope />
-      <CoolingFieldwork />
-      <CoolingFilm />
-      <CoolingPlacement />
-      <CoolingPreparation />
-      <CoolingQuote />
-    </ServiceReveal>
+    <article className="service-portfolio">
+      <SectionReveal direction="left" kind="media"><CoolingHero /></SectionReveal>
+      <SectionReveal direction="right"><CoolingScope /></SectionReveal>
+      <SectionReveal direction="left" kind="media"><CoolingFieldwork /></SectionReveal>
+      <SectionReveal direction="right" kind="media"><CoolingFilm /></SectionReveal>
+      <SectionReveal direction="left"><CoolingPlacement /></SectionReveal>
+      <SectionReveal direction="right"><CoolingPreparation /></SectionReveal>
+      <SectionReveal direction="left" kind="media"><CoolingQuote /></SectionReveal>
+    </article>
   );
 }
