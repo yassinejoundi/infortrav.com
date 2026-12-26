@@ -3,9 +3,9 @@
 import { ArrowUpRightIcon, EnvelopeSimpleIcon, MapPinIcon, PhoneIcon } from "@phosphor-icons/react/ssr";
 import Link from "next/link";
 import { motion } from "motion/react";
+import { AboutQuote } from "@/components/a-propos/quote";
 import { HeroVideo } from "@/components/home/hero-video";
 import { ProjectPhoto } from "@/components/site/project-photo";
-import { QuoteBand } from "@/components/site/quote-band";
 import { QuoteLink } from "@/components/site/quote-link";
 import { scrollReveal } from "@/lib/scroll-motion";
 import { serviceGroups } from "@/lib/services";
@@ -152,11 +152,7 @@ export function AboutContent() {
         </dl>
       </section>
 
-      <QuoteBand
-        title="Contacter INFOR TRAV"
-        summary="Indiquez où se trouve votre chantier et ce que vous souhaitez construire, rénover ou installer."
-        image={photos.storefront.src}
-      />
+      <AboutQuote />
     </article>
   );
 }
