@@ -1,40 +1,77 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# INFOR TRAV
 
-## Getting Started
+Site vitrine en français pour les services de construction, rénovation, finition, électricité et climatisation d’INFOR TRAV. Le parcours relie chaque métier aux réalisations et à une demande de devis.
 
-First, run the development server:
+## Démarrer
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+### Prérequis
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- Node.js 20.9 ou version ultérieure
+- npm
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Installation locale
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Installez les dépendances avec `npm install`.
+2. Copiez `.env.example` vers `.env.local` et renseignez les variables nécessaires.
+3. Lancez le serveur avec `npm run dev`.
+4. Ouvrez [http://localhost:3000](http://localhost:3000).
 
-## Learn More
+### Commandes
 
-To learn more about Next.js, take a look at the following resources:
+| Commande | Usage |
+| --- | --- |
+| `npm run dev` | Démarrer le serveur local |
+| `npm run lint` | Vérifier le code avec ESLint |
+| `npm run build` | Générer une version de production |
+| `npm run start` | Servir la version compilée |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Pages
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Route | Contenu |
+| --- | --- |
+| `/` | Présentation d’INFOR TRAV et accès aux métiers |
+| `/services` | Catalogue des cinq métiers |
+| `/services/construction` | Construction |
+| `/services/renovation` | Rénovation |
+| `/services/finitions` | Travaux de finition |
+| `/services/electricite` | Électricité |
+| `/services/climatisation` | Climatisation |
+| `/realisations` | Travaux présentés par métier |
+| `/a-propos` | Présentation de l’entreprise |
+| `/contact` | Formulaire de demande de devis et coordonnées |
+| `/mentions-legales` | Mentions légales |
+| `/politique-de-confidentialite` | Données du formulaire, prestataires et droits |
+| `/robots.txt` | Directives d’exploration |
+| `/sitemap.xml` | Routes publiques canoniques |
 
-## Médias Cloudinary
+L’espace `/admin` permet aux personnes autorisées de consulter les demandes. Les anciennes routes `/construction-renovation` et `/electricite-climatisation` redirigent vers les métiers correspondants.
 
-Le nom de cloud public est configuré dans `lib/cloudinary.ts`. Gardez les identifiants d’administration Cloudinary dans des variables d’environnement côté serveur.
+## Configuration
 
-## Deploy on Vercel
+### Administration
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Renseignez `ADMIN_EMAIL`, `ADMIN_PASSWORD` et `SESSION_SECRET` dans l’environnement du serveur. Utilisez un mot de passe fort et une valeur aléatoire de 32 caractères ou plus pour `SESSION_SECRET`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Demandes de devis
+
+En développement, les demandes sont écrites dans `.local-data/quote-requests.ndjson`. En production, configurez ensemble `GOOGLE_SHEETS_ID`, `GOOGLE_APPS_SCRIPT_URL` et `GOOGLE_APPS_SCRIPT_TOKEN`. Sans ces trois variables, l’API ne stocke pas les demandes en production.
+
+Ne publiez jamais `.env.local`, les mots de passe, les jetons ou les secrets dans Git. Les images du site sont servies via Cloudinary.
+
+## Organisation
+
+- `app/(site)` contient les pages publiques et leurs métadonnées.
+- `components/home`, `components/services`, `components/a-propos`, `components/legal` et `components/site` regroupent les sections et éléments réutilisés.
+- `app/admin` et `app/api` contiennent l’administration et les routes serveur.
+- `lib` centralise les routes, coordonnées, métiers, médias et traitements partagés.
+- `public` contient les fichiers publics locaux.
+
+## Avant publication
+
+- Confirmez les coordonnées et l’identité juridique d’INFOR TRAV.
+- Complétez l’hébergeur, les informations de publication et la durée de conservation des demandes.
+- Vérifiez les formalités CNDP applicables, dont les transferts éventuels hors du Maroc.
+- Confirmez les droits et légendes des photographies de chantier.
+- Configurez le stockage de production et les accès d’administration.
+
+Les pages légales signalent ces éléments à confirmer. Elles constituent une base de rédaction et ne remplacent pas une validation juridique ou CNDP.
