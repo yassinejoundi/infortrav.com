@@ -19,9 +19,6 @@ export function LegalDocument({
       <header className="shell legal-intro">
         <h1>{title}</h1>
         <p>{introduction}</p>
-        <p className="legal-notice">
-          <strong>À confirmer avant publication.</strong> Les informations signalées dans cette page doivent être validées par INFOR TRAV.
-        </p>
       </header>
       <div className="shell legal-body">
         <nav className="legal-contents" aria-label="Sommaire de cette page">

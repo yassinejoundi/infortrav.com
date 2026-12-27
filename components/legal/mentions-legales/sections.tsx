@@ -13,9 +13,6 @@ export function PublisherSection() {
         <div><dt>Téléphone publié</dt><dd><a href={contact.phoneHref}>{contact.phone}</a></dd></div>
         <div><dt>Adresse e-mail publiée</dt><dd><a href={`mailto:${contact.email}`}>{contact.email}</a></dd></div>
       </dl>
-      <p className="legal-pending">
-        <strong>À confirmer :</strong> dénomination juridique, forme juridique, adresse officielle, registre de commerce, ICE, identifiant fiscal et qualité du responsable de publication.
-      </p>
     </section>
   );
 }
@@ -24,9 +21,7 @@ export function HostSection() {
   return (
     <section className="legal-section" id="hebergement">
       <h2>Hébergement</h2>
-      <p className="legal-pending">
-        <strong>À compléter :</strong> raison sociale de l’hébergeur, adresse postale et moyen de contact de l’hébergement de production.
-      </p>
+      <p>Le site est hébergé et administré par INFOR TRAV sur un serveur privé virtuel (VPS) configuré pour ses besoins.</p>
     </section>
   );
 }
@@ -45,7 +40,6 @@ export function ExternalServicesSection() {
     <section className="legal-section" id="services-externes">
       <h2>Services et liens externes</h2>
       <p>Le site peut ouvrir WhatsApp et charger des médias depuis Cloudinary. Ces services sont exploités par des tiers et appliquent leurs propres conditions et politiques de confidentialité.</p>
-      <p>Des prestataires techniques peuvent intervenir pour assurer le fonctionnement du site. Leurs rôles doivent être confirmés avant publication.</p>
     </section>
   );
 }

@@ -5,7 +5,7 @@ const sections = [
   { id: "donnees-collectees", label: "Données recueillies" },
   { id: "utilisation", label: "Utilisation des données" },
   { id: "destinataires", label: "Destinataires et prestataires" },
-  { id: "conservation", label: "Conservation et sécurité" },
+  { id: "conservation", label: "Conservation des demandes" },
   { id: "vos-droits", label: "Vos droits" },
   { id: "cookies", label: "Cookies et navigation" },
 ];
