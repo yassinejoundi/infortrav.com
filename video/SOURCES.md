@@ -120,15 +120,16 @@ Consulter la [licence Pexels](https://www.pexels.com/license/) avant publication
 
 ## Film de la page Travaux de finition
 
-`InforTravFinishes` assemble trois plans à 24 i/s en 960 × 720. L’export dure 10,5 secondes, sans texte incrusté ni piste audio.
+`InforTravFinishes` assemble quatre plans à 24 i/s en 960 × 720. L’export dure 13,25 secondes, sans texte incrusté ni piste audio.
 
 | Nom de travail | Dossier sous `.docs/` | Fichier d’origine |
 | --- | --- | --- |
 | `finitions.mp4` | `infortrav assets` | `WhatsApp Video 2026-12-19 at 12.18.13 PM.mp4` |
 | `finitions-dalles.mp4` | `infortrav assets 2` | `WhatsApp Video 2026-12-25 at 2.43.06 PM.mp4` |
 | `finitions-terrasse.mp4` | `infortrav assets` | `WhatsApp Video 2026-12-18 at 8.35.50 PM.mp4` |
+| `pexels-wall-sanding.mp4` | stock Pexels | Pexels 6474189, « A Drywall Sanders Polishing a Wall », Tima Miroshnichenko, [source](https://www.pexels.com/video/a-drywall-sanders-polishing-a-wall-6474189/) |
 
-Copier les sources sous leur nom de travail dans le dossier local de rendu.
+Le plan stock utilise les secondes 2 à 5 et cadre le mur et l’outil, sans visage visible. Pexels autorise l’usage commercial des vidéos sous sa [licence](https://www.pexels.com/license/). Ce plan reste une illustration et ne représente pas un chantier INFOR TRAV.
 
 ```powershell
 npx remotion render video/index.tsx InforTravFinishes public/medias/finitions-chantier.mp4 --public-dir .docs/remotion-inputs --codec h264 --muted --crf 29
