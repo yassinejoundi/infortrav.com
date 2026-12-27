@@ -1,6 +1,5 @@
+import { HeroVideo } from "@/components/home/hero-video";
 import { SectionReveal } from "@/components/services/section-reveal";
-
-const filmUrl = "/medias/finitions-chantier.mp4";
 
 export function FinishesFilm() {
   return (
@@ -9,25 +8,21 @@ export function FinishesFilm() {
         <SectionReveal className="finishes-film-copy" direction="left">
           <h2 id="finishes-film-title">Voir les finitions en chantier</h2>
           <p id="finishes-film-description">
-            Plans muets d’une couverture de terrasse, d’un mur en cours de finition et d’un plafond en dalles.
+            Des finitions en cours, complétées par un plan stock de ponçage sans visage visible.
           </p>
         </SectionReveal>
         <SectionReveal className="finishes-film-media" direction="right" kind="media">
           <figure>
-            <video
-              width={960}
-              height={720}
-              src={filmUrl}
-              poster="/medias/finitions-chantier.webp"
-              preload="none"
-              controls
-              playsInline
-              aria-labelledby="finishes-film-title"
-              aria-describedby="finishes-film-description"
-            >
-              <a href={filmUrl}>Télécharger le film des finitions</a>
-            </video>
-            <figcaption>Film muet de travaux de finition.</figcaption>
+            <div className="finishes-film-player">
+              <HeroVideo
+                src="/medias/finitions-chantier.mp4"
+                poster="/medias/finitions-chantier.webp"
+                label="Film muet de finition avec une séquence stock de ponçage"
+                description="Montage muet de travaux de finition et d’un plan stock montrant un mur poncé avec une ponceuse. Le plan stock ne représente pas un chantier INFOR TRAV."
+                useCloudinary={false}
+              />
+            </div>
+            <figcaption>Le plan de ponçage est une illustration stock.</figcaption>
           </figure>
         </SectionReveal>
       </div>
