@@ -85,7 +85,7 @@ export function HeroVideo({
         muted
         loop
         playsInline
-        preload="metadata"
+        preload="none"
         aria-label={label}
         aria-describedby={descriptionId}
         onPlay={() => setIsPlaying(true)}
