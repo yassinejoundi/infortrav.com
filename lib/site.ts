@@ -8,6 +8,8 @@ export const routes = {
   work: "/realisations",
   about: "/a-propos",
   contact: "/contact",
+  legalNotice: "/mentions-legales",
+  privacy: "/politique-de-confidentialite",
 } as const;
 
 export const navigation = [

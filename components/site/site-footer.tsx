@@ -48,6 +48,12 @@ export function SiteFooter() {
           <a className="footer-credit" href="https://www.yassinejoundi.com">
             Site réalisé par Yassine Joundi <ArrowUpRightIcon size={18} aria-hidden />
           </a>
+          <nav className="footer-legal" aria-label="Informations légales">
+            <ul>
+              <li><Link href={routes.legalNotice}>Mentions légales</Link></li>
+              <li><Link href={routes.privacy}>Confidentialité</Link></li>
+            </ul>
+          </nav>
           <BackToTop />
         </div>
       </div>
