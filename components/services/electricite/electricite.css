@@ -1,1 +1,45 @@
 .electricity-page { --services-hero-position: 69% 50%; }
+
+.electricity-film { background: var(--ink); color: var(--canvas); --focus: var(--surface); }
+.electricity-film-copy { display: grid; align-content: center; gap: 1rem; }
+.electricity-film-copy p { max-inline-size: 44ch; color: var(--on-dark); }
+.electricity-film-media { position: relative; }
+.electricity-film .hero-video {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-image);
+  background: var(--ink);
+}
+.electricity-film .hero-video-control {
+  position: absolute;
+  inset-inline-end: 4%;
+  inset-block-end: 6%;
+  z-index: 2;
+  display: grid;
+  inline-size: 3rem;
+  block-size: 3rem;
+  min-inline-size: 3rem;
+  min-block-size: 3rem;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 35%);
+  border-radius: var(--radius-control);
+  color: var(--surface);
+  background: var(--backdrop);
+  cursor: pointer;
+}
+.electricity-film .hero-video-control svg { color: var(--accent); }
+.electricity-film .hero-video-control:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+
+@media (min-width: 56rem) {
+  .electricity-film-inner { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); align-items: center; }
+}
+
+@media (max-width: 55.999rem) {
+  .electricity-film .hero-video-control { inset-block-start: 4%; inset-block-end: auto; }
+}
+
+@media (hover: hover) {
+  .electricity-film .hero-video-control:hover { color: var(--accent); }
+}
