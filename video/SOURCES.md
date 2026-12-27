@@ -99,7 +99,7 @@ Confirmer l’autorisation de diffusion avant la mise en ligne.
 
 ## Film de la page Rénovation
 
-`InforTravRenovation` dure 11 secondes à 24 i/s en 960 × 720. Les quatre plans montrent la préparation d’un mur et d’un plafond en cours de pose. Le montage est muet et sans texte incrusté.
+`InforTravRenovation` dure 8,25 secondes à 24 i/s en 960 × 720. Les trois plans montrent la préparation d’un mur et d’un plafond en cours de pose. Le montage est muet et sans texte incrusté.
 
 Copier les fichiers sous les noms de travail indiqués dans un dossier local de rendu.
 
@@ -108,15 +108,13 @@ Copier les fichiers sous les noms de travail indiqués dans un dossier local de 
 | `services-renovation.mp4` | `infortrav assets` | `WhatsApp Video 2026-12-17 at 8.10.27 PM (2).mp4` |
 | `renovation-joints.mp4` | `infortrav assets` | `WhatsApp Video 2026-12-18 at 8.24.24 PM.mp4` |
 | `services-plafond.mp4` | `infortrav assets 2` | `WhatsApp Video 2026-12-25 at 11.09.14 AM.mp4` |
-| `pexels-wall-sanding.mp4` | stock Pexels | [Pexels 6474189, « A Drywall Sanders Polishing a Wall », Tima Miroshnichenko](https://www.pexels.com/video/a-drywall-sanders-polishing-a-wall-6474189/) |
 
 ```powershell
 npx remotion render video/index.tsx InforTravRenovation public/medias/renovation-chantier.mp4 --public-dir .docs/remotion-inputs --codec h264 --muted --crf 29
 npx remotion still video/index.tsx InforTravRenovation public/medias/renovation-chantier.webp --public-dir .docs/remotion-inputs --image-format webp --frame 0
 ```
 
-Le plan Pexels utilise la fenêtre 2–5 s de la source afin de garder l’outil et la surface dans le cadre. Les images inspectées dans cette fenêtre ne montrent pas de visage. Il s’agit d’une illustration stock, pas d’un chantier INFOR TRAV. Le plan plafond utilise les 1,25 premières secondes de la source pour rester sur la structure et l’équipement de pose. Confirmer l’autorisation de diffusion de toutes les images avant la mise en ligne.
-Consulter la [licence Pexels](https://www.pexels.com/license/) avant publication.
+Le plan plafond utilise les 1,25 premières secondes de la source pour rester sur la structure et l’équipement de pose. Confirmer l’autorisation de diffusion de toutes les images avant la mise en ligne.
 
 ## Film de la page Travaux de finition
 
