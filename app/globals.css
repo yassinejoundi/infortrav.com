@@ -252,7 +252,7 @@ figcaption {
 .footer-brand p { max-width: 31ch; color: var(--muted); margin-block-start: 1.5rem; }
 .site-footer h2 { font-size: 1.125rem; font-weight: 650; margin-block-end: 0.625rem; }
 .site-footer li a { color: var(--muted); width: fit-content; }
-.footer-contact a, .footer-base a, .footer-base .shell {
+.footer-contact a, .footer-base a {
   display: flex;
   align-items: center;
   min-height: 44px;
@@ -261,17 +261,37 @@ figcaption {
 .footer-contact a { font-weight: 550; width: fit-content; max-inline-size: 100%; overflow-wrap: anywhere; }
 .footer-contact a:first-of-type { font-size: 1.375rem; }
 .footer-contact svg { flex: none; color: var(--orange-ink); }
-.footer-base { background: var(--ink); color: var(--canvas); --focus: var(--accent); }
-.footer-base .shell { flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.25rem; padding-block: 1rem; font-size: 0.9375rem; }
-.footer-credit { width: fit-content; text-decoration: underline; text-decoration-color: var(--dark-divider); text-underline-offset: 0.25em; }
-.footer-legal ul { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; }
-.footer-legal a { text-decoration: underline; text-decoration-color: var(--dark-divider); text-underline-offset: 0.25em; }
+.footer-base { background: var(--ink); color: var(--canvas); --focus: var(--accent); border-block-start: 1px solid var(--dark-divider); }
+.footer-base-shell {
+  display: grid;
+  align-items: center;
+  gap: 0.5rem 2rem;
+  padding-block: 1rem;
+  font-size: 0.9375rem;
+}
+.footer-base-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.5rem; }
+.footer-copyright { font-variant-numeric: tabular-nums; }
+.footer-credit {
+  width: fit-content;
+  color: var(--on-dark);
+  text-decoration: underline;
+  text-decoration-color: var(--dark-divider);
+  text-underline-offset: 0.25em;
+}
+.footer-legal ul { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+.footer-base .footer-legal a {
+  color: var(--on-dark);
+  text-decoration: underline;
+  text-decoration-color: var(--dark-divider);
+  text-underline-offset: 0.25em;
+}
 .footer-base svg { color: var(--accent); }
 @media (min-width: 36rem) {
   .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 64rem) {
   .footer-grid { grid-template-columns: 1.4fr 0.9fr 1.2fr 1fr; }
+  .footer-base-shell { grid-template-columns: minmax(0, 1fr) auto; }
 }
 
 @media (hover: hover) {

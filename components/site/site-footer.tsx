@@ -2,7 +2,6 @@ import { ArrowUpRightIcon, EnvelopeSimpleIcon, PhoneIcon } from "@phosphor-icons
 import Link from "next/link";
 import { services, serviceHref } from "@/lib/services";
 import { contact, navigation, quoteLabel, routes, siteName } from "@/lib/site";
-import { BackToTop } from "./back-to-top";
 import { BrandLink } from "./brand-link";
 import { FooterYear } from "./footer-year";
 
@@ -43,18 +42,19 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="footer-base">
-        <div className="shell">
-          <span>© <FooterYear /> {siteName}</span>
-          <a className="footer-credit" href="https://www.yassinejoundi.com">
-            Site réalisé par Yassine Joundi <ArrowUpRightIcon size={18} aria-hidden />
-          </a>
+        <div className="shell footer-base-shell">
+          <div className="footer-base-meta">
+            <span className="footer-copyright">© <FooterYear /> {siteName}</span>
+            <a className="footer-credit" href="https://www.yassinejoundi.com" target="_blank" rel="noopener noreferrer">
+              Site réalisé par Yassine Joundi <span className="sr-only">(ouvre un nouvel onglet)</span> <ArrowUpRightIcon size={18} aria-hidden />
+            </a>
+          </div>
           <nav className="footer-legal" aria-label="Informations légales">
             <ul>
               <li><Link href={routes.legalNotice}>Mentions légales</Link></li>
               <li><Link href={routes.privacy}>Confidentialité</Link></li>
             </ul>
           </nav>
-          <BackToTop />
         </div>
       </div>
     </footer>
