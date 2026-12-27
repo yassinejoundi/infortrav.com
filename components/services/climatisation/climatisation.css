@@ -1,0 +1,47 @@
+.cooling-film { padding-block: var(--section-space); background: var(--ink); color: var(--canvas); --focus: var(--accent); }
+.cooling-film-inner { display: grid; align-items: center; gap: var(--portfolio-gap); }
+.cooling-film-copy { display: grid; align-content: center; gap: 1rem; }
+.cooling-film-copy h2 { max-inline-size: 15ch; }
+.cooling-film-copy p { max-inline-size: 40ch; color: var(--on-dark); }
+.cooling-film-media { min-inline-size: 0; margin: 0; }
+.cooling-film-player { position: relative; }
+.cooling-film .hero-video {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-image);
+  background: var(--ink);
+  outline: 1px solid rgb(255 255 255 / 10%);
+  outline-offset: -1px;
+}
+.cooling-film .hero-video-control {
+  position: absolute;
+  inset-inline-end: 4%;
+  inset-block-end: 6%;
+  z-index: 2;
+  display: grid;
+  inline-size: 3rem;
+  block-size: 3rem;
+  min-inline-size: 3rem;
+  min-block-size: 3rem;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 35%);
+  border-radius: var(--radius-control);
+  color: var(--surface);
+  background: var(--backdrop);
+  cursor: pointer;
+  --focus: var(--surface);
+}
+.cooling-film .hero-video-control svg { color: var(--accent); }
+.cooling-film .hero-video-control:focus-visible { outline: 2px solid var(--surface); outline-offset: 3px; }
+.cooling-film figcaption { margin-block-start: 0.75rem; color: var(--on-dark); font-size: 0.875rem; }
+
+@media (min-width: 56rem) {
+  .cooling-film-inner { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+}
+
+@media (hover: hover) {
+  .cooling-film .hero-video-control:hover { color: var(--accent); }
+}

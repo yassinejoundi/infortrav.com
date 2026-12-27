@@ -1,3 +1,4 @@
+import "@/components/services/climatisation/climatisation.css";
 import { CoolingFieldwork } from "@/components/services/climatisation/fieldwork";
 import { CoolingFilm } from "@/components/services/climatisation/film";
 import { CoolingHero, heroPhoto, heroTitle } from "@/components/services/climatisation/hero";
