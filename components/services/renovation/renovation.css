@@ -33,7 +33,8 @@
 .renovation-film-copy { display: grid; align-content: center; gap: 1rem; }
 .renovation-film-copy > p:last-child { max-inline-size: 42ch; color: var(--on-dark); }
 .renovation-film figure { margin: 0; }
-.renovation-film video {
+.renovation-film-player { position: relative; }
+.renovation-film .hero-video {
   display: block;
   inline-size: 100%;
   max-inline-size: 52rem;
@@ -42,6 +43,26 @@
   border-radius: var(--radius-image);
   background: var(--ink);
 }
+.renovation-film .hero-video-control {
+  position: absolute;
+  inset-inline-end: 4%;
+  inset-block-end: 6%;
+  z-index: 2;
+  display: grid;
+  inline-size: 3rem;
+  block-size: 3rem;
+  min-inline-size: 3rem;
+  min-block-size: 3rem;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 35%);
+  border-radius: var(--radius-control);
+  background: var(--backdrop);
+  color: var(--surface);
+  cursor: pointer;
+  --focus: var(--surface);
+}
+.renovation-film .hero-video-control svg { color: var(--accent); }
+.renovation-film .hero-video-control:focus-visible { outline: 2px solid var(--surface); outline-offset: 3px; }
 .renovation-film figcaption { margin-block-start: 0.75rem; color: var(--on-dark); font-size: 0.875rem; }
 
 .renovation-preparation { background: var(--surface); }
@@ -106,13 +127,14 @@
   }
   .renovation-fieldwork-inner { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); align-items: center; }
   .renovation-film-inner { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
-  .renovation-film video { max-inline-size: none; }
+  .renovation-film .hero-video { max-inline-size: none; }
   .renovation-quote-inner { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; }
 }
 
 [dir="rtl"] .renovation-back svg { scale: -1 1; }
 
 @media (hover: hover) {
+  .renovation-film .hero-video-control:hover { color: var(--accent); }
   .renovation-quote .text-action:hover { color: var(--accent); }
 }
 

@@ -1,6 +1,5 @@
+import { HeroVideo } from "@/components/home/hero-video";
 import { SectionReveal } from "@/components/services/section-reveal";
-
-const filmUrl = "/medias/renovation-chantier.mp4";
 
 export function RenovationFilm() {
   return (
@@ -15,20 +14,18 @@ export function RenovationFilm() {
         </SectionReveal>
         <SectionReveal className="renovation-film-media" direction="right" kind="media">
           <figure>
-            <video
-              width={960}
-              height={720}
-              src={filmUrl}
-              poster="/medias/renovation-chantier.webp"
-              preload="none"
-              controls
-              playsInline
-              aria-labelledby="renovation-film-title"
-              aria-describedby="renovation-film-description"
-            >
-              <a href={filmUrl}>Télécharger le film de rénovation</a>
-            </video>
-            <figcaption>Images de travaux de rénovation en cours.</figcaption>
+            <div className="renovation-film-player">
+              <HeroVideo
+                src="/medias/renovation-chantier.mp4"
+                poster="/medias/renovation-chantier.webp"
+                label="Film muet de rénovation, avec un plan stock d’illustration"
+                description="Aperçu de surfaces et d’équipements pendant leur préparation. Le plan de ponçage est une illustration stock et ne représente pas un chantier INFOR TRAV."
+                useCloudinary={false}
+              />
+            </div>
+            <figcaption>
+              Surfaces en préparation. Le plan de ponçage est une illustration stock.
+            </figcaption>
           </figure>
         </SectionReveal>
       </div>
