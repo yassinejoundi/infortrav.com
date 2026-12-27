@@ -151,7 +151,7 @@ Confirmer l’autorisation de diffusion des plans et des personnes reconnaissabl
 
 ## Film de la page Climatisation
 
-`InforTravCooling` assemble trois plans en 960 × 720 à 24 i/s. Le film dure 10 secondes et ne contient ni piste audio ni texte incrusté.
+`InforTravCooling` assemble trois plans en 960 × 720 à 24 i/s. Le film dure 8 secondes et ne contient ni piste audio ni texte incrusté. Il montre une unité intérieure, un ventilateur sur son support et une unité extérieure en fonctionnement. Aucun visage n’apparaît dans le plan Pexels.
 
 Copier les vidéos du dossier `.docs/infortrav assets 2/` vers `.docs/remotion-inputs/` sous les noms de travail suivants.
 
@@ -159,10 +159,11 @@ Copier les vidéos du dossier `.docs/infortrav assets 2/` vers `.docs/remotion-i
 | --- | --- |
 | `climatisation-groupe.mp4` | `WhatsApp Video 2026-12-25 at 2.25.49 PM.mp4` |
 | `climatisation-plafond.mp4` | `WhatsApp Video 2026-12-25 at 2.43.06 PM.mp4` |
+| `pexels-air-conditioning-unit.mp4` | Vidéo « Outdoor Air Conditioning Unit in Operation » d’Erik Mclean, Pexels 41269610. Page : <https://www.pexels.com/video/outdoor-air-conditioning-unit-in-operation-41269610/>. Licence : <https://www.pexels.com/license/>. |
 
 ```powershell
 npx remotion render video/index.tsx InforTravCooling public/medias/climatisation-chantier.mp4 --public-dir .docs/remotion-inputs --codec h264 --muted --crf 29
-npx remotion still video/index.tsx InforTravCooling public/medias/climatisation-chantier.webp --public-dir .docs/remotion-inputs --image-format webp --frame 21
+npx remotion still video/index.tsx InforTravCooling public/medias/climatisation-chantier.webp --public-dir .docs/remotion-inputs --image-format webp --frame 90
 ```
 
-Confirmer l’autorisation de diffusion des plans avant leur mise en ligne.
+Les extraits locaux utilisés commencent à 0 s (unité intérieure) et 11,5 s (ventilateur sur son support). Le plan Pexels montre l’unité extérieure de 0 à 2,5 s, cadrée sur le ventilateur. Confirmer l’autorisation de diffusion des plans locaux avant leur mise en ligne. Le plan Pexels illustre un équipement et n’est pas présenté comme une réalisation INFOR TRAV.
