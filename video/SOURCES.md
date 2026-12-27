@@ -138,16 +138,22 @@ Confirmer l’autorisation de diffusion avant la mise en ligne.
 
 ## Film de la page Électricité
 
-`InforTravElectricity` monte trois extraits du même chantier en 960 × 720, à 24 i/s, pour une durée de 10,5 secondes. Le film est muet et sans texte incrusté.
+`InforTravElectricity` assemble une photo de tableau, un plan de commandes et un détail de raccordements en 960 × 720 à 24 i/s. Le film dure 9,75 secondes, reste muet et ne contient aucun texte incrusté.
 
-Copier `WhatsApp Video 2026-12-17 at 8.10.29 PM.mp4` du dossier `.docs/infortrav assets/` sous le nom `.docs/remotion-inputs/electricite.mp4`.
+| Nom de travail | Source | Fichier d’origine |
+| --- | --- | --- |
+| `electricite-armoire.jpeg` | `.docs/infortrav assets 2/` | `WhatsApp Image 2026-12-25 at 2.43.13 PM.jpeg` |
+| `electricite.mp4` | `.docs/infortrav assets/` | `WhatsApp Video 2026-12-17 at 8.10.29 PM.mp4` |
+| `pexels-electrical-panel-detail.mp4` | stock Pexels | Pexels 28886877, « Technician Operating Electrical Control Panel », [source](https://www.pexels.com/video/technician-operating-electrical-control-panel-28886877/) |
+
+Le plan Pexels utilise les secondes 5 à 8,5 et cadre le tableau et les mains. Aucun visage n’est visible dans le recadrage. La séquence locale utilise les secondes 30 à 33,25 pour montrer les barres de cuivre.
 
 ```powershell
-npx remotion render video/index.tsx InforTravElectricity public/medias/electricite-chantier.mp4 --public-dir .docs/remotion-inputs --codec h264 --muted --crf 29
-npx remotion still video/index.tsx InforTravElectricity public/medias/electricite-chantier.webp --public-dir .docs/remotion-inputs --image-format webp --frame 175
+npx remotion render video/index.tsx InforTravElectricity public/medias/electricite-chantier.mp4 --public-dir .docs/remotion-inputs --codec h264 --muted --crf 22
+npx remotion still video/index.tsx InforTravElectricity public/medias/electricite-chantier.webp --public-dir .docs/remotion-inputs --image-format webp --frame 36
 ```
 
-Confirmer l’autorisation de diffusion des plans et des personnes reconnaissables avant la mise en ligne.
+Pexels autorise l’usage commercial des vidéos sous sa [licence](https://www.pexels.com/license/), sans attribution requise. Confirmer l’autorisation de diffusion des images locales avant publication.
 
 ## Film de la page Climatisation
 
