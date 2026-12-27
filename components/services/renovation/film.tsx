@@ -18,14 +18,12 @@ export function RenovationFilm() {
               <HeroVideo
                 src="/medias/renovation-chantier.mp4"
                 poster="/medias/renovation-chantier.webp"
-                label="Film muet de rénovation, avec un plan stock d’illustration"
-                description="Aperçu de surfaces et d’équipements pendant leur préparation. Le plan de ponçage est une illustration stock et ne représente pas un chantier INFOR TRAV."
+                label="Film muet de rénovation"
+                description="Aperçu de surfaces et d’équipements pendant leur préparation."
                 useCloudinary={false}
               />
             </div>
-            <figcaption>
-              Surfaces en préparation. Le plan de ponçage est une illustration stock.
-            </figcaption>
+            <figcaption>Surfaces en préparation et plafond en cours de pose.</figcaption>
           </figure>
         </SectionReveal>
       </div>
