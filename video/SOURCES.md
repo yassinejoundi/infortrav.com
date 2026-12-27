@@ -132,7 +132,7 @@ Consulter la [licence Pexels](https://www.pexels.com/license/) avant publication
 Le plan stock utilise les secondes 2 à 5 et cadre le mur et l’outil, sans visage visible. Pexels autorise l’usage commercial des vidéos sous sa [licence](https://www.pexels.com/license/). Ce plan reste une illustration et ne représente pas un chantier INFOR TRAV.
 
 ```powershell
-npx remotion render video/index.tsx InforTravFinishes public/medias/finitions-chantier.mp4 --public-dir .docs/remotion-inputs --codec h264 --muted --crf 29
+npx remotion render video/index.tsx InforTravFinishes public/medias/finitions-chantier.mp4 --public-dir .docs/remotion-inputs --codec h264 --muted --crf 22
 npx remotion still video/index.tsx InforTravFinishes public/medias/finitions-chantier.webp --public-dir .docs/remotion-inputs --image-format webp --frame 0
 ```
 
