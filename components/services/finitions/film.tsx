@@ -19,7 +19,6 @@ export function FinishesFilm() {
                 poster="/medias/finitions-chantier.webp"
                 label="Film muet de finition avec une séquence stock de ponçage"
                 description="Montage muet de travaux de finition et d’un plan stock montrant un mur poncé avec une ponceuse. Le plan stock ne représente pas un chantier INFOR TRAV."
-                useCloudinary={false}
               />
             </div>
             <figcaption>Le plan de ponçage est une illustration stock.</figcaption>

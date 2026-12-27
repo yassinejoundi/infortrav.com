@@ -23,7 +23,6 @@ export function RenovationHero() {
         summary="Décrivez les pièces, les surfaces et les changements envisagés pour votre logement ou votre local."
         photo={heroIllustration}
         sectionLink={{ href: "#intervention", label: "Définir le projet" }}
-        localImage
       />
     </SectionReveal>
   );

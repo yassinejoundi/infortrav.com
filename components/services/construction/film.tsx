@@ -19,7 +19,6 @@ export function ConstructionFilm() {
             poster="/medias/construction-chantier.webp"
             label="Film muet sur un chantier de construction"
             description="Trois plans muets montrent les fondations, le travail sur un mur extérieur et une façade."
-            useCloudinary={false}
           />
         </SectionReveal>
       </div>

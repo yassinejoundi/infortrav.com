@@ -11,7 +11,6 @@ export const heroTitle = service.name;
 export const heroPhoto = {
   src: "/medias/climatisation-hero-generated.webp",
   alt: "Groupe extérieur de climatisation posé sur une toiture, face à un muret",
-  local: true,
 } as const;
 
 export function CoolingHero() {

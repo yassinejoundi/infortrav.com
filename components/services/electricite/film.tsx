@@ -17,7 +17,6 @@ export function ElectricityFilm() {
             poster="/medias/electricite-chantier.webp"
             label="Film muet d’installations électriques"
             description="Montage muet montrant une armoire électrique, des commandes de tableau et des barres de cuivre."
-            useCloudinary={false}
           />
         </SectionReveal>
       </div>

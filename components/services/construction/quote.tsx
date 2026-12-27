@@ -1,18 +1,21 @@
 import { PhoneIcon } from "@phosphor-icons/react/ssr";
-import Image from "next/image";
+import { CldImage } from "next-cloudinary";
 import { QuoteLink } from "@/components/site/quote-link";
 import { contact } from "@/lib/site";
+import { cloudinaryConfig, cloudinaryPublicId } from "@/lib/cloudinary";
 import { SectionReveal } from "@/components/services/section-reveal";
 
 export function ConstructionQuote() {
   return (
     <section className="construction-quote dark-section" aria-labelledby="construction-quote-title">
-      <Image
+      <CldImage
+        config={cloudinaryConfig}
         className="construction-quote-image"
-        src="/medias/construction-quote-generated.webp"
+        src={cloudinaryPublicId("/medias/construction-quote-generated.webp")}
         alt=""
         fill
         sizes="100vw"
+        loading="lazy"
       />
       <span className="construction-quote-caption" aria-hidden="true">Image d’illustration</span>
       <div className="shell construction-quote-inner">

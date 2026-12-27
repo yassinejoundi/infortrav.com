@@ -23,7 +23,6 @@ export function FinishesHero() {
         summary="Décrivez les murs, plafonds ou façades à finir, ainsi que le rendu souhaité."
         photo={heroIllustration}
         sectionLink={{ href: "#intervention", label: "Définir le périmètre" }}
-        localImage
       />
     </SectionReveal>
   );

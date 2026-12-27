@@ -23,7 +23,6 @@ export function ServicesFilm() {
             poster="/medias/services-chantier.webp"
             label="Film muet de chantier et d’installations techniques"
             description="Montage muet de séquences de chantier et de plans d’illustration stock. Les plans stock ne présentent pas des réalisations d’INFOR TRAV."
-            useCloudinary={false}
           />
         </SectionReveal>
       </div>

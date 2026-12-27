@@ -1,18 +1,21 @@
 import { PhoneIcon } from "@phosphor-icons/react/ssr";
-import Image from "next/image";
+import { CldImage } from "next-cloudinary";
 import { QuoteLink } from "@/components/site/quote-link";
+import { cloudinaryConfig, cloudinaryPublicId } from "@/lib/cloudinary";
 import { contact } from "@/lib/site";
 import { SectionReveal } from "@/components/services/section-reveal";
 
 export function ServicesQuote() {
   return (
     <section className="services-quote dark-section" aria-labelledby="services-quote-title">
-      <Image
+      <CldImage
+        config={cloudinaryConfig}
         className="services-quote-image"
-        src="/medias/services-quote-generated.webp"
+        src={cloudinaryPublicId("/medias/services-quote-generated.webp")}
         alt=""
         fill
         sizes="100vw"
+        loading="lazy"
       />
       <div className="shell services-quote-inner">
         <SectionReveal direction="left" className="services-quote-copy">

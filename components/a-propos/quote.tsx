@@ -1,7 +1,8 @@
 import { PhoneIcon } from "@phosphor-icons/react/ssr";
-import Image from "next/image";
+import { CldImage } from "next-cloudinary";
 import { SectionReveal } from "@/components/services/section-reveal";
 import { QuoteLink } from "@/components/site/quote-link";
+import { cloudinaryConfig, cloudinaryPublicId } from "@/lib/cloudinary";
 import { contact } from "@/lib/site";
 import styles from "./quote.module.css";
 
@@ -9,12 +10,14 @@ export function AboutQuote() {
   return (
     <section className={styles.section} aria-labelledby="about-quote-title">
       <SectionReveal direction="right" kind="media" className={styles.photo}>
-        <Image
+        <CldImage
+          config={cloudinaryConfig}
           className={styles.image}
-          src="/medias/about-quote-generated.webp"
+          src={cloudinaryPublicId("/medias/about-quote-generated.webp")}
           alt=""
           fill
           sizes="(min-width: 56rem) 72vw, 100vw"
+          loading="lazy"
         />
       </SectionReveal>
       <span className={styles.caption}>Image d’illustration</span>

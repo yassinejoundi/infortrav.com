@@ -20,7 +20,6 @@ export function RenovationFilm() {
                 poster="/medias/renovation-chantier.webp"
                 label="Film muet de rénovation"
                 description="Aperçu de surfaces et d’équipements pendant leur préparation."
-                useCloudinary={false}
               />
             </div>
             <figcaption>Surfaces en préparation et plafond en cours de pose.</figcaption>

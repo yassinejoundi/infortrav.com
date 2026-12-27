@@ -17,7 +17,6 @@ export function CoolingFilm() {
               poster="/medias/climatisation-chantier.webp"
               label="Film muet de climatisation"
               description="Une unité intérieure, un ventilateur installé et un ventilateur extérieur en marche."
-              useCloudinary={false}
             />
           </div>
           <figcaption>L’unité extérieure est montrée à titre illustratif.</figcaption>

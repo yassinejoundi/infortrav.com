@@ -98,13 +98,11 @@ export const photos = {
     src: media + "climatisation-cassette-interieur.webp",
     alt: "Cassette de climatisation intégrée à un plafond clair, près d’une grille linéaire",
     caption: "Cassette de climatisation en plafond",
-    local: true,
   },
   coolingRoof: {
     src: media + "climatisation-unites-toiture.webp",
     alt: "Unités extérieures de climatisation alignées le long d’une toiture",
     caption: "Unités extérieures en toiture",
-    local: true,
   },
   storefront: {
     src: media + "devanture.webp",

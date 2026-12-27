@@ -7,7 +7,6 @@ export function ServicesHero() {
       <FeaturedServiceHero
         id="services-title"
         tradeLabel="Les cinq métiers d’INFOR TRAV"
-        localImage
         title="Travaux du bâtiment"
         summary="Construction, rénovation, finitions, électricité et climatisation pour votre logement ou votre local professionnel."
         photo={{

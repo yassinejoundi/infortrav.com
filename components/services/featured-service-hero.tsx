@@ -1,11 +1,10 @@
 import { ArrowDownIcon } from "@phosphor-icons/react/ssr";
-import Image from "next/image";
 import { QuoteLink } from "@/components/site/quote-link";
 import { ProjectPhoto } from "@/components/site/project-photo";
 import type { ServiceId } from "@/lib/services";
 import "./featured-service-hero.css";
 
-export function FeaturedServiceHero({ id, tradeLabel, title, summary, photo, service, sectionLink, localImage = false }: {
+export function FeaturedServiceHero({ id, tradeLabel, title, summary, photo, service, sectionLink }: {
   id: string;
   tradeLabel?: string;
   title: string;
@@ -13,7 +12,6 @@ export function FeaturedServiceHero({ id, tradeLabel, title, summary, photo, ser
   photo: { src: string; alt: string };
   service?: ServiceId;
   sectionLink: { href: string; label: string };
-  localImage?: boolean;
 }) {
   return (
     <section className="services-hero dark-section" aria-labelledby={id}>
@@ -26,14 +24,7 @@ export function FeaturedServiceHero({ id, tradeLabel, title, summary, photo, ser
           <a className="text-action" href={sectionLink.href}>{sectionLink.label} <ArrowDownIcon size={18} aria-hidden /></a>
         </div>
       </div>
-      {localImage ? (
-        <figure className="project-photo services-hero-image">
-          <Image src={photo.src} alt={photo.alt} fill sizes="100vw" preload />
-          <figcaption>Image d’illustration</figcaption>
-        </figure>
-      ) : (
-        <ProjectPhoto photo={photo} className="services-hero-image" sizes="100vw" eager />
-      )}
+      <ProjectPhoto photo={photo} className="services-hero-image" sizes="100vw" eager />
     </section>
   );
 }

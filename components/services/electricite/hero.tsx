@@ -23,7 +23,6 @@ export function ElectricityHero() {
         summary="INFOR TRAV réalise vos travaux d’électricité, des prises aux éclairages, en neuf comme en rénovation."
         photo={heroIllustration}
         sectionLink={{ href: "#intervention", label: "Préparer le projet" }}
-        localImage
       />
     </SectionReveal>
   );

@@ -1,20 +1,23 @@
 import { PhoneIcon } from "@phosphor-icons/react/ssr";
-import Image from "next/image";
+import { CldImage } from "next-cloudinary";
 import { QuoteLink } from "@/components/site/quote-link";
 import { SectionReveal } from "@/components/services/section-reveal";
 import { technicalServices } from "@/lib/services";
 import { contact } from "@/lib/site";
+import { cloudinaryConfig, cloudinaryPublicId } from "@/lib/cloudinary";
 import styles from "./quote.module.css";
 
 export function ElectricityQuote() {
   return (
     <section className={styles.section} aria-labelledby="electricity-quote-title">
-      <Image
+      <CldImage
+        config={cloudinaryConfig}
         className={styles.image}
-        src="/medias/electricite-quote-generated.webp"
+        src={cloudinaryPublicId("/medias/electricite-quote-generated.webp")}
         alt=""
         fill
         sizes="100vw"
+        loading="lazy"
       />
       <span className={styles.caption}>Image d’illustration</span>
       <div className={`shell ${styles.inner}`}>

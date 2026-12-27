@@ -20,7 +20,6 @@ export function ConstructionHero() {
         summary="Vous préparez un logement ou un local professionnel ? Décrivez le bâtiment, le terrain et l’avancement du projet."
         photo={heroIllustration}
         sectionLink={{ href: "#intervention", label: "Préparer la construction" }}
-        localImage
       />
     </SectionReveal>
   );

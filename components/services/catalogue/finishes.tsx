@@ -8,21 +8,18 @@ const finishPhotos = [
     src: "/medias/finitions-facade-bento.webp",
     alt: "Panneaux rouges et gris sur une façade, avec une zone encore en cours de pose",
     caption: "Panneaux de façade en cours de pose",
-    local: true,
     placement: "featured",
   },
   {
     src: "/medias/finitions-terrasse-bento.webp",
     alt: "Store clair déployé au-dessus d’une terrasse et de ses baies vitrées",
     caption: "Store déployé au-dessus d’une terrasse",
-    local: true,
     placement: "upper",
   },
   {
     src: "/medias/finitions-couverture-bento.webp",
     alt: "Profilés parallèles sur une couverture blanche, vus de près",
     caption: "Couverture blanche à profilés",
-    local: true,
     placement: "lower",
   },
 ] as const;

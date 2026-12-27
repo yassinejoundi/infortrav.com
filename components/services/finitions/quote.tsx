@@ -1,18 +1,21 @@
 import { PhoneIcon } from "@phosphor-icons/react/ssr";
-import Image from "next/image";
+import { CldImage } from "next-cloudinary";
 import { QuoteLink } from "@/components/site/quote-link";
 import { SectionReveal } from "@/components/services/section-reveal";
 import { contact } from "@/lib/site";
+import { cloudinaryConfig, cloudinaryPublicId } from "@/lib/cloudinary";
 
 export function FinishesQuote() {
   return (
     <section className="finishes-quote" aria-labelledby="finishes-quote-title">
-      <Image
+      <CldImage
+        config={cloudinaryConfig}
         className="finishes-quote-image"
-        src="/medias/finitions-quote-generated.webp"
+        src={cloudinaryPublicId("/medias/finitions-quote-generated.webp")}
         alt=""
         fill
         sizes="100vw"
+        loading="lazy"
       />
       <span className="finishes-quote-caption">Image d’illustration</span>
       <div className="shell finishes-quote-inner">

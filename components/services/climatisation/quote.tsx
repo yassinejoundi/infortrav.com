@@ -1,19 +1,22 @@
 import { PhoneIcon } from "@phosphor-icons/react/ssr";
-import Image from "next/image";
+import { CldImage } from "next-cloudinary";
 import { QuoteLink } from "@/components/site/quote-link";
 import { technicalServices } from "@/lib/services";
 import { contact } from "@/lib/site";
 import styles from "./quote.module.css";
+import { cloudinaryConfig, cloudinaryPublicId } from "@/lib/cloudinary";
 
 export function CoolingQuote() {
   return (
     <section className={`dark-section ${styles.section}`} aria-labelledby="cooling-quote-title">
-      <Image
+      <CldImage
+        config={cloudinaryConfig}
         className={styles.image}
-        src="/medias/climatisation-quote-generated.webp"
+        src={cloudinaryPublicId("/medias/climatisation-quote-generated.webp")}
         alt=""
         fill
         sizes="100vw"
+        loading="lazy"
       />
       <span className={styles.caption}>Image d’illustration</span>
       <div className={`shell ${styles.inner}`}>
